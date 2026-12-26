@@ -34,7 +34,7 @@
 | 주소 | 내용 | 파일 |
 |---|---|---|
 | `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
-| `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 3열 카드 · 3개씩 페이지, 상태는 `?type=team&q=…&page=2`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `assets/css/projects.css` |
+| `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 왼쪽 목록에서 고르면 오른쪽 큰 화면이 바뀜, 상태는 `?type=team&q=…&p=locori`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `assets/css/projects.css` |
 | `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
 | `/blog/` | Tech Blog 목록 (프로젝트 필터 · 검색 · 2열 카드) | `blog.md` · `_layouts/blog.html` |
 | 글 주소 `/YYYY/MM/DD/제목.html` | 글 (맨 위 요약 · 오른쪽 목차 · 이 글의 프로젝트 카드) | `_posts/` · `_layouts/post.html` |

@@ -6,7 +6,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
 ---
 <link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">
 
-{% assign all = site.projects | sort: "start" %}
+{% assign all = site.projects | sort: "start" | reverse %}
 {% assign team = all | where: "type", "team" %}
 {% assign personal = all | where: "type", "personal" %}
 
@@ -31,40 +31,37 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
 
   <ol class="pj-list" id="pjList">
     {% for p in all %}
-      {% assign n = forloop.index | prepend: '0' | slice: -2, 2 %}
-      {% include project-item.html project=p num=n index=forloop.index %}
+      {% include project-item.html project=p index=forloop.index %}
     {% endfor %}
   </ol>
 
   <div class="pj-empty" id="pjEmpty" role="status" hidden>검색 결과가 없어요. <button type="button" id="pjReset">전체 보기</button></div>
-  <nav class="pj-pages" id="pjPager" aria-label="페이지"></nav>
+  <noscript><style>.pj-panel { display: block !important; grid-column: auto !important; grid-row: auto !important; }</style></noscript>
 </div>
 
 <script>
 (function () {
-  var PER_PAGE = 3;
   var items = [].slice.call(document.querySelectorAll('.pj-item'));
   var tabs = [].slice.call(document.querySelectorAll('.pj-tab'));
   var search = document.getElementById('pjSearch');
   var list = document.getElementById('pjList');
   var empty = document.getElementById('pjEmpty');
-  var pager = document.getElementById('pjPager');
-  var bar = document.getElementById('pjBar');
-  var state = { kind: '', q: '', page: 1 };
+  var state = { kind: '', q: '', id: items[0] ? items[0].getAttribute('data-id') : '' };
+  var first = state.id;
 
-  // 주소의 ?type=team&q=…&page=2 로 탐색 상태를 되살린다 (상세에서 뒤로 왔을 때)
+  // 주소의 ?type=team&q=…&p=locori 로 보던 상태를 되살린다 (상세에서 뒤로 왔을 때)
   var params = new URLSearchParams(location.search);
   if (params.get('type') === 'team' || params.get('type') === 'personal') state.kind = params.get('type');
   if (location.hash === '#personal') state.kind = 'personal';   // 예전 주소 호환
   state.q = params.get('q') || '';
-  state.page = Math.max(1, parseInt(params.get('page'), 10) || 1);
+  state.id = params.get('p') || first;
   search.value = state.q;
 
   function saveUrl() {
     var p = new URLSearchParams();
     if (state.kind) p.set('type', state.kind);
     if (state.q) p.set('q', state.q);
-    if (state.page > 1) p.set('page', state.page);
+    if (state.id && state.id !== first) p.set('p', state.id);
     var qs = p.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
   }
@@ -75,10 +72,13 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       return (!state.kind || li.getAttribute('data-kind') === state.kind) &&
              (!q || li.getAttribute('data-q').indexOf(q) !== -1);
     });
-    var pages = Math.max(1, Math.ceil(hit.length / PER_PAGE));
-    if (state.page > pages) state.page = pages;
-    items.forEach(function (li) { li.hidden = true; });
-    hit.forEach(function (li, i) { li.hidden = i < (state.page - 1) * PER_PAGE || i >= state.page * PER_PAGE; });
+    // 고른 프로젝트가 걸러졌으면 남은 것 중 첫 번째를 연다
+    var open = hit.filter(function (li) { return li.getAttribute('data-id') === state.id; })[0] || hit[0];
+    items.forEach(function (li) {
+      li.hidden = hit.indexOf(li) === -1;
+      li.classList.toggle('is-open', li === open);
+      li.querySelector('.pj-pick').setAttribute('aria-expanded', li === open ? 'true' : 'false');
+    });
     list.hidden = hit.length === 0;
     empty.hidden = hit.length > 0;
     tabs.forEach(function (t) {
@@ -86,28 +86,27 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       t.classList.toggle('is-on', on);
       t.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    pager.innerHTML = '';
-    pager.hidden = pages <= 1;
-    for (var n = 1; pages > 1 && n <= pages; n++) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = n;
-      b.setAttribute('aria-label', n + '페이지');
-      if (n === state.page) b.setAttribute('aria-current', 'page');
-      b.addEventListener('click', (function (k) { return function () {
-        state.page = k; render(); saveUrl();
-        var top = bar.getBoundingClientRect().top + window.scrollY - 100;
-        window.scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      }; })(n));
-      pager.appendChild(b);
-    }
   }
 
-  tabs.forEach(function (t) {
-    t.addEventListener('click', function () { state.kind = t.getAttribute('data-kind'); state.page = 1; render(); saveUrl(); });
+  items.forEach(function (li) {
+    var pick = li.querySelector('.pj-pick');
+    pick.addEventListener('click', function () {
+      state.id = li.getAttribute('data-id'); render(); saveUrl();
+      // 휴대폰: 위에 열려 있던 내용이 접히며 화면이 밀리지 않게, 누른 이름을 화면 위쪽에 둔다
+      var top = pick.getBoundingClientRect().top;
+      if (top < 80) window.scrollBy(0, top - 80);
+    });
   });
-  search.addEventListener('input', function () { state.q = search.value; state.page = 1; render(); saveUrl(); });
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { state.kind = t.getAttribute('data-kind'); render(); saveUrl(); });
+  });
+  search.addEventListener('input', function () { state.q = search.value; render(); saveUrl(); });
   document.getElementById('pjReset').addEventListener('click', function () {
-    state = { kind: '', q: '', page: 1 }; search.value = ''; render(); saveUrl(); search.focus();
+    state = { kind: '', q: '', id: first }; search.value = ''; render(); saveUrl(); search.focus();
+  });
+  // 첫 화면을 다 불러온 뒤 나머지 사진을 미리 받아, 눌렀을 때 바로 보이게 한다
+  window.addEventListener('load', function () {
+    list.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
   });
 
   // 기술 스택 +N 펼치기 / 접기

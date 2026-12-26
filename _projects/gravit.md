@@ -10,6 +10,7 @@ role: 프론트엔드 — 데이터 계층 · 진입 화면 · HUD
 logo: /assets/images/projects/logos/gravit.svg
 thumbnail: /assets/images/projects/gravit-cover.jpg
 accent: "#7B6CF6"
+blog_color: "#C93D82"   # Projects 목록 · Tech Blog 목록에서 쓰는 프로젝트 색
 tint: "#EFEDFF"
 stack: [React 19, TypeScript, Vite, Three.js (R3F), Zustand, Spring Boot 4.1, Java 21, MySQL 8.4, Flyway, SSE]
 links:

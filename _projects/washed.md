@@ -10,6 +10,7 @@ role: 프로젝트 통합 · 백엔드(인증 · 알림)
 logo: /assets/images/projects/logos/washed.png
 thumbnail: /assets/images/projects/washed-cover.jpg
 accent: "#2F63B8"
+blog_color: "#2F6FD0"   # Projects 목록 · Tech Blog 목록에서 쓰는 프로젝트 색
 tint: "#EAF1FB"
 stack: [Next.js 16, React 19, TypeScript, Tailwind CSS 4, PostgreSQL (Neon), Web Push, Vercel, Claude Code]
 links:

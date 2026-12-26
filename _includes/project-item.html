@@ -1,24 +1,30 @@
-{% comment %} Projects 목록 카드 하나. 넓은 화면에서는 8줄 subgrid라 같은 줄의 영역 시작 위치가 맞는다 {% endcomment %}
+{% comment %} Projects 목록 하나: 왼쪽 이름(버튼) + 오른쪽 큰 화면. 고른 것만 is-open {% endcomment %}
 {% assign p = include.project %}
+{% assign pid = p.title | slugify %}
 {% assign hl = p.highlights | join: ' ' %}
 {% assign st = p.stack | join: ' ' %}
-<li class="pj-item" data-kind="{% if p.type == 'personal' %}personal{% else %}team{% endif %}" data-q="{{ p.title | append: ' ' | append: p.summary | append: ' ' | append: p.role | append: ' ' | append: st | append: ' ' | append: hl | downcase | escape }}" style="--c: {{ p.accent | default: '#6533EE' }};">
-  <a class="pj-thumb" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
-    <img src="{{ p.thumbnail | relative_url }}" alt="" width="1400" height="787" loading="{% if include.index <= 3 %}eager{% else %}lazy{% endif %}" decoding="async">
-    <span class="pj-num">{{ include.num }}</span>
-  </a>
-  <p class="pj-meta"><b class="pj-kind">{% if p.type == 'personal' %}개인{% else %}팀{% endif %}</b>{{ p.period }}{% if p.team %} · {{ p.team }}{% endif %}</p>
-  <h2 class="pj-title"><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h2>
-  <p class="pj-summary">{{ p.summary }}</p>
-  <p class="pj-role"><strong>내 역할</strong>{{ p.role }}</p>
-  {% if p.highlights %}
-  <ul class="pj-highlights">
-    {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
-  </ul>
-  {% else %}<div class="pj-highlights" aria-hidden="true"></div>{% endif %}
-  <div class="pj-stack">
-    {% for s in p.stack %}<span{% if forloop.index > 5 %} class="is-extra" hidden{% endif %}>{{ s }}</span>{% endfor %}
-    {% if p.stack.size > 5 %}<button type="button" class="pj-stack-more" aria-expanded="false" aria-label="기술 {{ p.stack.size | minus: 5 }}개 더 보기">+{{ p.stack.size | minus: 5 }}</button>{% endif %}
+<li class="pj-item{% if include.index == 1 %} is-open{% endif %}" data-id="{{ pid }}" data-kind="{% if p.type == 'personal' %}personal{% else %}team{% endif %}" data-q="{{ p.title | append: ' ' | append: p.summary | append: ' ' | append: p.role | append: ' ' | append: st | append: ' ' | append: hl | downcase | escape }}" style="--c: {{ p.blog_color | default: p.accent | default: '#6533EE' }};">
+  <button type="button" class="pj-pick" aria-expanded="{% if include.index == 1 %}true{% else %}false{% endif %}" aria-controls="pj-{{ pid }}">
+    <span class="pj-logo"><img src="{{ p.logo | relative_url }}" alt="" width="29" height="29"></span>
+    <span class="pj-name"><strong>{{ p.title }}</strong><small>{% if p.type == 'personal' %}개인{% else %}팀{% endif %} · {{ p.start | date: '%Y.%m' }}</small></span>
+    <span class="pj-mark" aria-hidden="true"></span>
+    <span class="pj-about">{{ p.summary }}<b>내 역할</b>{{ p.role }}</span>
+  </button>
+  <div class="pj-panel" id="pj-{{ pid }}">
+    <a class="pj-shot" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+      <img src="{{ p.thumbnail | relative_url }}" alt="" width="1400" height="787" loading="{% if include.index == 1 %}eager{% else %}lazy{% endif %}" decoding="async">
+    </a>
+    {% if p.highlights %}
+    <ul class="pj-highlights">
+      {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    <div class="pj-foot">
+      <div class="pj-stack">
+        {% for s in p.stack %}<span{% if forloop.index > 4 %} class="is-extra" hidden{% endif %}>{{ s }}</span>{% endfor %}
+        {% if p.stack.size > 4 %}<button type="button" class="pj-stack-more" aria-expanded="false" aria-label="기술 {{ p.stack.size | minus: 4 }}개 더 보기">+{{ p.stack.size | minus: 4 }}</button>{% endif %}
+      </div>
+      <a class="pj-more" href="{{ p.url | relative_url }}" aria-label="{{ p.title }} 자세히 보기">자세히 보기 <span aria-hidden="true">&rarr;</span></a>
+    </div>
   </div>
-  <a class="pj-more" href="{{ p.url | relative_url }}">자세히 보기 <span aria-hidden="true">&rarr;</span></a>
 </li>
