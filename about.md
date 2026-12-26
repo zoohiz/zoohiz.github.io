@@ -940,10 +940,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d4">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"></rect><path d="M12 8.5v7"></path><path d="M8.5 12h7"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"></path></svg>
         </div>
-        <h3>불편하면 직접 만들어 봐요</h3>
-        <p>팀 프로젝트에서 이슈를 보기 불편해서<br>노선도로 보여 주는 IssuRO를 만들었어요.</p>
+        <h3>사용자의 불편을 먼저 찾아요</h3>
+        <p>쓰는 사람 입장에서 어디가 불편한지<br>알아내려고 노력해요.</p>
       </div>
 
       <div class="ab-trait ab-rise d5">
@@ -956,10 +956,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d6">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4"></path><path d="M20 16H6M10 12l-4 4 4 4"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path><path d="M20 9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3.5-3H12"></path></svg>
         </div>
-        <h3>맡은 영역을 가리지 않아요</h3>
-        <p>프로젝트에 필요한 자리에 맞춰<br>백엔드와 프론트엔드를 오가며 맡았어요.</p>
+        <h3>막히면 묻고 함께 풀어요</h3>
+        <p>혼자 오래 붙잡고 있지 않고<br>팀원과 이야기하며 답을 찾아요.</p>
       </div>
 
     </section>
