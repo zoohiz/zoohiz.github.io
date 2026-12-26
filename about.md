@@ -956,10 +956,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d6">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h14M14 4l4 4-4 4"></path><path d="M20 16H6M10 12l-4 4 4 4"></path></svg>
         </div>
-        <h3>정한 내용은 문서로 맞춰요</h3>
-        <p>팀에서 정한 규칙과 API 약속을 글로 정리해<br>모두 같은 기준으로 작업하게 해요.</p>
+        <h3>맡은 영역을 가리지 않아요</h3>
+        <p>프로젝트에 필요한 자리에 맞춰<br>백엔드와 프론트엔드를 오가며 맡았어요.</p>
       </div>
 
     </section>
