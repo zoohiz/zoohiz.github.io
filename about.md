@@ -956,10 +956,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d6">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3.5V14H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path><path d="M20 9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v3l-3.5-3H12"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"></path><path d="M6 4.5h12l-2.5 4 2.5 4H6"></path></svg>
         </div>
-        <h3>막히면 묻고 함께 풀어요</h3>
-        <p>혼자 오래 붙잡고 있지 않고<br>팀원과 이야기하며 답을 찾아요.</p>
+        <h3>맡은 일은 끝까지 마무리해요</h3>
+        <p>중간에 막혀도 놓지 않고<br>쓸 수 있는 상태가 될 때까지 챙겨요.</p>
       </div>
 
     </section>
