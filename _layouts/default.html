@@ -30,10 +30,10 @@
         BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     }
 
-    /* 기본 크기 90%: 브라우저를 90%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%).
+    /* 기본 크기 95%: 브라우저를 95%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%).
        vw · vh는 zoom만큼 줄어드니 화면을 꽉 채울 때는 var(--z)로 나눈다 */
     :root { --z: 1; }
-    @media (min-width: 1025px) { :root { --z: 0.9; zoom: 0.9; } }
+    @media (min-width: 1025px) { :root { --z: 0.95; zoom: 0.95; } }
 
     /* ===== 상단바 래퍼 (드롭다운의 위치 기준) ===== */
     .nav-wrap {

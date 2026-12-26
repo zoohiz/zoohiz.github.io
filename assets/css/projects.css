@@ -7,8 +7,6 @@
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .pj-page button, .pj-page input { font-family: inherit; letter-spacing: inherit; }
 
-/* 목록 화면만 한 단계 더 작게 (헤더는 다른 페이지와 같은 크기) */
-@media (min-width: 1025px) { .pj-page { zoom: 0.9; } }
 
 /* ---- 제목 + zoohi's lab ---- 제목 · 설명 · 필터 · 검색 글자는 tech-blog.css와 같은 값으로 맞춘다 */
 .pj-intro { position: relative; margin: 0 0 3.2rem; }
@@ -56,7 +54,6 @@
 .pj-about b { display: block; margin-top: 12px; color: color-mix(in srgb, var(--c) 82%, #000); font-size: 12.5px; }
 
 .is-open > .pj-pick { padding: 20px 18px 22px; border-color: #e4e1ee; background: #fff; box-shadow: 0 8px 26px rgba(40, 32, 90, .08); cursor: default; }
-.is-open .pj-logo { background: color-mix(in srgb, var(--c) 12%, #fff); }
 .is-open .pj-name strong { color: var(--ink); }
 .is-open .pj-mark { color: var(--c); opacity: 1; }
 .is-open .pj-about { display: block; }
