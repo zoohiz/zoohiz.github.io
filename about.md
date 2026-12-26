@@ -956,10 +956,10 @@ permalink: /about/
 
       <div class="ab-trait ab-rise d6">
         <div class="ab-trait-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"></rect><path d="M11 18h2"></path></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg>
         </div>
-        <h3>직접 써 보면서 불편한 걸 찾아요</h3>
-        <p>만든 걸 사용자처럼 써 보다가<br>걸리는 부분이 보이면 붙잡고 고쳐요.</p>
+        <h3>정한 내용은 문서로 맞춰요</h3>
+        <p>팀에서 정한 규칙과 API 약속을 글로 정리해<br>모두 같은 기준으로 작업하게 해요.</p>
       </div>
 
     </section>

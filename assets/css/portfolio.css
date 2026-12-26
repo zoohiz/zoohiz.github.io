@@ -310,8 +310,7 @@
 .t-ok { color: #22c55e; font-size: 0.7em; vertical-align: 0.15em; }
 .t-out a { color: #b9b4d6; text-decoration: none; border-bottom: 1px dashed rgba(169, 156, 255, 0.5); }
 .t-out a:hover { color: #fff; border-bottom-color: #fff; }
-.t-ls a { margin-right: 1.4rem; color: #8fd3ff; border-bottom: 0; }
-.t-ls a:hover { text-decoration: underline; }
+.t-out .t-blog { color: #8fd3ff; border-bottom-color: rgba(143, 211, 255, 0.5); }
 .t-in { animation: tIn 0.25s ease-out both; }
 @keyframes tIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 .t-cursor {
