@@ -1,6 +1,6 @@
 # CLAUDE.md — 포트폴리오 사이트 작업 가이드
 
-이 저장소는 정주희의 포트폴리오(https://jhee0209.github.io)다. 홈 · 프로젝트 · 포트폴리오용 Tech Blog · About으로 이루어진다.
+이 저장소는 정주희의 포트폴리오(https://zoohiz.github.io)다. 홈 · 프로젝트 · 포트폴리오용 Tech Blog · About으로 이루어진다.
 
 ---
 
@@ -8,10 +8,10 @@
 
 | 글 | 저장소 |
 |----|--------|
-| 공부 기록 — 개념 정리, 트러블슈팅 (`/note`, `/trouble`, `/learn`) | **my-blog** (https://github.com/JHee0209/my-blog). 이 저장소에 쓰지 않는다 |
+| 공부 기록 — 개념 정리, 트러블슈팅 (`/note`, `/trouble`, `/learn`) | **TIL** (https://github.com/zoohiz/TIL). 이 저장소에 쓰지 않는다 |
 | 포트폴리오용 글 — 프로젝트에서 고민한 문제, 설계 결정, 해결 과정 | 이 저장소의 `_posts/` |
 
-공부 기록을 써 달라고 하면 my-blog 저장소에서 작업한다.
+공부 기록을 써 달라고 하면 TIL 저장소에서 작업한다.
 
 ---
 

@@ -19,7 +19,7 @@ summary:
     text: 사용자가 고른 저장소만 읽기 전용으로 받는 GitHub App으로 바꾸고, state 없는 설치 콜백은 암호화 표시 쿠키로 막았다.
   - label: 결과
     text: 비공개 저장소를 읽기 전용으로 조회. 함수 13개로 멈춘 배포는 6개로 합치고, 12개를 넘으면 CI가 실패하도록 고정했다.
-role: "1인 프로젝트 — 설계 · 구현 · 테스트 · 배포 전부 ([#7](https://github.com/JHee0209/IssuRO/pull/7) · [#8](https://github.com/JHee0209/IssuRO/pull/8) · [#10](https://github.com/JHee0209/IssuRO/pull/10) · [#11](https://github.com/JHee0209/IssuRO/pull/11) · [#12](https://github.com/JHee0209/IssuRO/pull/12))"
+role: "1인 프로젝트 — 설계 · 구현 · 테스트 · 배포 전부 ([#7](https://github.com/zoohiz/IssuRO/pull/7) · [#8](https://github.com/zoohiz/IssuRO/pull/8) · [#10](https://github.com/zoohiz/IssuRO/pull/10) · [#11](https://github.com/zoohiz/IssuRO/pull/11) · [#12](https://github.com/zoohiz/IssuRO/pull/12))"
 ---
 
 

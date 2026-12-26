@@ -1060,7 +1060,7 @@ permalink: /about/
 
           <div class="ab-step now">
             <span class="ab-step-title">부트캠프 수강</span>
-            <a class="ab-step-link" href="https://jhee0209.github.io/my-blog/" target="_blank" rel="noopener">배운 내용을 정리한 공부 블로그 ↗</a>
+            <a class="ab-step-link" href="https://zoohiz.github.io/TIL/" target="_blank" rel="noopener">배운 내용을 정리한 공부 블로그 ↗</a>
           </div>
 
           <div class="ab-step">

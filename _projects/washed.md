@@ -18,7 +18,7 @@ links:
     url: https://washed-eulji.vercel.app
     kind: live
   - label: GitHub 저장소
-    url: https://github.com/JHee0209/Washed
+    url: https://github.com/zoohiz/Washed
     kind: code
 files:
   - label: 최종 발표 자료
@@ -65,7 +65,7 @@ stack_flow:
       sub: PR마다 미리보기 배포
 architecture:
   caption: Next.js 하나로 화면과 서버 API를 함께 만들었다. 배정 · 만료 · 권한 · 시간 정책은 브라우저가 아니라 서버가 판정한다.
-  repo: https://github.com/JHee0209/Washed
+  repo: https://github.com/zoohiz/Washed
   layers:
     - name: 사용자
       nodes:
@@ -210,7 +210,7 @@ Washed는 이 과정을 하나의 상태 흐름으로 묶었다. 학생은 방�
 - **경고 시각과 다음 배정 예상 시간** — 정책 시간을 화면에 정확히 보여 주기
 - **통합 흐름 관리** — README와 dev 통합 흐름 정리
 
-대표 PR: [#15](https://github.com/JHee0209/Washed/pull/15) · [#16](https://github.com/JHee0209/Washed/pull/16) · [#17](https://github.com/JHee0209/Washed/pull/17) · [#23](https://github.com/JHee0209/Washed/pull/23) · [#27](https://github.com/JHee0209/Washed/pull/27) · [#70](https://github.com/JHee0209/Washed/pull/70) · [#71](https://github.com/JHee0209/Washed/pull/71) · [#73](https://github.com/JHee0209/Washed/pull/73) · [#83](https://github.com/JHee0209/Washed/pull/83) · [#88](https://github.com/JHee0209/Washed/pull/88) · [#90](https://github.com/JHee0209/Washed/pull/90)
+대표 PR: [#15](https://github.com/zoohiz/Washed/pull/15) · [#16](https://github.com/zoohiz/Washed/pull/16) · [#17](https://github.com/zoohiz/Washed/pull/17) · [#23](https://github.com/zoohiz/Washed/pull/23) · [#27](https://github.com/zoohiz/Washed/pull/27) · [#70](https://github.com/zoohiz/Washed/pull/70) · [#71](https://github.com/zoohiz/Washed/pull/71) · [#73](https://github.com/zoohiz/Washed/pull/73) · [#83](https://github.com/zoohiz/Washed/pull/83) · [#88](https://github.com/zoohiz/Washed/pull/88) · [#90](https://github.com/zoohiz/Washed/pull/90)
 
 ## 무엇을 바꿨나
 

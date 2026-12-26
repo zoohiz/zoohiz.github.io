@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jhee0209.github.io/my-blog/sitemap.xml
+Sitemap: https://zoohiz.github.io/TIL/sitemap.xml

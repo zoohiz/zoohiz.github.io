@@ -2,23 +2,23 @@
 
 정주희의 포트폴리오와 기술 블로그입니다.
 
-**→ https://jhee0209.github.io**
+**→ https://zoohiz.github.io**
 
 | 페이지 | 볼 수 있는 것 |
 |---|---|
-| [Home](https://jhee0209.github.io/) | 한 줄 소개 · 최근 프로젝트 · 최근 글 |
-| [Projects](https://jhee0209.github.io/projects/) | 팀 · 개인 프로젝트 4개. 프로젝트마다 구조도, 내가 맡은 부분, 문제 해결 과정 |
-| [Tech Blog](https://jhee0209.github.io/blog/) | 프로젝트에서 마주친 문제와 해결 과정 |
-| [About](https://jhee0209.github.io/about/) | 핵심역량 · Skills · 학력 · 자격증 |
+| [Home](https://zoohiz.github.io/) | 한 줄 소개 · 최근 프로젝트 · 최근 글 |
+| [Projects](https://zoohiz.github.io/projects/) | 팀 · 개인 프로젝트 4개. 프로젝트마다 구조도, 내가 맡은 부분, 문제 해결 과정 |
+| [Tech Blog](https://zoohiz.github.io/blog/) | 프로젝트에서 마주친 문제와 해결 과정 |
+| [About](https://zoohiz.github.io/about/) | 핵심역량 · Skills · 학력 · 자격증 |
 
 ## 프로젝트
 
 | 프로젝트 | 기간 | 한 줄 소개 | 맡은 일 |
 |---|---|---|---|
-| [IssuRO](https://jhee0209.github.io/projects/issuro/) | 2026.12 · 개인 | 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스 | 기획 · 디자인 · 개발 |
-| [LOCORI](https://jhee0209.github.io/projects/locori/) | 2026.11 – 12 · 5명 | 한 골목의 가게들이 함께 쓰는 예약 CRM | 코스 추천 · 쿠폰 · 시드 데이터 · API 계약 |
-| [GRAVIT](https://jhee0209.github.io/projects/gravit/) | 2026.11 · 4명 | 팀 레포 활동을 3D 우주정거장 사무실로 보여 주는 팀 프로젝트용 LMS | 데이터 계층 · 진입 화면 · HUD |
-| [Washed](https://jhee0209.github.io/projects/washed/) | 2026.09 · 4명 | 기숙사 공용 세탁기 원격 줄서기 · 자동 배정 서비스 | 프로젝트 통합 · 인증 · 알림 |
+| [IssuRO](https://zoohiz.github.io/projects/issuro/) | 2026.12 · 개인 | 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스 | 기획 · 디자인 · 개발 |
+| [LOCORI](https://zoohiz.github.io/projects/locori/) | 2026.11 – 12 · 5명 | 한 골목의 가게들이 함께 쓰는 예약 CRM | 코스 추천 · 쿠폰 · 시드 데이터 · API 계약 |
+| [GRAVIT](https://zoohiz.github.io/projects/gravit/) | 2026.11 · 4명 | 팀 레포 활동을 3D 우주정거장 사무실로 보여 주는 팀 프로젝트용 LMS | 데이터 계층 · 진입 화면 · HUD |
+| [Washed](https://zoohiz.github.io/projects/washed/) | 2026.09 · 4명 | 기숙사 공용 세탁기 원격 줄서기 · 자동 배정 서비스 | 프로젝트 통합 · 인증 · 알림 |
 
 ## 이 사이트는
 
@@ -148,7 +148,7 @@ architecture:
 
 ## 블로그 글 쓰기
 
-**공부 기록(개념 정리 · 트러블슈팅)은 이 저장소가 아니라 [my-blog](https://github.com/JHee0209/my-blog)에 쓴다.**
+**공부 기록(개념 정리 · 트러블슈팅)은 이 저장소가 아니라 [TIL](https://github.com/zoohiz/TIL)에 쓴다.**
 
 이 Tech Blog에는 프로젝트를 하며 부딪힌 문제, 고른 방법, 결과처럼 포트폴리오로 보여 줄 글만 올린다.
 
