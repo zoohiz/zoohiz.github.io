@@ -133,15 +133,23 @@
   .pj-more { text-align: center; }
 }
 
+/* ---- PC: 제목 · 설명 · 필터 · 검색 크기 (tech-blog.css의 PC 값과 같이 고칠 것) ---- */
+@media (min-width: 1001px) {
+  .pj-intro h1 { font-size: 2.95rem; }
+  .pj-intro p { margin-top: .6rem; font-size: 1.13rem; }
+  .pj-lab { width: 181px; top: -2px; }
+  .pj-tab { height: 43px; padding: 0 1rem; font-size: 1.08rem; }
+  .pj-search { flex-basis: 310px; }
+  .pj-search svg { width: 18px; height: 18px; }
+  .pj-search input { height: 47px; padding-left: calc(1.7rem + 18px); font-size: 1rem; }
+}
+
 /* ---- PC: 한 화면에 다 들어오게 하고, 프로젝트가 많아지면 왼쪽 목록만 스크롤한다 ----
    화면 높이가 너무 낮으면(620px 아래) 억지로 줄이지 않고 원래처럼 페이지를 스크롤한다 */
 @media (min-width: 1001px) and (min-height: 620px) {
   .pj-page { display: flex; flex-direction: column; height: calc((100vh - 78px * var(--bar, 1)) / var(--z, 1)); padding: 38px 0 28px; }
-  .pj-intro { flex: none; margin-bottom: 26px; }
-  .pj-intro h1 { font-size: 3.3rem; }
-  .pj-intro p { margin-top: .7rem; font-size: 1.2rem; }
-  .pj-lab { width: 196px; top: 0; }
-  .pj-bar { flex: none; margin-bottom: 20px; padding-bottom: .9rem; }
+  .pj-intro { flex: none; margin-bottom: 22px; }
+  .pj-bar { flex: none; margin-bottom: 20px; padding-bottom: .85rem; }
 
   .pj-stage { position: relative; flex: 1; min-height: 0; }
   .pj-stage:has(.pj-list[hidden]) { display: none; }

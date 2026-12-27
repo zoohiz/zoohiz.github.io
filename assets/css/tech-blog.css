@@ -1,13 +1,6 @@
 /* =========================================================
    Tech Blog 목록 — 확정 시안(2열 카드 · 파스텔 3D 썸네일) 기준
    ========================================================= */
-@font-face {
-  font-family: "Caveat";
-  src: url("../fonts/caveat-latin-500.woff2") format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
 .tb { --ink: #17151c; --text: #3b3f4a; --muted: #5f6672; --faint: #8b929c; --line: #e6e8ec; --brand: #6935ED;
   width: min(88%, calc(1200px * var(--bar, 1) / var(--z, 1))); margin: 0 auto; padding: 4.2rem 0 6rem;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--text); }
@@ -19,10 +12,9 @@
 .tb-dot { color: var(--brand); }
 .tb-head p { margin: 1.1rem 0 0; color: var(--muted); font-size: 1.32rem; line-height: 1.5; letter-spacing: -0.01em; word-break: keep-all; }
 
-.tb-note { position: relative; display: flex; align-items: center; margin: 0 0.6rem 3rem 0; color: #9b85f2; transform: rotate(-4deg); flex: none; }
-.tb-note-arrow { width: 128px; height: 52px; margin-right: 0.45rem; }
-.tb-note-text { font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive; font-size: 1.95rem; font-weight: 500; line-height: 1; white-space: nowrap; }
-.tb-note-spark { position: absolute; right: -22px; top: -20px; width: 24px; height: 24px; }
+/* Projects의 zoohi's lab과 같은 글씨 · 색 · 크기 + 앞에 화살표 (글자 높이가 같도록 폭 = lab 폭 × 522/267) */
+.tb-note { position: absolute; right: 1%; top: -6px; width: 342px; color: #7849ec; pointer-events: none; }
+.tb-note svg { display: block; width: 100%; height: auto; }
 
 /* ---- 개념 공부(TIL)로 가는 띠 ---- */
 .tb-til { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 2rem; height: 132px; margin-top: 2.4rem; padding-left: 2rem; border-radius: 20px; background: #f1edff; color: #5b5576; text-decoration: none; overflow: hidden; word-break: keep-all; transition: background .25s; }
@@ -94,7 +86,6 @@
 
 @media (max-width: 1024px) {
   .tb-head h1 { font-size: 3.3rem; }
-  .tb-note { transform: rotate(-4deg) scale(.85); transform-origin: right bottom; margin-right: 0; }
   .tb-item h2 { font-size: 1.35rem; }
 }
 @media (max-width: 860px) {
@@ -124,17 +115,21 @@
 /* ---- PC: Projects와 같은 크기 · 여백으로 맞추고, 글은 3열로 작게 (projects.css의 PC 값과 같이 고칠 것) ---- */
 @media (min-width: 1025px) {
   .tb { padding: 38px 0 2.6rem; }
-  .tb-head h1 { font-size: 3.3rem; }
-  .tb-head p { margin-top: .7rem; font-size: 1.2rem; }
-  .tb-note { margin: 0 .6rem 1.7rem 0; transform: rotate(-4deg) scale(.86); transform-origin: right bottom; }
-  .tb-til { grid-template-columns: minmax(0, 1fr) 250px; height: 96px; margin-top: 26px; padding-left: 1.7rem; border-radius: 18px; }
-  .tb-til b { font-size: 1.15rem; }
-  .tb-til-desc { margin-top: .2rem; font-size: .97rem; }
-  .tb-til img { width: 250px; height: 84px; }
-  .tb-bar { margin-top: 22px; padding-bottom: .9rem; }
-  .tb-list { max-width: none; gap: 2.6rem 1.9rem; margin-top: 24px; }
-  .tb-cat { margin-top: .95rem; font-size: .95rem; }
-  .tb-item h2 { margin-top: .4rem; font-size: 1.25rem; line-height: 1.42; }
+  .tb-head h1 { font-size: 2.95rem; }
+  .tb-head p { margin-top: .6rem; font-size: 1.13rem; }
+  .tb-note { width: 354px; top: -7px; }
+  .tb-til { grid-template-columns: minmax(0, 1fr) 238px; height: 91px; margin-top: 24px; padding-left: 1.6rem; border-radius: 18px; }
+  .tb-til b { font-size: 1.1rem; }
+  .tb-til-desc { margin-top: .15rem; font-size: .94rem; }
+  .tb-til img { width: 238px; height: 79px; }
+  .tb-bar { margin-top: 20px; padding-bottom: .85rem; }
+  .tb-tab { height: 43px; padding: 0 1rem; font-size: 1.08rem; }
+  .tb-search { flex-basis: 310px; height: 47px; }
+  .tb-search svg { width: 18px; height: 18px; }
+  .tb-search input { font-size: 1rem; }
+  .tb-list { max-width: none; gap: 2.4rem 1.9rem; margin-top: 22px; }
+  .tb-cat { margin-top: .85rem; font-size: .92rem; }
+  .tb-item h2 { margin-top: .38rem; font-size: 1.2rem; line-height: 1.42; }
   .tb-desc { margin-top: .55rem; }
   .tb-meta { margin-top: .7rem; font-size: .87rem; }
 }
