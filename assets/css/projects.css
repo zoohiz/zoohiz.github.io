@@ -145,3 +145,6 @@
   .pj-highlights { flex: none; margin-top: 22px; }
   .pj-foot { flex: none; margin-top: 18px; }
 }
+/* 목록 스크롤 막대는 목록과 오른쪽 카드 사이에 */
+@media (min-width: 1001px) and (min-height: 620px) { .pj-stage > .scroll-rail { right: auto; left: 408px; } }
+@media (max-width: 1000px), (max-height: 619px) { .pj-stage > .scroll-rail { display: none; } }
