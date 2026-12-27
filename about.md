@@ -1115,7 +1115,7 @@ permalink: /about/
       <div class="ab-ct-links">
         <a href="mailto:dodyo0293@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7.5l8 6 8-6"></path></svg><span><b>Email</b><small>dodyo0293@gmail.com</small></span></a>
         <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">{% include icon-github.html %}<span><b>GitHub</b><small>{{ site.github_username }}</small></span></a>
-        <a href="{{ '/정주희-이력서.pdf' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span><b>이력서</b><small>PDF로 보기</small></span></a>
+        <a href="{{ '/정주희-이력서.pdf' | relative_url }}#page=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span><b>이력서</b><small>PDF로 보기</small></span></a>
       </div>
     </section>
 
