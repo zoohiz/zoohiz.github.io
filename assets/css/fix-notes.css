@@ -6,12 +6,20 @@
 .fx a:focus-visible, .fx summary:focus-visible, .fx-tabs button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 
 /* 책갈피 — 흰 종이 탭 하나가 고른 제목으로 미끄러져 노트와 이어진다 */
-.fx-tabs { position: relative; z-index: 2; display: flex; gap: .4rem; margin: 0 28px; }
+.fx-tabs { position: relative; z-index: 2; display: flex; margin: 0 28px; }
 .fx-tabs button { position: relative; z-index: 1; padding: .75rem 1.35rem .8rem; border: 0; background: none; color: #565168; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
 /* 안 고른 책갈피도 뒤에 겹친 종이처럼 보이게 한다 (배경과 같으면 탭인지 알기 어렵다) */
 .fx-tabs button::after { content: ""; position: absolute; z-index: -1; inset: 6px 0 0; border: 1px solid #dcd6ec; border-bottom: 0; border-radius: 12px 12px 0 0; background: #ece8f8; transition: background .2s, inset .2s; }
 .fx-tabs button:hover::after { inset: 2px 0 0; background: #f4f1fc; }
 .fx-tabs button[aria-selected="true"]::after { opacity: 0; }
+/* 틈 없이 겹쳐 꽂는다: 앞 장이 위, 고른 장이 맨 위 */
+.fx-tabs button + button { margin-left: -14px; padding-left: calc(1.35rem + 8px); }
+.fx-tabs button:not(:last-child) { padding-right: calc(1.35rem + 7px); }
+.fx-tabs button:nth-child(1) { z-index: 4; }
+.fx-tabs button:nth-child(2) { z-index: 3; }
+.fx-tabs button:nth-child(3) { z-index: 2; }
+.fx-tabs button[aria-selected="true"] { z-index: 6; }
+.fx-tabs::after { z-index: 5; }
 .fx-tabs em { display: inline-grid; place-items: center; width: 21px; height: 21px; margin-right: .5rem; border-radius: 50%; background: #fff; color: #6d6780; font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: 0; line-height: 1; vertical-align: .08em; transition: background .2s, color .2s; }
 .fx-tabs button[aria-selected="true"] em { background: var(--c); color: #fff; }
 .fx-tabs button:hover, .fx-tabs button[aria-selected="true"] { color: #191725; }
@@ -126,8 +134,10 @@
 
 @media (prefers-reduced-motion: reduce) { .fx *, .fx *::before, .fx-tabs::after { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
 @media (max-width: 860px) {
-  .fx-tabs { gap: 0; margin: 0 6px; }
+  .fx-tabs { margin: 0 6px; }
   .fx-tabs button { flex: 1; padding: .7rem 0 .75rem; font-size: .9rem; white-space: nowrap; }
+  .fx-tabs button + button { margin-left: -12px; padding-left: 8px; }
+  .fx-tabs button:not(:last-child) { padding-right: 6px; }
   .fx-tabs em { width: 18px; height: 18px; margin-right: .3rem; font-size: .72rem; }
   .fx-next { padding: 1rem 1.2rem; gap: .2rem .8rem; }
   .fx-next b { font-size: .98rem; }
