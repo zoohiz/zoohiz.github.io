@@ -56,16 +56,14 @@
   padding: 0 1.5rem;
 }
 
-/* ---- 등장 애니메이션 ---- */
+/* ---- 등장 애니메이션 (홈 첫 화면): 8px만, 0.5초 ---- */
 .pf-rise {
   opacity: 0;
-  transform: translateY(18px);
-  animation: pfRise 0.75s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
+  transform: translateY(8px);
+  animation: pfRise 0.5s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
 }
 @keyframes pfRise { to { opacity: 1; transform: translateY(0); } }
-.d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; }
-.d3 { animation-delay: 0.25s; } .d4 { animation-delay: 0.35s; }
-.d5 { animation-delay: 0.45s; }
+.d1 { animation-delay: 0s; } .d2 { animation-delay: 0.06s; }
 /* 프로젝트 상세: 제자리에서 한 번에 또렷해진다 (About · Projects와 같은 0.24초). pf-rise는 홈에서만 쓴다 */
 .pf-soft { animation: pfSoft 0.24s ease-out; }
 @keyframes pfSoft { from { opacity: 0.45; } }
@@ -264,7 +262,7 @@
 }
 @keyframes hxSpin { to { --hx-angle: 360deg; } }
 .hx-term.pf-rise {
-  animation: pfRise 0.75s cubic-bezier(0.22, 0.68, 0.24, 1) 0.15s forwards, hxSpin 6s linear infinite;
+  animation: pfRise 0.5s cubic-bezier(0.22, 0.68, 0.24, 1) 0.06s forwards, hxSpin 6s linear infinite;
 }
 .hx-term-inner { border-radius: 17.5px; background: #1c1b28; overflow: hidden; }
 .hx-term-bar {
