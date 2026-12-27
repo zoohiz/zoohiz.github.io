@@ -1,0 +1,131 @@
+/* 프로젝트 상세 · 직접 고친 문제 노트 */
+.fx, .fx * { box-sizing: border-box; }
+.fx { margin-bottom: 3.4rem; color: #242235; font-size: 1rem; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+.fx p, .fx h2, .fx h3, .fx ul, .fx ol, .fx dl, .fx dd, .fx figure { margin: 0; padding: 0; list-style: none; }
+.fx [hidden] { display: none; }
+.fx a:focus-visible, .fx summary:focus-visible, .fx-tabs button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+
+/* 책갈피 — 글자만 두고, 고른 제목 아래로 가는 끈 하나가 노트 안으로 내려온다 */
+.fx-tabs { position: relative; z-index: 2; display: flex; gap: 2.6rem; margin: 0 48px; }
+.fx-tabs button { position: relative; padding: 0 0 .75rem; border: 0; background: none; color: #858097; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
+.fx-ribbon { position: absolute; left: 1px; top: 100%; width: 9px; height: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%); transition: height .45s cubic-bezier(.3, 1.4, .5, 1); }
+.fx-tabs button:hover { color: #242235; }
+.fx-tabs button:hover .fx-ribbon { height: 12px; }
+.fx-tabs button[aria-selected="true"] { color: #191725; font-weight: 800; }
+.fx-tabs button[aria-selected="true"] .fx-ribbon { height: 32px; }
+.fx s { text-decoration-thickness: 1px; }
+
+.fx-page { position: relative; overflow: hidden; border: 1px solid #e2ddef; border-radius: 16px; background: #fff; box-shadow: 0 14px 40px rgba(68, 54, 109, .08); }
+/* 움직임 — 노트를 넘기면 막대가 자라고, 원인부터 결과까지 차례로 나온다 */
+.fx-page.is-wait .fx-row u { transform: scaleX(0); }
+.fx-page.is-wait mark { background-size: 0 100%; }
+.fx-page.is-in .fx-left h2, .fx-page.is-in .fx-right li { animation: fxup .5s cubic-bezier(.2, .7, .2, 1) backwards; }
+.fx-page.is-in .fx-right li:nth-child(1) { animation-delay: .12s; }
+.fx-page.is-in .fx-right li:nth-child(2) { animation-delay: .24s; }
+.fx-page.is-in .fx-right li:nth-child(3) { animation-delay: .36s; }
+.fx-page.is-in mark { animation: fxmark .6s .25s ease-out backwards; }
+.fx-page.is-in .fx-row u { animation: fxbar .8s .15s cubic-bezier(.2, .7, .2, 1) backwards; }
+.fx-page.is-in .fx-row:nth-of-type(2) u { animation-delay: .27s; }
+.fx-page.is-in .fx-row:nth-of-type(3) u { animation-delay: .39s; }
+.fx-why[open] .fx-cmp li, .fx-why[open] .fx-cmp dl { animation: fxup .4s cubic-bezier(.2, .7, .2, 1) backwards; }
+.fx-why[open] .fx-cmp li:nth-child(2) { animation-delay: .06s; }
+.fx-why[open] .fx-cmp li:nth-child(3) { animation-delay: .12s; }
+.fx-why[open] .fx-cmp li:nth-child(4), .fx-why[open] .fx-cmp dl { animation-delay: .18s; }
+.fx-eyes { transition: transform .18s ease-out; }
+@keyframes fxup { from { opacity: 0; transform: translateY(12px); } }
+@keyframes fxbar { from { transform: scaleX(0); } }
+@keyframes fxmark { from { background-size: 0 100%; } }
+.fx-book { display: grid; grid-template-columns: 52% 48%; }
+.fx-left, .fx-right { position: relative; padding: 3.7rem 3rem 2.6rem; }
+.fx-left { background: linear-gradient(rgba(117, 100, 173, .05) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(117, 100, 173, .05) 1px, transparent 1px) 0 0/24px 24px, #fcfbff; }
+.fx .fx-right { padding: 3.9rem 3rem 2.6rem 3.4rem; }
+.fx-right::before { content: ""; position: absolute; left: -7px; top: 14px; bottom: 14px; width: 14px; background: radial-gradient(circle, #fff 3px, #d5d0e4 3.4px 4.4px, transparent 5px) center/14px 32px; }
+.fx-face { display: block; width: 54px; }
+.fx h2 { margin: .9rem 0 1.6rem; color: #191725; font-size: 1.85rem; font-weight: 800; letter-spacing: -.045em; line-height: 1.42; }
+.fx mark { background: linear-gradient(transparent 62%, var(--bg) 62%) 0 0/100% 100% no-repeat; color: inherit; }
+.fx figure { padding: 1.15rem 1.35rem 1rem; border: 1px solid #e8e5f2; border-radius: 14px; background: #fff; }
+.fx figcaption { margin-bottom: .7rem; font-size: .9rem; font-weight: 700; }
+.fx-row { display: grid; grid-template-columns: 4.8rem 1fr 3.8rem; gap: .8rem; align-items: center; padding: .28rem 0; font-size: .87rem; font-variant-numeric: tabular-nums; }
+.fx-row i { height: 9px; border-radius: 8px; background: #f1eff6; overflow: hidden; }
+.fx-row u { display: block; transform-origin: 0 50%; min-width: 4px; height: 100%; border-radius: 8px; background: var(--c); opacity: .42; }
+.fx-row:last-child u { opacity: 1; }
+.fx-row b { text-align: right; }
+.fx-left > p { margin-top: 1.25rem; }
+.fx-left > p, .fx-right p { color: #55516a; font-size: .97rem; }
+.fx-right li { position: relative; padding: 0 0 1.75rem 1.6rem; border-left: 1px dashed #d8d3e6; }
+.fx-right li:last-child { padding-bottom: 0; border-color: transparent; }
+.fx-right li::before { content: ""; position: absolute; left: -6px; top: .42rem; width: 11px; height: 11px; border: 2.5px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--c); }
+.fx-right small { display: block; color: var(--c); font-size: .87rem; font-weight: 700; }
+.fx h3 { margin: .15rem 0 .3rem; color: #191725; font-size: 1.24rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.45; }
+.fx-right strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .55rem; margin: .1rem 0 .2rem; color: var(--c); font-size: 2.15rem; font-weight: 800; letter-spacing: -.05em; line-height: 1.35; }
+.fx-right strong .fx-num { font-weight: 800; font-variant-numeric: tabular-nums; }
+.fx-right strong s { color: #837e93; font-size: 1.2rem; font-weight: 600; letter-spacing: -.03em; }
+.fx-right strong i { font-size: 1.3rem; font-style: normal; font-weight: 500; }
+
+/* 다른 방법 비교 */
+.fx-why { border-top: 1px solid #ebe8f3; }
+.fx-why summary { display: flex; align-items: center; gap: .7rem; padding: 1.05rem 3rem; color: #242235; font-size: .97rem; font-weight: 700; cursor: pointer; list-style: none; }
+.fx-why summary::-webkit-details-marker { display: none; }
+.fx-why summary span { flex: none; padding: .1rem .65rem; border-radius: 20px; background: var(--bg); color: var(--c); font-size: .82rem; }
+.fx-why summary::after { content: ""; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid #6f6a83; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .2s; }
+.fx-why[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+.fx-cmp { padding: .2rem 3rem 1.8rem; }
+.fx-cmp ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .7rem; }
+.fx-cmp li { display: flex; flex-direction: column; padding: 1rem 1.1rem 1.05rem; border: 1px solid #e8e5f0; border-radius: 13px; background: #fff; }
+.fx-cmp li b { color: #5d596e; font-size: .92rem; font-weight: 700; }
+.fx-cmp li em { color: #837e93; font-size: 1.45rem; font-style: normal; font-weight: 800; letter-spacing: -.04em; line-height: 1.45; }
+.fx-cmp li span { margin-top: auto; padding-top: .25rem; color: #6a667c; font-size: .87rem; line-height: 1.55; }
+.fx-cmp .is-pick { position: relative; border-color: transparent; background: var(--bg); }
+.fx-cmp .is-pick b, .fx-cmp .is-pick em { color: var(--c); }
+.fx-cmp .is-pick b::after { content: "선택"; float: right; padding: 0 .5rem; border-radius: 20px; background: var(--c); color: #fff; font-size: .74rem; line-height: 1.7; }
+.fx-cmp .is-pick span { color: #3d394f; }
+.fx-cap { margin-top: .6rem !important; color: #7a758c; font-size: .82rem; }
+.fx-cmp dl { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; margin-top: 1.2rem; font-size: .92rem; }
+.fx-cmp dl div { display: flex; gap: .8rem; }
+.fx-cmp dt { flex: none; color: #242235; font-weight: 700; }
+.fx-cmp dd { color: #5d596e; }
+
+/* 맨 아래 — 관련 글과 맡은 일 */
+.fx footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2rem; padding: 1.05rem 3rem 1.15rem; border-top: 1px solid #ebe8f3; background: #faf9fd; }
+.fx-post { display: flex; align-items: center; gap: 1rem; min-width: 0; color: inherit; text-decoration: none; }
+.fx-post img { flex: none; width: 104px; aspect-ratio: 1804/872; border-radius: 9px; object-fit: cover; }
+.fx-post span { min-width: 0; }
+.fx-post small { display: block; color: #716c83; font-size: .82rem; }
+.fx-post b { color: #242235; font-size: .98rem; font-weight: 700; line-height: 1.45; }
+.fx-post:hover b { color: var(--c); }
+.fx-post i { color: var(--c); font-size: 1.15rem; font-style: normal; transition: transform .2s; }
+.fx-post:hover i { transform: translateX(5px); }
+.fx-mine { color: #5d596e; font-size: .87rem; text-align: right; }
+.fx-mine b { display: block; color: var(--c); font-size: .95rem; font-weight: 800; }
+.fx-mine a { margin-left: .6rem; color: #5d596e; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) { .fx *, .fx *::before { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
+@media (max-width: 860px) {
+  .fx-tabs { gap: 1.5rem; margin: 0 1.2rem; }
+  .fx-tabs button { font-size: .97rem; }
+  .fx-tabs button[aria-selected="true"] .fx-ribbon { height: 25px; }
+  .fx-page { border-radius: 14px; }
+  .fx-book { grid-template-columns: 1fr; }
+  .fx-left { padding: 2.9rem 1.2rem 1.5rem; }
+  .fx .fx-right { padding: 1.7rem 1.2rem 1.6rem 1.6rem; border-top: 1px solid #ebe8f3; }
+  .fx-right::before { display: none; }
+  .fx-face { width: 46px; }
+  .fx h2 { font-size: 1.42rem; margin: .8rem 0 1.2rem; }
+  .fx figure { padding: 1rem; }
+  .fx-row { grid-template-columns: 4.3rem 1fr 3.3rem; gap: .6rem; }
+  .fx h3 { font-size: 1.13rem; }
+  .fx-right strong { font-size: 1.85rem; }
+  .fx-why summary { padding: 1rem 1.2rem; font-size: .93rem; }
+  .fx-cmp { padding: 0 1.2rem 1.4rem; }
+  .fx-cmp ul { grid-template-columns: 1fr; gap: .5rem; }
+  .fx-cmp li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: .75rem 1rem; }
+  .fx-cmp li em { font-size: 1.12rem; }
+  .fx-cmp li span { grid-column: 1/-1; padding: 0; }
+  .fx-cmp .is-pick b::after { float: none; margin-left: .45rem; padding: .1rem .5rem; }
+  .fx-cmp dl { grid-template-columns: 1fr; gap: .4rem; }
+  .fx-cmp dl div { display: block; }
+  .fx footer { grid-template-columns: 1fr; gap: 1rem; padding: 1.1rem 1.2rem; }
+  .fx-post { gap: .8rem; } .fx-post img { width: 84px; }
+  .fx-mine { padding-top: .9rem; border-top: 1px solid #ebe8f3; text-align: left; }
+}
+@media (max-width: 350px) { .fx-tabs { gap: 1.1rem; } .fx-tabs button { font-size: .9rem; } .fx-why summary { gap: .5rem; font-size: .88rem; } }

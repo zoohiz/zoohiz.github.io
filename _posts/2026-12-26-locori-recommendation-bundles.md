@@ -20,6 +20,13 @@ summary:
   - label: 결과
     text: 첫 묶음에 방문 기반이 나온 가게 1곳 → 12곳(15곳 중). 후보 · 점수 · 배지는 15곳 모두 그대로이고, 교착 실패 105건 → 0건.
 role: "이 작업의 분석 · 구현 · 검증 담당 — 분석과 완료 조건([#332](https://github.com/Leave-421/alley-crm/issues/332)), 묶음 구현([#360](https://github.com/Leave-421/alley-crm/pull/360)), 교착 수정([#411](https://github.com/Leave-421/alley-crm/pull/411)). 묶음 방식은 팀 회의(11-29)에서 함께 정했고, 화면 반영([#333](https://github.com/Leave-421/alley-crm/issues/333))은 팀원이 했다."
+concepts:                  # 먼저 알면 좋은 개념. TIL 글로 연결
+  - title: "프로세스와 스레드, 뭐가 다를까"
+    text: 여러 요청이 동시에 실행된다는 것
+    url: https://zoohiz.github.io/TIL/개념/2026/10/21/java-process-thread.html
+  - title: "SELECT부터 트랜잭션까지, MySQL로 데이터 다루기"
+    text: 저장을 하나로 묶는 트랜잭션
+    url: https://zoohiz.github.io/TIL/개념/2026/10/12/mysql-select-view-index-transaction.html
 ---
 
 LOCORI는 식당을 예약한 손님에게 같은 골목의 다음 가게를 세 곳씩 추천한다. 추천은 두 종류다. 손님들이 실제로 이어서 방문한 기록으로 고르는 **방문 기반 추천**과, 공공데이터로 고르는 **지역 인기 추천**이다. 그런데 첫 추천 묶음에는 거의 인기 가게만 나왔다. 점수를 고치지 않고 묶는 방식만 바꿔 이 쏠림을 푼 과정과, 실제 화면에 붙여 보다 찾은 교착 문제까지 정리한다.

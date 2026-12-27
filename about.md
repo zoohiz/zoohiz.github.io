@@ -731,8 +731,6 @@ permalink: /about/
 .ab-ct-links svg { flex: none; width: 22px; height: 22px; }
 .ab-ct-links b { display: block; font-size: 0.92rem; line-height: 1.3; }
 .ab-ct-links small { display: block; margin-top: 0.1rem; font-size: 0.76rem; opacity: 0.9; }
-.ab-step-link { display: table; margin-top: 0.15rem; color: #5b4ae0; font-size: 0.8rem; font-weight: 600; text-decoration: none; }
-.ab-step-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 860px) {
   .ab-contact { flex-direction: column; align-items: stretch; }
   .ab-ct-links { flex-direction: column; }
@@ -1060,7 +1058,6 @@ permalink: /about/
 
           <div class="ab-step now">
             <span class="ab-step-title">부트캠프 수강</span>
-            <a class="ab-step-link" href="https://zoohiz.github.io/TIL/" target="_blank" rel="noopener">배운 내용을 정리한 공부 블로그 ↗</a>
           </div>
 
           <div class="ab-step">

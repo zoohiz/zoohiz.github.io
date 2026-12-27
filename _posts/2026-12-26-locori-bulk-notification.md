@@ -20,6 +20,16 @@ summary:
   - label: 결과
     text: 알림 저장 평균 7,383.9ms → 98.2ms(98.67% 감소), DB CPU 약 91.6% 감소. 실패 후 재시도해도 회원당 정확히 1건.
 role: "이 작업(E27, [#462](https://github.com/Leave-421/alley-crm/issues/462))의 주담당 — 저장 방식 비교 · 일괄 저장 구현([#470](https://github.com/Leave-421/alley-crm/pull/470)) · 재시도 통합 검증([#478](https://github.com/Leave-421/alley-crm/pull/478)). 공용 실행기([#466](https://github.com/Leave-421/alley-crm/pull/466))와 재시도 · 중복 방지([#471](https://github.com/Leave-421/alley-crm/pull/471))는 팀원의 작업 위에 연동했다."
+concepts:                  # 먼저 알면 좋은 개념. TIL 글로 연결
+  - title: "JDBC란? 연결부터 JDBCTemplate, DTO까지"
+    text: 자바가 DB에 SQL을 보내는 방법
+    url: https://zoohiz.github.io/TIL/개념/2026/10/15/java-jdbc-basics.html
+  - title: "SELECT부터 트랜잭션까지, MySQL로 데이터 다루기"
+    text: 한꺼번에 저장하거나 모두 되돌리는 트랜잭션
+    url: https://zoohiz.github.io/TIL/개념/2026/10/12/mysql-select-view-index-transaction.html
+  - title: "메일 때문에 2초를 기다려야 할까? @Async와 재시도"
+    text: 응답 뒤로 미루기와 실패했을 때 다시 하기
+    url: https://zoohiz.github.io/TIL/개념/2026/12/18/spring-async-retry.html
 ---
 
 

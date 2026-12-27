@@ -2,6 +2,7 @@
 layout: default
 ---
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+{% if page.fix_notes %}<link rel="stylesheet" href="{{ '/assets/css/fix-notes.css' | relative_url }}">{% endif %}
 
 {% assign sorted = site.projects | sort: "order" %}
 {% for p in sorted %}
@@ -46,7 +47,9 @@ layout: default
   </header>
 
   <div class="pf-wrap">
-    {% if page.metrics %}
+    {% if page.fix_notes %}
+    {% include fix-notes.html %}
+    {% elsif page.metrics %}
     <section class="pj-metrics pf-rise d3" aria-label="주요 수치">
       {% for m in page.metrics %}
       <div class="pj-metric">

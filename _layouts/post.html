@@ -36,6 +36,20 @@ layout: default
 .tp-role b { color: var(--text); margin-right: 0.35rem; }
 .tp-role a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
 
+/* ---- 먼저 알면 좋은 개념 (TIL) ---- */
+.tp-til { margin: -1.6rem 0 3rem; padding: 1.2rem 1.6rem 0.7rem; border: 1px solid var(--line); border-radius: 16px; }
+.tp-til p { margin: 0 0 0.4rem; color: var(--ink); font-size: 0.95rem; font-weight: 800; }
+.tp-til p span { margin-left: 0.4rem; color: #8b95a1; font-size: 0.84rem; font-weight: 500; }
+.tp-til ul { margin: 0; padding: 0; list-style: none; }
+.tp-til li + li { border-top: 1px solid #f2f4f6; }
+.tp-til a { position: relative; display: block; padding: 0.65rem 2rem 0.65rem 0; color: inherit; text-decoration: none; line-height: 1.5; }
+.tp-til b { display: block; color: var(--text); font-size: 0.98rem; font-weight: 600; }
+.tp-til small { color: #8b95a1; font-size: 0.85rem; }
+.tp-til i { position: absolute; right: 0.2rem; top: 50%; color: var(--c); font-style: normal; transform: translateY(-50%); transition: transform .2s; }
+.tp-til a:hover b { color: var(--c); }
+.tp-til a:hover i { transform: translate(3px, calc(-50% - 3px)); }
+@media (max-width: 600px) { .tp-til { padding: 1.1rem 1.2rem 0.6rem; } .tp-til p span { display: block; margin: 0.1rem 0 0; } }
+
 /* ---- 목차 ---- */
 .tp-toc { display: none; }
 /* 넓은 화면: 오른쪽에 붙어 스크롤해도 그 자리에 남는다 */
@@ -339,6 +353,17 @@ layout: default
         </dl>
         {% if page.role %}<p class="tp-role"><b>내 역할</b>{{ page.role | markdownify | remove: '<p>' | remove: '</p>' }}</p>{% endif %}
       </section>
+      {% endif %}
+
+      {% if page.concepts %}
+      <aside class="tp-til" aria-label="먼저 알면 좋은 개념">
+        <p>개념부터 보고 싶다면 <span>TIL 글로 이동해요</span></p>
+        <ul>
+          {% for c in page.concepts %}
+          <li><a href="{{ c.url }}" target="_blank" rel="noopener"><b>{{ c.text }}</b><small>{{ c.title }}</small><i aria-hidden="true">&nearr;</i></a></li>
+          {% endfor %}
+        </ul>
+      </aside>
       {% endif %}
 
       <div class="post-content">

@@ -1,0 +1,103 @@
+<section class="fx" aria-label="정주희가 직접 고친 문제">
+  <div class="fx-tabs" role="tablist" aria-label="고친 문제 고르기">
+    {% for n in page.fix_notes %}
+    <button type="button" role="tab" id="fxT{{ forloop.index }}" aria-controls="fxP{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}">
+      <i class="fx-ribbon" aria-hidden="true"></i>
+      <span>{{ n.tab }}</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for n in page.fix_notes %}
+  <article class="fx-page" role="tabpanel" id="fxP{{ forloop.index }}" aria-labelledby="fxT{{ forloop.index }}" style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}"{% unless forloop.first %} hidden{% endunless %}>
+    <div class="fx-book">
+      <div class="fx-left">
+        <svg class="fx-face" viewBox="0 0 40 38" aria-hidden="true"><g fill="#fff" stroke="#17151c" stroke-width="2"><ellipse cx="11.2" cy="16" rx="7.6" ry="8.6"/><ellipse cx="28.8" cy="16" rx="7.6" ry="8.6"/></g><g class="fx-eyes" fill="#17151c"><circle cx="13.2" cy="15.4" r="2.6"/><circle cx="30.8" cy="15.4" r="2.6"/></g><path d="M10 29.5Q18.5 36.5 29 28" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="4.5" r="2.2" fill="var(--c)"/></svg>
+        <h2>{{ n.q }}<br><mark>{{ n.mark }}</mark></h2>
+        <figure>
+          <figcaption>{{ n.chart }}</figcaption>
+          {% for r in n.rows %}<div class="fx-row"><span>{{ r.k }}</span><i><u style="width:{{ r.w }}%"></u></i><b>{{ r.v }}</b></div>{% endfor %}
+        </figure>
+        <p>{{ n.why }}</p>
+      </div>
+      <ol class="fx-right">
+        <li><small>원인</small><h3>{{ n.cause }}</h3><p>{{ n.cause_text }}</p></li>
+        <li><small>내가 고친 방법</small><h3>{{ n.fix }}</h3><p>{{ n.fix_text }}</p></li>
+        <li><small>{{ n.result }}</small><strong><s>{{ n.before }}</s><i aria-hidden="true">&rarr;</i><b class="fx-num" data-from="{{ n.before }}">{{ n.after }}</b></strong><p>{{ n.result_text }}</p></li>
+      </ol>
+    </div>
+
+    <details class="fx-why">
+      <summary>다른 방법은 왜 안 골랐을까? <span>{{ n.options.size }}가지 비교</span></summary>
+      <div class="fx-cmp">
+        <ul>
+          {% for o in n.options %}
+          <li{% if o.pick %} class="is-pick"{% endif %}><b>{{ o.name }}</b>{% if o.value %}<em>{{ o.value }}</em>{% endif %}<span>{{ o.note }}</span></li>
+          {% endfor %}
+        </ul>
+        {% if n.options_note %}<p class="fx-cap">{{ n.options_note }}</p>{% endif %}
+        <dl><div><dt>바뀐 범위</dt><dd>{{ n.scope }}</dd></div><div><dt>아직 남은 것</dt><dd>{{ n.left }}</dd></div></dl>
+      </div>
+    </details>
+
+    <footer>
+      <a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>
+      <p class="fx-mine"><b>정주희가 고쳤어요</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
+    </footer>
+  </article>
+  {% endfor %}
+</section>
+<script>
+(function () {
+  var root = document.querySelector('.fx'), tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function panel(t) { return document.getElementById(t.getAttribute('aria-controls')); }
+
+  // 고치기 전 숫자에서 고친 뒤 숫자로 바뀐다
+  function count(el) {
+    var to = el.dataset.to || (el.dataset.to = el.textContent), unit = to.replace(/[\d.]/g, '');
+    var a = parseFloat(el.dataset.from.replace(/[^\d.]/g, '')), b = parseFloat(to), dec = /\./.test(to) ? 1 : 0, t0;
+    if (calm) return;
+    el.textContent = a.toFixed(dec) + unit;
+    function tick(now) {
+      if (el.closest('[hidden]')) { el.textContent = to; return; }
+      t0 = t0 || now;
+      var r = Math.min(1, Math.max(0, (now - t0 - 450) / 750)), e = 1 - Math.pow(1 - r, 3);
+      el.textContent = r === 1 ? to : (a + (b - a) * e).toFixed(dec) + unit;
+      if (r < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  function play(p) { p.classList.remove('is-wait', 'is-in'); void p.offsetWidth; p.classList.add('is-in'); count(p.querySelector('.fx-num')); }
+  function show(i) {
+    tabs.forEach(function (t, j) {
+      var on = i === j;
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panel(t).hidden = !on;
+    });
+    play(panel(tabs[i]));
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') show(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? tabs.length - 1 : 0;
+      if (d) { e.preventDefault(); var n = (i + d) % tabs.length; show(n); tabs[n].focus(); }
+    });
+  });
+
+  // 노트가 처음 화면에 들어올 때 한 번
+  var first = panel(tabs[0]);
+  if (!calm && 'IntersectionObserver' in window) {
+    first.classList.add('is-wait');
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); if (first.classList.contains('is-wait')) play(first); }
+    }, { rootMargin: '0px 0px -25% 0px' });
+    io.observe(first);
+  }
+
+  // 눈동자가 마우스를 따라간다
+  if (!calm) root.addEventListener('pointermove', function (e) {
+    var p = root.querySelector('.fx-page:not([hidden])'), f = p.querySelector('.fx-face').getBoundingClientRect();
+    var x = e.clientX - f.left - f.width / 2, y = e.clientY - f.top - f.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 120);
+    p.querySelector('.fx-eyes').style.transform = 'translate(' + (x / d * 2.6 * k - 2).toFixed(2) + 'px,' + (y / d * 3 * k + .6).toFixed(2) + 'px)';
+  });
+})();
+</script>
