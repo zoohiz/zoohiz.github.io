@@ -697,7 +697,7 @@ permalink: /about/
 }
 
 /* =========================================================
-   연락처 · 이력서
+   연락처
    ========================================================= */
 
 .ab-contact {
@@ -708,12 +708,12 @@ permalink: /about/
   margin-top: 1.1rem;
   padding: 0.95rem 1.4rem;
   border-radius: 18px;
-  background: linear-gradient(120deg, #4a3aff, #7b6cf6);
-  color: #fff;
-  box-shadow: 0 16px 36px rgba(74, 58, 255, 0.25);
+  background: rgba(255, 255, 255, 0.82);
+  color: #23212c;
+  box-shadow: 0 14px 38px rgba(60, 50, 130, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 .ab-ct-text h2 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; }
-.ab-ct-text p { margin: 0.25rem 0 0; font-size: 0.88rem; opacity: 0.9; word-break: keep-all; }
+.ab-ct-text p { margin: 0.25rem 0 0; color: #6d6979; font-size: 0.88rem; word-break: keep-all; }
 .ab-ct-links { display: flex; gap: 0.6rem; }
 .ab-ct-links a {
   display: flex;
@@ -721,16 +721,16 @@ permalink: /about/
   gap: 0.7rem;
   padding: 0.5rem 0.95rem;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: #f3f0fd;
+  color: #5140e6;
   text-decoration: none;
   transition: background 0.2s, color 0.2s;
 }
-.ab-ct-links a:hover { background: #fff; color: #5140e6; }
-.ab-ct-links a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ab-ct-links a:hover { background: #e9e4fc; color: #5140e6; }
+.ab-ct-links a:focus-visible { outline: 2px solid #5140e6; outline-offset: 2px; }
 .ab-ct-links svg { flex: none; width: 22px; height: 22px; }
-.ab-ct-links b { display: block; font-size: 0.92rem; line-height: 1.3; }
-.ab-ct-links small { display: block; margin-top: 0.1rem; font-size: 0.76rem; opacity: 0.9; }
+.ab-ct-links b { display: block; color: #23212c; font-size: 0.92rem; line-height: 1.3; }
+.ab-ct-links small { display: block; margin-top: 0.1rem; color: #6d6979; font-size: 0.76rem; }
 @media (max-width: 860px) {
   .ab-contact { flex-direction: column; align-items: stretch; }
   .ab-ct-links { flex-direction: column; }
@@ -1106,7 +1106,7 @@ permalink: /about/
     </section>
 
 
-    <!-- ============ 연락처 · 이력서 ============ -->
+    <!-- ============ 연락처 (이력서는 상단 메뉴에 있다) ============ -->
     <section class="ab-contact ab-rise d7" aria-labelledby="abContact">
       <div class="ab-ct-text">
         <h2 id="abContact">Contact</h2>
@@ -1115,7 +1115,7 @@ permalink: /about/
       <div class="ab-ct-links">
         <a href="mailto:dodyo0293@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="M4 7.5l8 6 8-6"></path></svg><span><b>Email</b><small>dodyo0293@gmail.com</small></span></a>
         <a href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener">{% include icon-github.html %}<span><b>GitHub</b><small>{{ site.github_username }}</small></span></a>
-        <a href="{{ '/정주희-이력서' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h6"></path></svg><span><b>이력서</b><small>PDF로 보기</small></span></a>
+        <a href="https://www.linkedin.com/in/zoohiz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2zM2.7 9h3.6v11.5H2.7zM8.7 9h3.45v1.6c.5-.95 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6v6.2h-3.6V15c0-1.3 0-3-1.85-3s-2.15 1.4-2.15 2.9v5.6H8.7z"></path></svg><span><b>LinkedIn</b><small>zoohiz</small></span></a>
       </div>
     </section>
 
