@@ -45,13 +45,13 @@
 .pj-pick:focus-visible { outline: 2px solid #6935ed; outline-offset: 2px; }
 .pj-logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: #f4f3f8; }
 .pj-logo img { width: 29px; height: 29px; object-fit: contain; }
-.pj-name strong { display: block; color: #5d5a6c; font-size: 20px; font-weight: 800; line-height: 1.35; letter-spacing: -0.035em; }
+.pj-name strong { display: block; color: #5d5a6c; font-size: 20px; font-weight: 600; line-height: 1.35; letter-spacing: -0.025em; }
 .pj-name small { display: block; color: #6f6e7c; font-size: 13px; line-height: 1.4; }
 .pj-mark { color: #a9a4c0; opacity: 0; transition: opacity .2s; }
 .pj-mark::before { content: "\2192"; }
 .pj-pick:hover .pj-mark { opacity: 1; }
 .pj-about { display: none; grid-column: 1 / -1; margin-top: 14px; color: #494955; font-size: 15px; line-height: 1.65; word-break: keep-all; }
-.pj-about b { display: block; margin-top: 12px; color: color-mix(in srgb, var(--c) 82%, #000); font-size: 12.5px; }
+.pj-about b { display: block; margin-top: 12px; color: color-mix(in srgb, var(--c) 82%, #000); font-size: 12.5px; font-weight: 600; }
 
 .is-open > .pj-pick { padding: 20px 18px 22px; border-color: #e4e1ee; background: #fff; box-shadow: 0 8px 26px rgba(40, 32, 90, .08); cursor: default; }
 .is-open .pj-name strong { color: var(--ink); }
@@ -94,7 +94,7 @@
 .pj-soon-link { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; column-gap: 14px; padding: 12px 18px; border-radius: 18px; color: inherit; text-decoration: none; transition: background .2s; }
 .pj-soon-link:hover { background: #f8f7fb; }
 .pj-soon-link:hover .pj-mark { opacity: 1; }
-.pj-soon-logo { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px dashed #cfcadf; border-radius: 12px; color: #8a879b; font-size: 18px; font-weight: 800; }
+.pj-soon-logo { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px dashed #cfcadf; border-radius: 12px; color: #8a879b; font-size: 18px; font-weight: 600; }
 .pj-soon .pj-name strong { color: #77748a; }
 
 /* ---- 1000px 이하: 누르면 이름 아래로 펼쳐진다 ---- */
