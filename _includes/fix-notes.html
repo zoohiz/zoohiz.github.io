@@ -82,6 +82,7 @@
     tabs.forEach(function (t, j) {
       var on = i === j;
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panel(t).hidden = !on;
+      panel(t).querySelector('.fx-why').open = false; // 돌아왔을 때 접힌 채로 시작
     });
     place(); play(panel(tabs[i]));
   }
