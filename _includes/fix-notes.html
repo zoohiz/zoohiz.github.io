@@ -10,7 +10,10 @@
   <article class="fx-page" role="tabpanel" id="fxP{{ forloop.index }}" aria-labelledby="fxT{{ forloop.index }}" style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}"{% unless forloop.first %} hidden{% endunless %}>
     <div class="fx-book">
       <div class="fx-left">
-        <svg class="fx-face" viewBox="0 0 40 38" aria-hidden="true"><g fill="#fff" stroke="#17151c" stroke-width="2"><ellipse cx="11.2" cy="16" rx="7.6" ry="8.6"/><ellipse cx="28.8" cy="16" rx="7.6" ry="8.6"/></g><g fill="#17151c"><circle cx="13.2" cy="15.4" r="2.6"/><circle cx="30.8" cy="15.4" r="2.6"/></g><path d="M10 29.5Q18.5 36.5 29 28" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="4.5" r="2.2" fill="var(--c)"/></svg>
+        <div class="fx-top">
+          <svg class="fx-face" viewBox="0 0 40 38" aria-hidden="true"><g fill="#fff" stroke="#17151c" stroke-width="2"><ellipse cx="11.2" cy="16" rx="7.6" ry="8.6"/><ellipse cx="28.8" cy="16" rx="7.6" ry="8.6"/></g><g fill="#17151c"><circle cx="13.2" cy="15.4" r="2.6"/><circle cx="30.8" cy="15.4" r="2.6"/></g><path d="M10 29.5Q18.5 36.5 29 28" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="4.5" r="2.2" fill="var(--c)"/></svg>
+          <p class="fx-mine"><b>맡은 일</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
+        </div>
         <h2>{{ n.q }}<br><mark>{{ n.mark }}</mark></h2>
         <figure>
           <figcaption>{{ n.chart }}</figcaption>
@@ -19,11 +22,14 @@
         </figure>
         <p>{{ n.why }}</p>
       </div>
-      <ol class="fx-right">
+      <div class="fx-right">
+      <ol>
         <li><small>원인</small><h3>{{ n.cause }}</h3><p>{{ n.cause_text }}</p></li>
         <li><small>내가 고친 방법</small><h3>{{ n.fix }}</h3><p>{{ n.fix_text }}</p></li>
         <li><small>{{ n.result }}</small><strong><s>{{ n.before }}</s><i aria-hidden="true">&rarr;</i><b class="fx-num" data-from="{{ n.before }}">{{ n.after }}</b></strong><p>{{ n.result_text }}</p></li>
       </ol>
+      {% if n.post %}<a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>{% endif %}
+      </div>
     </div>
 
     <details class="fx-why">
@@ -38,11 +44,6 @@
         <dl><div><dt>바뀐 범위</dt><dd>{{ n.scope }}</dd></div><div><dt>아직 남은 것</dt><dd>{{ n.left }}</dd></div></dl>
       </div>
     </details>
-
-    <footer{% unless n.post %} class="is-solo"{% endunless %}>
-      {% if n.post %}<a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>{% endif %}
-      <p class="fx-mine"><b>맡은 일</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
-    </footer>
     {% assign nx = page.fix_notes[forloop.index] %}
     {% if nx %}<button type="button" class="fx-next" data-go="{{ forloop.index }}" style="--c:{{ nx.c }};--bg:{{ nx.bg }}"><small>다음 문제 {{ forloop.index | plus: 1 }}/{{ page.fix_notes.size }}</small><b>{{ nx.q }} {{ nx.mark }}</b><i aria-hidden="true">&rarr;</i></button>
     {% elsif page.fix_notes.size > 1 %}<button type="button" class="fx-next is-first" data-go="0"><small>여기까지예요</small><b>첫 번째 문제로 돌아가기</b><i aria-hidden="true">&uarr;</i></button>{% endif %}
