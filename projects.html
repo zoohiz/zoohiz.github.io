@@ -48,6 +48,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
   var empty = document.getElementById('pjEmpty');
   var state = { kind: '', q: '', id: items[0] ? items[0].getAttribute('data-id') : '' };
   var first = state.id;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // 주소의 ?type=team&q=…&p=locori 로 보던 상태를 되살린다 (상세에서 뒤로 왔을 때)
   var params = new URLSearchParams(location.search);
@@ -91,7 +92,12 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
   items.forEach(function (li) {
     var pick = li.querySelector('.pj-pick');
     pick.addEventListener('click', function () {
+      var changed = !li.classList.contains('is-open');
       state.id = li.getAttribute('data-id'); render(); saveUrl();
+      // 틀은 그대로 두고 안의 사진과 글만 은은하게 또렷해진다
+      if (changed && !calm) [].forEach.call(li.querySelector('.pj-panel').children, function (el) {
+        el.animate([{ opacity: .45 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+      });
       // 휴대폰: 위에 열려 있던 내용이 접히며 화면이 밀리지 않게, 누른 이름을 화면 위쪽에 둔다
       var top = pick.getBoundingClientRect().top;
       if (top < 80) window.scrollBy(0, top - 80);
