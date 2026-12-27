@@ -168,8 +168,8 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
 
   // PC: 「Coming soon」은 목록이 길어져도 맨 아래에 늘 보이게 붙여 둔다. 여러 개면 차례로 쌓고, 차지한 높이를 돌려준다
   function pinSoon() {
-    var used = 0;
-    soon.slice().reverse().forEach(function (li) { if (li.hidden) return; li.style.bottom = (used - 8) + 'px'; used += li.offsetHeight; });
+    var used = 0, top = soon.filter(function (li) { return !li.hidden; })[0];
+    soon.slice().reverse().forEach(function (li) { if (li.hidden) return; li.style.bottom = used + 'px'; li.style.marginTop = li === top ? 'auto' : ''; used += li.offsetHeight; });
     return oneView.matches ? used : 0;
   }
 
