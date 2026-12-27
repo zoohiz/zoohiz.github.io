@@ -51,7 +51,7 @@
 .fx-left, .fx-right { position: relative; padding: 3.7rem 3rem 2.6rem; }
 .fx-left { background: linear-gradient(rgba(117, 100, 173, .05) 1px, transparent 1px) 0 0/24px 24px, linear-gradient(90deg, rgba(117, 100, 173, .05) 1px, transparent 1px) 0 0/24px 24px, #fcfbff; }
 .fx .fx-right { padding: 3.9rem 3rem 2.6rem 3.4rem; }
-.fx-right::before { content: ""; position: absolute; left: -7px; top: 14px; bottom: 14px; width: 14px; background: radial-gradient(circle, #fff 3px, #d5d0e4 3.4px 4.4px, transparent 5px) center/14px 32px; }
+.fx-right::before { content: ""; position: absolute; left: -7px; top: 14px; bottom: 14px; width: 14px; background: radial-gradient(circle, #fff 3px, #d5d0e4 3.4px 4.4px, transparent 5px) center/14px 32px no-repeat space; }
 .fx-face { display: block; width: 54px; }
 .fx h2 { margin: .9rem 0 1.6rem; color: #191725; font-size: 1.85rem; font-weight: 800; letter-spacing: -.045em; line-height: 1.42; }
 .fx mark { background: linear-gradient(transparent 62%, var(--bg) 62%) 0 0/100% 100% no-repeat; color: inherit; }
@@ -76,7 +76,7 @@
 .fx .fx-right ol { padding-bottom: 1.9rem; }
 .fx .fx-right ol:last-child { padding-bottom: 0; }
 .fx-right li { position: relative; padding: 0 0 1.75rem 1.6rem; border-left: 1px dashed #d8d3e6; }
-.fx-right li:last-child { padding-bottom: 0; border-color: transparent; }
+.fx .fx-right li:last-child { padding-bottom: 0; border-color: transparent; }
 .fx-right li::before { content: ""; position: absolute; left: -6px; top: .42rem; width: 11px; height: 11px; border: 2.5px solid #fff; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--c); }
 .fx-right small { display: block; color: var(--c); font-size: .87rem; font-weight: 700; }
 .fx h3 { margin: .15rem 0 .3rem; color: #191725; font-size: 1.24rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.45; }
@@ -131,6 +131,20 @@
 .fx-next.is-first { --c: #6b6682; --bg: #f5f3fb; }
 .fx-next.is-first:hover i { transform: translateY(-4px); }
 .fx-next:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; }
+
+/* PC: 위아래 여백을 조금 줄여 노트를 덜 길게 */
+@media (min-width: 861px) {
+  .fx-left { padding-top: 2.8rem; padding-bottom: 2rem; }
+  .fx .fx-right { padding-top: 3rem; padding-bottom: 2rem; }
+  .fx h2 { margin: .7rem 0 1.25rem; }
+  .fx-left > p { margin-top: 1.05rem; }
+  .fx-right li { padding-bottom: 1.4rem; }
+  .fx .fx-right ol { padding-bottom: 1.45rem; }
+  .fx .fx-right ol:last-child { padding-bottom: 0; }
+  .fx-post { padding-top: 1.1rem; }
+  .fx-why summary { padding-top: .9rem; padding-bottom: .9rem; }
+  .fx-next { padding-top: .95rem; padding-bottom: 1rem; }
+}
 
 @media (prefers-reduced-motion: reduce) { .fx *, .fx *::before, .fx-tabs::after { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
 @media (max-width: 860px) {
