@@ -59,8 +59,7 @@
 .is-open .pj-about { display: block; }
 
 .pj-panel { display: none; grid-column: 2; grid-row: 1 / span 30; min-width: 0; padding: 26px 26px 24px; border: 1px solid #e4e1ee; border-radius: 26px; background: #fff; box-shadow: 0 10px 34px rgba(40, 32, 90, .07); }
-.is-open > .pj-panel { display: block; animation: pj-in .28s ease; }
-@keyframes pj-in { from { opacity: 0; transform: translateY(6px); } }
+.is-open > .pj-panel { display: block; }
 .pj-shot { display: block; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 14px; background: #f5f5f8; box-shadow: 0 0 0 1px #eceaf4; }
 .pj-shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
@@ -84,7 +83,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pj-pick, .pj-mark, .pj-more, .pj-tab { transition: none; }
-  .is-open > .pj-panel { animation: none; }
 }
 
 /* ---- 1000px 이하: 누르면 이름 아래로 펼쳐진다 ---- */
