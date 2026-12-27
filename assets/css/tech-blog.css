@@ -123,7 +123,7 @@
 
 /* ---- PC: Projects와 같은 크기 · 여백으로 맞추고, 글은 3열로 작게 (projects.css의 PC 값과 같이 고칠 것) ---- */
 @media (min-width: 1025px) {
-  .tb { padding: 38px 0 2rem; }
+  .tb { padding: 38px 0 2.6rem; }
   .tb-head h1 { font-size: 3.3rem; }
   .tb-head p { margin-top: .7rem; font-size: 1.2rem; }
   .tb-note { margin: 0 .6rem 1.7rem 0; transform: rotate(-4deg) scale(.86); transform-origin: right bottom; }
@@ -131,7 +131,7 @@
   .tb-til b { font-size: 1.15rem; }
   .tb-til-desc { margin-top: .2rem; font-size: .97rem; }
   .tb-til img { width: 250px; height: 84px; }
-  .tb-bar { margin-top: 32px; padding-bottom: .9rem; }
+  .tb-bar { margin-top: 22px; padding-bottom: .9rem; }
   .tb-list { max-width: none; gap: 2.6rem 1.9rem; margin-top: 24px; }
   .tb-cat { margin-top: .95rem; font-size: .95rem; }
   .tb-item h2 { margin-top: .4rem; font-size: 1.25rem; line-height: 1.42; }
