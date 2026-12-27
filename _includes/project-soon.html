@@ -1,0 +1,10 @@
+{% comment %} 만드는 중인 프로젝트 하나 (_data/next.yml). 상세 페이지가 없어 누르면 저장소로 간다 {% endcomment %}
+{% assign n = include.next %}
+<li class="pj-soon" data-kind="{{ n.type }}" data-q="{{ n.name | append: ' ' | append: n.tagline | append: ' ' | append: n.summary | downcase | escape }}">
+  {% if include.first %}<p class="pj-soon-head">Coming soon</p>{% endif %}
+  <a class="pj-soon-link"{% if n.repo %} href="{{ n.repo }}" target="_blank" rel="noopener"{% endif %}>
+    <span class="pj-soon-logo" aria-hidden="true">{{ n.name | slice: 0 }}</span>
+    <span class="pj-name"><strong>{{ n.name }}</strong><small>{% if n.type == 'personal' %}개인{% else %}팀{% endif %} · 만드는 중</small></span>
+    {% if n.repo %}<span class="pj-mark" aria-hidden="true"></span>{% endif %}
+  </a>
+</li>

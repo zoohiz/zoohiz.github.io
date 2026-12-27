@@ -84,20 +84,32 @@
 .pj-empty button { margin-left: 6px; padding: 9px 16px; border: 0; border-radius: 40px; background: #eee9ff; color: #6237dc; font-size: 15px; font-weight: 600; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) {
-  .pj-pick, .pj-mark, .pj-more, .pj-tab { transition: none; }
+  .pj-pick, .pj-mark, .pj-more, .pj-tab, .pj-soon-link { transition: none; }
 }
+
+/* ---- 만드는 중인 프로젝트 (_data/next.yml): 완성된 것과 헷갈리지 않게 점선과 연한 글자로 ---- */
+.pj-soon { grid-column: 1; }
+.pj-soon[hidden] { display: none; }
+.pj-soon-head { margin: 14px 18px 4px; padding-top: 18px; border-top: 1px solid #eceaf4; color: #8a879b; font-size: 13px; font-weight: 600; }
+.pj-soon-link { display: grid; grid-template-columns: 44px minmax(0, 1fr) 20px; align-items: center; column-gap: 14px; padding: 12px 18px; border-radius: 18px; color: inherit; text-decoration: none; transition: background .2s; }
+.pj-soon-link:hover { background: #f8f7fb; }
+.pj-soon-link:hover .pj-mark { opacity: 1; }
+.pj-soon-logo { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px dashed #cfcadf; border-radius: 12px; color: #8a879b; font-size: 18px; font-weight: 800; }
+.pj-soon .pj-name strong { color: #77748a; }
 
 /* ---- 1000px 이하: 누르면 이름 아래로 펼쳐진다 ---- */
 @media (max-width: 1000px) {
   .pj-intro, .pj-bar, .pj-list, .pj-empty { max-width: 640px; margin-left: auto; margin-right: auto; }
   .pj-lab { top: 0; right: 0; width: 175px; }
   .pj-list { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .pj-pick { padding: 13px 12px; }
+  .pj-pick, .pj-soon-link { padding: 13px 12px; }
+  .pj-soon-head { margin-left: 12px; margin-right: 12px; }
   .is-open > .pj-pick { padding: 14px 12px 16px; }
   .pj-panel { grid-column: 1; grid-row: auto; margin-bottom: 8px; padding: 14px 14px 18px; border-radius: 20px; }
   .pj-mark { opacity: 1; text-align: center; }
   .pj-mark::before { content: "+"; }
   .is-open .pj-mark::before { content: "\2013"; }
+  .pj-soon .pj-mark::before { content: "\2192"; }   /* 펼쳐지지 않고 저장소로 간다 */
   .pj-highlights { margin-top: 18px; font-size: 14.5px; }
 }
 @media (max-width: 1024px) {

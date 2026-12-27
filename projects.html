@@ -34,6 +34,9 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     {% for p in all %}
       {% include project-item.html project=p index=forloop.index %}
     {% endfor %}
+    {% for n in site.data.next %}
+      {% include project-soon.html next=n first=forloop.first %}
+    {% endfor %}
   </ol>
   </div>
 
@@ -44,6 +47,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
 <script>
 (function () {
   var items = [].slice.call(document.querySelectorAll('.pj-item'));
+  var soon = [].slice.call(document.querySelectorAll('.pj-soon'));   // 만드는 중인 프로젝트: 고를 수는 없고 필터 · 검색만 따른다
   var tabs = [].slice.call(document.querySelectorAll('.pj-tab'));
   var search = document.getElementById('pjSearch');
   var list = document.getElementById('pjList');
@@ -82,9 +86,13 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       li.classList.toggle('is-open', li === open);
       li.querySelector('.pj-pick').setAttribute('aria-expanded', li === open ? 'true' : 'false');
     });
-    list.hidden = hit.length === 0;
+    var wait = soon.filter(function (li) {
+      li.hidden = !((!state.kind || li.getAttribute('data-kind') === state.kind) && (!q || li.getAttribute('data-q').indexOf(q) !== -1));
+      return !li.hidden;
+    });
+    list.hidden = hit.length + wait.length === 0;
     if (typeof more === 'function') more();
-    empty.hidden = hit.length > 0;
+    empty.hidden = hit.length + wait.length > 0;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-kind') === state.kind;
       t.classList.toggle('is-on', on);
@@ -132,7 +140,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     acc += e.deltaY;
     if (Math.abs(acc) < 40) return;
     armed = false; stepAt = now;
-    var shown = [].filter.call(list.children, function (li) { return !li.hidden; });
+    var shown = items.filter(function (li) { return !li.hidden; });
     var at = shown.findIndex(function (li) { return li.classList.contains('is-open'); });
     var next = shown[at + (acc > 0 ? 1 : -1)];
     if (!next) return;
@@ -142,6 +150,8 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     var top = next.offsetTop - list.offsetTop, low = top + next.offsetHeight;
     if (top < list.scrollTop) list.scrollTop = top - 12;
     else if (low > list.scrollTop + list.clientHeight - 40) list.scrollTop = low - list.clientHeight + 60;
+    // 마지막 프로젝트까지 오면 그 아래 「Coming soon」도 보이게 끝까지 내린다
+    if (next === shown[shown.length - 1] && list.lastElementChild.classList.contains('pj-soon')) list.scrollTop = Math.min(top - 12, list.scrollHeight);
   }, { passive: false });
 
   // 기술 스택 +N 펼치기 / 접기
