@@ -5,14 +5,15 @@
 .fx [hidden] { display: none; }
 .fx a:focus-visible, .fx summary:focus-visible, .fx-tabs button:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
 
-/* 책갈피 — 글자만 두고, 고른 제목 아래로 가는 끈 하나가 노트 안으로 내려온다 */
-.fx-tabs { position: relative; z-index: 2; display: flex; gap: 2.6rem; margin: 0 48px; }
-.fx-tabs button { position: relative; padding: 0 0 .75rem; border: 0; background: none; color: #858097; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
-.fx-ribbon { position: absolute; left: 1px; top: 100%; width: 14px; height: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%); transition: height .45s cubic-bezier(.3, 1.4, .5, 1); }
-.fx-tabs button:hover { color: #242235; }
-.fx-tabs button:hover .fx-ribbon { height: 12px; }
-.fx-tabs button[aria-selected="true"] { color: #191725; font-weight: 800; }
-.fx-tabs button[aria-selected="true"] .fx-ribbon { height: 36px; }
+/* 책갈피 — 흰 종이 탭 하나가 고른 제목으로 미끄러져 노트와 이어진다 */
+.fx-tabs { position: relative; z-index: 2; display: flex; gap: .4rem; margin: 0 28px; }
+.fx-tabs button { position: relative; z-index: 1; padding: .75rem 1.35rem .8rem; border: 0; background: none; color: #757085; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
+.fx-tabs button::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 .5rem .12rem 0; border-radius: 50%; background: var(--c); opacity: .35; transition: opacity .2s, transform .3s; }
+.fx-tabs button:hover, .fx-tabs button[aria-selected="true"] { color: #191725; }
+.fx-tabs button[aria-selected="true"] { font-weight: 700; }
+.fx-tabs button:hover::before, .fx-tabs button[aria-selected="true"]::before { opacity: 1; transform: scale(1.15); }
+.fx-tabs::after { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: var(--w, 0); border: 1px solid #e2ddef; border-bottom: 0; border-radius: 13px 13px 0 0; background: #fcfbff; transform: translateX(var(--x, 0)); }
+.fx-tabs.is-ready::after { transition: transform .42s cubic-bezier(.3, 1.15, .5, 1), width .3s; }
 .fx s { text-decoration-thickness: 1px; }
 
 .fx-page { position: relative; overflow: hidden; border: 1px solid #e2ddef; border-radius: 16px; background: #fff; box-shadow: 0 14px 40px rgba(68, 54, 109, .08); }
@@ -98,11 +99,11 @@
 .fx-mine b { display: block; color: var(--c); font-size: .95rem; font-weight: 800; }
 .fx-mine a { margin-left: .6rem; color: #5d596e; text-underline-offset: 3px; }
 
-@media (prefers-reduced-motion: reduce) { .fx *, .fx *::before { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fx *, .fx *::before, .fx-tabs::after { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
 @media (max-width: 860px) {
-  .fx-tabs { gap: 1.5rem; margin: 0 1.2rem; }
-  .fx-tabs button { font-size: .97rem; }
-  .fx-tabs button[aria-selected="true"] .fx-ribbon { width: 12px; height: 29px; }
+  .fx-tabs { gap: 0; margin: 0 6px; }
+  .fx-tabs button { flex: 1; padding: .7rem 0 .75rem; font-size: .9rem; white-space: nowrap; }
+  .fx-tabs button::before { width: 7px; height: 7px; margin-right: .35rem; }
   .fx-page { border-radius: 14px; }
   .fx-book { grid-template-columns: 1fr; }
   .fx-left { padding: 2.9rem 1.2rem 1.5rem; }
@@ -127,4 +128,4 @@
   .fx-post { gap: .8rem; } .fx-post img { width: 84px; }
   .fx-mine { padding-top: .9rem; border-top: 1px solid #ebe8f3; text-align: left; }
 }
-@media (max-width: 350px) { .fx-tabs { gap: 1.1rem; } .fx-tabs button { font-size: .9rem; } .fx-why summary { gap: .5rem; font-size: .88rem; } }
+@media (max-width: 350px) { .fx-tabs button { font-size: .82rem; } .fx-why summary { gap: .5rem; font-size: .88rem; } }

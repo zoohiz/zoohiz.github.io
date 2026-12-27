@@ -2,7 +2,6 @@
   <div class="fx-tabs" role="tablist" aria-label="고친 문제 고르기">
     {% for n in page.fix_notes %}
     <button type="button" role="tab" id="fxT{{ forloop.index }}" aria-controls="fxP{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}">
-      <i class="fx-ribbon" aria-hidden="true"></i>
       <span>{{ n.tab }}</span>
     </button>
     {% endfor %}
@@ -68,13 +67,22 @@
     requestAnimationFrame(tick);
   }
   function play(p) { p.classList.remove('is-wait', 'is-in'); void p.offsetWidth; p.classList.add('is-in'); count(p.querySelector('.fx-num')); }
+  // 종이 탭을 고른 제목 자리로 옮긴다
+  var bar = root.querySelector('.fx-tabs');
+  function place() {
+    var t = bar.querySelector('[aria-selected="true"]');
+    bar.style.setProperty('--x', t.offsetLeft + 'px'); bar.style.setProperty('--w', t.offsetWidth + 'px');
+  }
   function show(i) {
     tabs.forEach(function (t, j) {
       var on = i === j;
       t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panel(t).hidden = !on;
     });
-    play(panel(tabs[i]));
+    place(); play(panel(tabs[i]));
   }
+  place(); addEventListener('resize', place);
+  if (document.fonts) document.fonts.ready.then(place);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add('is-ready'); }); });
   tabs.forEach(function (t, i) {
     t.addEventListener('click', function () { if (t.getAttribute('aria-selected') !== 'true') show(i); });
     t.addEventListener('keydown', function (e) {
