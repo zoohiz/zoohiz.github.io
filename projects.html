@@ -143,6 +143,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     var shown = items.filter(function (li) { return !li.hidden; });
     var at = shown.findIndex(function (li) { return li.classList.contains('is-open'); });
     var next = shown[at + (acc > 0 ? 1 : -1)];
+    if (!next && acc > 0 && shown.length > 1) next = shown[0];   // 마지막에서 더 내리면 맨 처음으로
     if (!next) return;
     var pick = next.querySelector('.pj-pick');
     pick.click();
