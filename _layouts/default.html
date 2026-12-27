@@ -30,10 +30,10 @@
         BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     }
 
-    /* 기본 크기: Home 94%, About 88%, Projects · Tech Blog 87% (PC 화면만, 휴대폰은 글자가 작아져 100%).
+    /* 기본 크기: Home 94%, About 88%, Projects 82%, Tech Blog 84% (PC 화면만, 휴대폰은 글자가 작아져 100%).
        vw · vh는 zoom만큼 줄어드니 화면을 꽉 채울 때는 var(--z)로 나눈다 */
     :root { --z: 1; }
-    {% if page.url == "/" %}{% assign z = "0.94" %}{% elsif page.url == "/about/" %}{% assign z = "0.88" %}{% else %}{% assign z = "0.87" %}{% endif %}
+    {% if page.url == "/" %}{% assign z = "0.94" %}{% elsif page.url == "/about/" %}{% assign z = "0.88" %}{% elsif page.url contains "/projects/" %}{% assign z = "0.82" %}{% else %}{% assign z = "0.84" %}{% endif %}
     @media (min-width: 1025px) { :root { --z: {{ z }}; zoom: {{ z }}; } }
 
     /* ===== 상단바 래퍼 (드롭다운의 위치 기준) ===== */
