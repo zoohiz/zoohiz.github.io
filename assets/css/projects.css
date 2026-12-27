@@ -175,6 +175,8 @@
 /* 목록 스크롤 막대는 목록과 오른쪽 카드 사이에 */
 @media (min-width: 1001px) and (min-height: 620px) { .pj-stage > .scroll-rail { right: auto; left: 408px; } }
 @media (max-width: 1000px), (max-height: 619px) { .pj-stage > .scroll-rail { display: none; } }
+/* 아래에 프로젝트가 더 있으면 스크롤하기 전부터 막대를 보여 준다 (다 보이면 막대가 없다) */
+.pj-stage > .scroll-rail i { opacity: 1; }
 
 /* PC: 「Coming soon」 칸을 조금 낮추고,
    프로젝트가 더 늘어도 「Coming soon」은 목록 맨 아래에 늘 보이게 붙여 둔다 */
