@@ -38,9 +38,10 @@ layout: default
 
 /* ---- 목차 ---- */
 .tp-toc { display: none; }
-/* 넓은 화면: 오른쪽에 붙어 스크롤해도 그 자리에 남는다 */
+/* 넓은 화면: 오른쪽 제자리에 고정 (글을 열 때부터 끝까지 움직이지 않는다) */
 @media (min-width: 1024px) {
-  .tp-toc { display: block; position: sticky; top: 92px; align-self: start; max-height: calc(100vh / var(--z, 1) - 116px); overflow-y: auto; overscroll-behavior: contain;
+  /* top은 처음 놓이는 자리와 같다. 다르면 스크롤을 시작할 때 목차가 살짝 딸려 올라간다. 목차 자체는 스크롤하지 않는다 */
+  .tp-toc { display: block; position: sticky; top: 140px; align-self: start;
     padding-left: 1.1rem; border-left: 1px solid var(--line); }
 }
 .tp-toc p, .tp-sheet p { margin: 0 0 0.7rem; color: var(--ink); font-size: 0.82rem; font-weight: 800; }
@@ -48,7 +49,8 @@ layout: default
 .tp-toc li a, .tp-sheet li a { position: relative; display: block; padding: 0.32rem 0; color: #8b95a1; font-size: 0.84rem; line-height: 1.5; text-decoration: none; transition: color .15s; }
 .tp-toc li.is-h3 a, .tp-sheet li.is-h3 a { padding-left: 0.8rem; font-size: 0.8rem; }
 .tp-toc li a:hover, .tp-sheet li a:hover { color: var(--text); }
-.tp-toc li a.is-on, .tp-sheet li a.is-on { color: var(--c); font-weight: 700; }
+/* 굵게 하면 줄이 바뀌어 아래 항목이 밀리므로, 글자 폭은 그대로 두고 진하게만 보이게 한다 */
+.tp-toc li a.is-on, .tp-sheet li a.is-on { color: var(--c); text-shadow: .4px 0 0 currentColor; }
 .tp-toc li a.is-on::before { content: ""; position: absolute; left: -1.1rem; top: 0.35rem; bottom: 0.35rem; width: 2px; border-radius: 2px; background: var(--c); transform: translateX(-0.5px); }
 
 /* 좁은 화면: 오른쪽 아래 「목차」 버튼 → 아래에서 올라오는 목차 */
@@ -532,12 +534,6 @@ document.querySelectorAll('.post-content pre').forEach(function (pre) {
     current = i;
     links.forEach(function (a, k) { a.classList.toggle('is-on', k === i); });
     sheetLinks.forEach(function (a, k) { a.classList.toggle('is-on', k === i); });
-    // 목차가 길어 안에서 스크롤될 때도 지금 위치가 보이게 (페이지는 움직이지 않는다)
-    var a = links[i];
-    if (a && toc.parentNode.scrollHeight > toc.parentNode.clientHeight) {
-      var box = toc.parentNode, top = a.offsetTop - box.offsetTop;
-      if (top < box.scrollTop + 30 || top > box.scrollTop + box.clientHeight - 60) box.scrollTop = top - box.clientHeight / 3;
-    }
   }
   var ticking = false;
   function update() {
