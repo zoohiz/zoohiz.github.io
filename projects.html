@@ -118,6 +118,32 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     list.querySelectorAll('img[loading="lazy"]').forEach(function (im) { im.loading = 'eager'; });
   });
 
+  // PC: 목록 위에서 아래로 쓸면 다음 프로젝트, 위로 쓸면 이전 프로젝트. 한 번 쓸 때 한 칸만 넘어간다
+  var oneView = matchMedia('(min-width: 1001px) and (min-height: 620px)');
+  var acc = 0, last = 0, lastAbs = 0, stepAt = 0, armed = true;
+  list.addEventListener('wheel', function (e) {
+    if (!oneView.matches || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    var now = e.timeStamp, abs = Math.abs(e.deltaY);
+    // 손을 뗀 뒤에도 이어지는 관성은 버리고, 쉬었다가 오거나 다시 세게 쓸 때만 새 동작으로 본다
+    if (now - last > 160 || (!armed && now - stepAt > 380 && abs > lastAbs * 1.6 + 8) || (!armed && now - stepAt > 650 && abs > 60)) { armed = true; acc = 0; }
+    last = now; lastAbs = abs;
+    if (!armed) return;
+    acc += e.deltaY;
+    if (Math.abs(acc) < 40) return;
+    armed = false; stepAt = now;
+    var shown = [].filter.call(list.children, function (li) { return !li.hidden; });
+    var at = shown.findIndex(function (li) { return li.classList.contains('is-open'); });
+    var next = shown[at + (acc > 0 ? 1 : -1)];
+    if (!next) return;
+    var pick = next.querySelector('.pj-pick');
+    pick.click();
+    // 프로젝트가 많으면 고른 것이 늘 보이게 목록을 따라 옮긴다
+    var top = next.offsetTop - list.offsetTop, low = top + next.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top - 12;
+    else if (low > list.scrollTop + list.clientHeight - 40) list.scrollTop = low - list.clientHeight + 60;
+  }, { passive: false });
+
   // 기술 스택 +N 펼치기 / 접기
   document.querySelectorAll('.pj-stack-more').forEach(function (btn) {
     var label = btn.textContent;
