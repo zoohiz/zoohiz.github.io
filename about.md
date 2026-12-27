@@ -816,9 +816,8 @@ permalink: /about/
 .ab-cv-list { margin: 0; padding: 0; list-style: none; }
 .ab-cv-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-top: 1px solid #efedf7; }
 .ab-cv-list li:first-child { border-top: 0; padding-top: 0.2rem; }
-.ab-cv-main { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; min-width: 0; }
-.ab-cv-main b { color: #23212c; font-size: 0.9rem; font-weight: 700; }
-.ab-cv-main small { color: #8a869a; font-size: 0.75rem; }
+.ab-cv-main b { display: block; color: #23212c; font-size: 0.9rem; font-weight: 700; }
+.ab-cv-main small { display: block; margin-top: 0.15rem; color: #8a869a; font-size: 0.75rem; }
 .ab-cv-date { flex: none; color: #6d6979; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ab-cv-date.is-now { padding: 0.2rem 0.6rem; border-radius: 999px; background: #efeaff; color: #5b4ae0; font-size: 0.74rem; }
 
@@ -992,7 +991,7 @@ permalink: /about/
         </div>
         <ul class="ab-cv-list">
           <li><span class="ab-cv-main"><b>을지대학교 의료IT학과</b><small>학사 · 2025.03 편입</small></span><span class="ab-cv-date">2027.02 졸업 예정</span></li>
-          <li><span class="ab-cv-main"><b>원티드랩 개발 교육과정</b></span><span class="ab-cv-date is-now">수강 중</span></li>
+          <li><span class="ab-cv-main"><b>원티드랩 개발 교육과정</b><small>팀 프로젝트 · 기술 블로그 작성</small></span><span class="ab-cv-date is-now">수강 중</span></li>
         </ul>
         <p class="ab-cv-sub">그 밖의 경험</p>
         <ul class="ab-cv-list">
