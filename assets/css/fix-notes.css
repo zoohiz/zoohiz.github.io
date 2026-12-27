@@ -8,11 +8,11 @@
 /* 책갈피 — 글자만 두고, 고른 제목 아래로 가는 끈 하나가 노트 안으로 내려온다 */
 .fx-tabs { position: relative; z-index: 2; display: flex; gap: 2.6rem; margin: 0 48px; }
 .fx-tabs button { position: relative; padding: 0 0 .75rem; border: 0; background: none; color: #858097; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
-.fx-ribbon { position: absolute; left: 1px; top: 100%; width: 9px; height: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 4px), 0 100%); transition: height .45s cubic-bezier(.3, 1.4, .5, 1); }
+.fx-ribbon { position: absolute; left: 1px; top: 100%; width: 14px; height: 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%); transition: height .45s cubic-bezier(.3, 1.4, .5, 1); }
 .fx-tabs button:hover { color: #242235; }
 .fx-tabs button:hover .fx-ribbon { height: 12px; }
 .fx-tabs button[aria-selected="true"] { color: #191725; font-weight: 800; }
-.fx-tabs button[aria-selected="true"] .fx-ribbon { height: 32px; }
+.fx-tabs button[aria-selected="true"] .fx-ribbon { height: 36px; }
 .fx s { text-decoration-thickness: 1px; }
 
 .fx-page { position: relative; overflow: hidden; border: 1px solid #e2ddef; border-radius: 16px; background: #fff; box-shadow: 0 14px 40px rgba(68, 54, 109, .08); }
@@ -31,7 +31,6 @@
 .fx-why[open] .fx-cmp li:nth-child(2) { animation-delay: .06s; }
 .fx-why[open] .fx-cmp li:nth-child(3) { animation-delay: .12s; }
 .fx-why[open] .fx-cmp li:nth-child(4), .fx-why[open] .fx-cmp dl { animation-delay: .18s; }
-.fx-eyes { transition: transform .18s ease-out; }
 @keyframes fxup { from { opacity: 0; transform: translateY(12px); } }
 @keyframes fxbar { from { transform: scaleX(0); } }
 @keyframes fxmark { from { background-size: 0 100%; } }
@@ -103,7 +102,7 @@
 @media (max-width: 860px) {
   .fx-tabs { gap: 1.5rem; margin: 0 1.2rem; }
   .fx-tabs button { font-size: .97rem; }
-  .fx-tabs button[aria-selected="true"] .fx-ribbon { height: 25px; }
+  .fx-tabs button[aria-selected="true"] .fx-ribbon { width: 12px; height: 29px; }
   .fx-page { border-radius: 14px; }
   .fx-book { grid-template-columns: 1fr; }
   .fx-left { padding: 2.9rem 1.2rem 1.5rem; }

@@ -25,6 +25,10 @@
 .tb-note-spark { position: absolute; right: -22px; top: -20px; width: 24px; height: 24px; }
 
 /* ---- 프로젝트 필터 + 검색 ---- */
+.tb-til { display: inline-block; margin-top: 0.7rem; color: #4a3aff; font-size: 1.02rem; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.tb-til:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tb-til i { display: inline-block; margin-left: 0.15rem; font-style: normal; transition: transform .2s; }
+.tb-til:hover i { transform: translateX(4px); }
 .tb-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin: 3.2rem 0 0; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); }
 .tb-tabs { display: flex; align-items: center; gap: 0.55rem; overflow-x: auto; scrollbar-width: none; }
 .tb-tabs::-webkit-scrollbar { display: none; }

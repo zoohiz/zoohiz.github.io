@@ -20,13 +20,6 @@ summary:
   - label: 결과
     text: 비공개 저장소를 읽기 전용으로 조회. 함수 13개로 멈춘 배포는 6개로 합치고, 12개를 넘으면 CI가 실패하도록 고정했다.
 role: "1인 프로젝트 — 설계 · 구현 · 테스트 · 배포 전부 ([#7](https://github.com/zoohiz/IssuRO/pull/7) · [#8](https://github.com/zoohiz/IssuRO/pull/8) · [#10](https://github.com/zoohiz/IssuRO/pull/10) · [#11](https://github.com/zoohiz/IssuRO/pull/11) · [#12](https://github.com/zoohiz/IssuRO/pull/12))"
-concepts:                  # 먼저 알면 좋은 개념. TIL 글로 연결
-  - title: "쿠키, 세션, 필터 — 서버는 나를 어떻게 기억할까"
-    text: 로그인을 기억하는 쿠키와 세션
-    url: https://zoohiz.github.io/TIL/개념/2026/10/23/servlet-cookie-session-filter.html
-  - title: "Spring Security 로그인으로 배운 인증·인가·세션"
-    text: 인증과 인가의 차이
-    url: https://zoohiz.github.io/TIL/개념/2026/11/06/spring-security-login.html
 ---
 
 

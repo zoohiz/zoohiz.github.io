@@ -1,4 +1,4 @@
-<section class="fx" aria-label="정주희가 직접 고친 문제">
+<section class="fx" aria-label="직접 고친 문제">
   <div class="fx-tabs" role="tablist" aria-label="고친 문제 고르기">
     {% for n in page.fix_notes %}
     <button type="button" role="tab" id="fxT{{ forloop.index }}" aria-controls="fxP{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}">
@@ -11,7 +11,7 @@
   <article class="fx-page" role="tabpanel" id="fxP{{ forloop.index }}" aria-labelledby="fxT{{ forloop.index }}" style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}"{% unless forloop.first %} hidden{% endunless %}>
     <div class="fx-book">
       <div class="fx-left">
-        <svg class="fx-face" viewBox="0 0 40 38" aria-hidden="true"><g fill="#fff" stroke="#17151c" stroke-width="2"><ellipse cx="11.2" cy="16" rx="7.6" ry="8.6"/><ellipse cx="28.8" cy="16" rx="7.6" ry="8.6"/></g><g class="fx-eyes" fill="#17151c"><circle cx="13.2" cy="15.4" r="2.6"/><circle cx="30.8" cy="15.4" r="2.6"/></g><path d="M10 29.5Q18.5 36.5 29 28" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="4.5" r="2.2" fill="var(--c)"/></svg>
+        <svg class="fx-face" viewBox="0 0 40 38" aria-hidden="true"><g fill="#fff" stroke="#17151c" stroke-width="2"><ellipse cx="11.2" cy="16" rx="7.6" ry="8.6"/><ellipse cx="28.8" cy="16" rx="7.6" ry="8.6"/></g><g fill="#17151c"><circle cx="13.2" cy="15.4" r="2.6"/><circle cx="30.8" cy="15.4" r="2.6"/></g><path d="M10 29.5Q18.5 36.5 29 28" fill="none" stroke="var(--c)" stroke-width="2.6" stroke-linecap="round"/><circle cx="35" cy="4.5" r="2.2" fill="var(--c)"/></svg>
         <h2>{{ n.q }}<br><mark>{{ n.mark }}</mark></h2>
         <figure>
           <figcaption>{{ n.chart }}</figcaption>
@@ -41,7 +41,7 @@
 
     <footer>
       <a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>
-      <p class="fx-mine"><b>정주희가 고쳤어요</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
+      <p class="fx-mine"><b>맡은 일</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
     </footer>
   </article>
   {% endfor %}
@@ -92,12 +92,5 @@
     }, { rootMargin: '0px 0px -25% 0px' });
     io.observe(first);
   }
-
-  // 눈동자가 마우스를 따라간다
-  if (!calm) root.addEventListener('pointermove', function (e) {
-    var p = root.querySelector('.fx-page:not([hidden])'), f = p.querySelector('.fx-face').getBoundingClientRect();
-    var x = e.clientX - f.left - f.width / 2, y = e.clientY - f.top - f.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 120);
-    p.querySelector('.fx-eyes').style.transform = 'translate(' + (x / d * 2.6 * k - 2).toFixed(2) + 'px,' + (y / d * 3 * k + .6).toFixed(2) + 'px)';
-  });
 })();
 </script>
