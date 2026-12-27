@@ -3,7 +3,7 @@
    흰 바탕 · 1200px · 손글씨 zoohi's lab. 목록은 2026-12-27부터 「왼쪽 목록 + 오른쪽 큰 화면」
    ========================================================= */
 .pj-page { --ink: #171621; --brand: #6738ef;
-  width: min(88%, 1200px); margin: 0 auto; padding: 4.2rem 0 64px; color: var(--ink); background: #fff;
+  width: min(88%, calc(1200px * var(--bar, 1) / var(--z, 1))); margin: 0 auto; padding: 4.2rem 0 64px; color: var(--ink); background: #fff;
   font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 .pj-page button, .pj-page input { font-family: inherit; letter-spacing: inherit; }
 
@@ -117,4 +117,31 @@
   .pj-lab { width: 36%; top: 3px; }
   .pj-foot { flex-direction: column; align-items: stretch; }
   .pj-more { text-align: center; }
+}
+
+/* ---- PC: 한 화면에 다 들어오게 하고, 프로젝트가 많아지면 왼쪽 목록만 스크롤한다 ----
+   화면 높이가 너무 낮으면(620px 아래) 억지로 줄이지 않고 원래처럼 페이지를 스크롤한다 */
+@media (min-width: 1001px) and (min-height: 620px) {
+  .pj-page { display: flex; flex-direction: column; height: calc((100vh - 78px * var(--bar, 1)) / var(--z, 1)); padding: 38px 0 28px; }
+  .pj-intro { flex: none; margin-bottom: 26px; }
+  .pj-intro h1 { font-size: 3.3rem; }
+  .pj-intro p { margin-top: .7rem; font-size: 1.2rem; }
+  .pj-lab { width: 196px; top: 0; }
+  .pj-bar { flex: none; margin-bottom: 20px; padding-bottom: .9rem; }
+
+  .pj-stage { position: relative; flex: 1; min-height: 0; }
+  .pj-stage:has(.pj-list[hidden]) { display: none; }
+  /* 목록의 그림자가 잘리지 않게 바깥으로 조금 넓힌다 */
+  .pj-list { display: block; box-sizing: border-box; width: 432px; height: calc(100% + 16px); margin: -8px 0 -8px -12px; padding: 8px 14px 8px 12px; overflow-y: auto; overscroll-behavior: contain; }
+  .pj-item { display: block; }
+  .pj-item + .pj-item { margin-top: 4px; }
+  .pj-stage.has-more::after { content: ""; position: absolute; left: -12px; bottom: -8px; width: 418px; height: 56px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
+
+  /* 오른쪽은 고정: 화면이 낮으면 사진이 그만큼 작아진다 */
+  .pj-panel { position: absolute; top: 0; right: 0; left: 430px; max-height: 100%; box-sizing: border-box; padding: 30px 34px 28px; overflow: auto; }
+  .is-open > .pj-panel { display: flex; flex-direction: column; }
+  .pj-shot { flex: 0 1 435px; display: flex; justify-content: center; min-height: 150px; aspect-ratio: auto; background: #f6f5fa; box-shadow: none; }
+  .pj-shot img { width: auto; max-width: 100%; height: 100%; aspect-ratio: 16 / 9; border-radius: 14px; }
+  .pj-highlights { flex: none; margin-top: 22px; }
+  .pj-foot { flex: none; margin-top: 18px; }
 }

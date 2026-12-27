@@ -30,17 +30,31 @@
         BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     }
 
-    /* 기본 크기: Home 94%, About 88%, Projects 82%, Tech Blog 84% (PC 화면만, 휴대폰은 글자가 작아져 100%).
+    /* 기본 크기: Home 90%, About 88%, Projects 82%, Tech Blog 84% (PC 화면만, 휴대폰은 글자가 작아져 100%).
        vw · vh는 zoom만큼 줄어드니 화면을 꽉 채울 때는 var(--z)로 나눈다 */
-    :root { --z: 1; }
-    {% if page.url == "/" %}{% assign z = "0.94" %}{% elsif page.url == "/about/" %}{% assign z = "0.88" %}{% elsif page.url contains "/projects/" %}{% assign z = "0.82" %}{% else %}{% assign z = "0.84" %}{% endif %}
-    @media (min-width: 1025px) { :root { --z: {{ z }}; zoom: {{ z }}; } }
+    :root { --z: 1; --bar: 1; }
+    {% if page.url == "/" %}{% assign z = "0.9" %}{% elsif page.url == "/about/" %}{% assign z = "0.88" %}{% elsif page.url contains "/projects/" %}{% assign z = "0.82" %}{% else %}{% assign z = "0.84" %}{% endif %}
+    @media (min-width: 1025px) { :root { --z: {{ z }}; --bar: 0.9; zoom: {{ z }}; } }
+
+    /* ---- 스크롤바: 화살표 없이 얇고 둥글게 (마우스를 쓰는 기기만, 휴대폰은 기본 그대로) ----
+       overflow-y: scroll은 스크롤이 없는 페이지에서도 상단바 위치가 옆으로 밀리지 않게 한다 */
+    @media (hover: hover) and (pointer: fine) {
+      html { overflow-y: scroll; }
+      ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
+      ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+      ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+      ::-webkit-scrollbar-thumb { min-height: 48px; border: 3px solid transparent; border-radius: 99px; background: #d3cdec; background-clip: padding-box; }
+      ::-webkit-scrollbar-thumb:hover { border-width: 2px; background: #b3a8e2; background-clip: padding-box; }
+    }
+    @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: #d3cdec transparent; } }
 
     /* ===== 상단바 래퍼 (드롭다운의 위치 기준) ===== */
     .nav-wrap {
       position: sticky;
       top: 0;
       z-index: 1000;
+      /* 상단바는 페이지 비율과 상관없이 늘 같은 크기 (90%, 공부 블로그 TIL와도 같게) */
+      zoom: calc(var(--bar) / var(--z));
     }
 
     .top-navbar {
@@ -48,7 +62,7 @@
       background: #fff;
       border-bottom: 1px solid #ecebf5;
       /* 본문과 같은 1200px 폭에 로고 · 메뉴를 맞춘다 (높이 76px, TIL와 같게) */
-      padding: 15px max(6vw, calc((100% - 1200px) / 2));
+      padding: 15px max(6%, calc((100% - 1200px) / 2));
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -108,7 +122,7 @@
         left: 0;
         right: 0;
         bottom: -27px;
-        height: 2px;
+        height: 2.4px;   /* 상단바가 90%라 2px로 두면 1px로 얇아진다 */
         background: #6856ed;
       }
     }

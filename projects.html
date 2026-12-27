@@ -29,11 +29,13 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     </label>
   </div>
 
+  <div class="pj-stage" id="pjStage">
   <ol class="pj-list" id="pjList">
     {% for p in all %}
       {% include project-item.html project=p index=forloop.index %}
     {% endfor %}
   </ol>
+  </div>
 
   <div class="pj-empty" id="pjEmpty" role="status" hidden>검색 결과가 없어요. <button type="button" id="pjReset">전체 보기</button></div>
   <noscript><style>.pj-panel { display: block !important; grid-column: auto !important; grid-row: auto !important; }</style></noscript>
@@ -81,6 +83,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       li.querySelector('.pj-pick').setAttribute('aria-expanded', li === open ? 'true' : 'false');
     });
     list.hidden = hit.length === 0;
+    if (typeof more === 'function') more();
     empty.hidden = hit.length > 0;
     tabs.forEach(function (t) {
       var on = t.getAttribute('data-kind') === state.kind;
@@ -126,6 +129,16 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     });
   });
 
+  // PC에서는 왼쪽 목록만 스크롤된다. 아래에 더 있으면 끝을 흐리게 해서 알려 준다
+  var stage = document.getElementById('pjStage');
+  function more() { stage.classList.toggle('has-more', list.scrollHeight - list.clientHeight - list.scrollTop > 6); }
+  list.addEventListener('scroll', more, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(more).observe(list);
+
   render();
+  // 주소로 바로 들어온 프로젝트가 목록 아래쪽에 있으면 보이게 한다
+  var now = list.querySelector('.is-open');
+  if (now && list.scrollHeight > list.clientHeight + 6) list.scrollTop = Math.max(0, now.querySelector('.pj-pick').offsetTop - list.offsetTop - 12);
+  more();
 })();
 </script>
