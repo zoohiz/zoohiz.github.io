@@ -24,11 +24,11 @@ layout: default
   {% if site.posts.size > 0 %}
   <div class="tb-bar">
     <div class="tb-tabs" role="tablist" aria-label="프로젝트별로 보기">
-      <button type="button" class="tb-tab is-on" data-pj="" role="tab" aria-selected="true">전체 <span>{{ site.posts.size }}</span></button>
+      <button type="button" class="tb-tab is-on" data-pj="" role="tab" aria-selected="true">전체</button>
       {% for pj in site.projects %}
         {% assign pj_posts = site.posts | where: "project", pj.title %}
         {% if pj_posts.size > 0 %}
-        <button type="button" class="tb-tab" data-pj="{{ pj.title }}" role="tab" aria-selected="false">{{ pj.title }} <span>{{ pj_posts.size }}</span></button>
+        <button type="button" class="tb-tab" data-pj="{{ pj.title }}" role="tab" aria-selected="false">{{ pj.title }}</button>
         {% endif %}
       {% endfor %}
     </div>
