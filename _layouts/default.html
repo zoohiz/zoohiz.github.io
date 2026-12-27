@@ -30,10 +30,11 @@
         BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
     }
 
-    /* 기본 크기 95%: 브라우저를 95%로 볼 때와 같은 크기 (PC 화면만, 휴대폰은 글자가 작아져 100%).
+    /* 기본 크기: Home 94%, 나머지 88% (PC 화면만, 휴대폰은 글자가 작아져 100%).
        vw · vh는 zoom만큼 줄어드니 화면을 꽉 채울 때는 var(--z)로 나눈다 */
     :root { --z: 1; }
-    @media (min-width: 1025px) { :root { --z: 0.95; zoom: 0.95; } }
+    {% if page.url == "/" %}{% assign z = "0.94" %}{% else %}{% assign z = "0.88" %}{% endif %}
+    @media (min-width: 1025px) { :root { --z: {{ z }}; zoom: {{ z }}; } }
 
     /* ===== 상단바 래퍼 (드롭다운의 위치 기준) ===== */
     .nav-wrap {
@@ -132,6 +133,12 @@
       .navbar-logo { height: 40px; }
       .navbar-logo .zoohi-wordmark { width: 70px; }
     }
+    @media (max-width: 350px) {
+      .navbar-menu { gap: 8px; }
+      .navbar-menu a { font-size: 12px; }
+      .top-navbar { padding: 10px 4vw; }
+      .navbar-logo .zoohi-wordmark { width: 60px; }
+    }
 
     @media (max-width: 380px) {
       .top-navbar { padding: 10px 4vw; gap: 10px; }
@@ -158,6 +165,7 @@
         <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} class="is-active"{% endif %}>Projects</a></li>
         <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.url == '/tags/' %} class="is-active"{% endif %}>Tech Blog</a></li>
         <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}>About</a></li>
+        <li><a href="{{ '/assets/files/resume-jeong-juhee.pdf' | relative_url }}" target="_blank" rel="noopener">Resume</a></li>
       </ul>
     </div>
   </nav>
