@@ -8,7 +8,6 @@ layout: default
     <div class="tb-head-text">
       <h1>Tech Blog<span class="tb-dot">.</span></h1>
       <p>프로젝트에서 마주친 문제와 해결 과정을 기록합니다.</p>
-      <a class="tb-til" href="https://zoohiz.github.io/TIL/blog/" target="_blank" rel="noopener">개념 글은 TIL에서 볼 수 있어요 <i aria-hidden="true">&rarr;</i></a>
     </div>
     <div class="tb-note" aria-hidden="true">
       <svg class="tb-note-arrow" viewBox="0 0 150 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -21,6 +20,14 @@ layout: default
       </svg>
     </div>
   </header>
+
+  <a class="tb-til" href="https://zoohiz.github.io/TIL/blog/" target="_blank" rel="noopener">
+    <span>
+      <b>개념 공부는 TIL에 기록해요</b>
+      <span class="tb-til-desc">Java, Spring, React를 배우며 하나씩 정리한 공부 노트 <span class="tb-til-go">보러 가기 <i aria-hidden="true">&rarr;</i></span></span>
+    </span>
+    <img src="{{ '/assets/images/blog/til-preview.webp' | relative_url }}" alt="" width="900" height="400">
+  </a>
 
   {% if site.posts.size > 0 %}
   <div class="tb-bar">
