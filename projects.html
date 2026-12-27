@@ -4,7 +4,7 @@ title: Projects
 permalink: /projects/
 summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할과 풀어낸 문제
 ---
-<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/projects.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 {% assign all = site.projects | sort: "start" | reverse %}
 {% assign team = all | where: "type", "team" %}
