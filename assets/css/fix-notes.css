@@ -134,16 +134,16 @@
 
 /* PC: 위아래 여백을 조금 줄여 노트를 덜 길게 */
 @media (min-width: 861px) {
-  .fx-left { padding-top: 2.8rem; padding-bottom: 2rem; }
-  .fx .fx-right { padding-top: 3rem; padding-bottom: 2rem; }
-  .fx h2 { margin: .7rem 0 1.25rem; }
+  .fx-left { padding-top: calc(2.3rem + 2px / var(--z, 1)); padding-bottom: calc(1.7rem + 2px / var(--z, 1)); }
+  .fx .fx-right { padding-top: calc(2.45rem + 2px / var(--z, 1)); padding-bottom: calc(1.7rem + 2px / var(--z, 1)); }
+  .fx h2 { margin: .6rem 0 1.1rem; }
   .fx-left > p { margin-top: 1.05rem; }
-  .fx-right li { padding-bottom: 1.4rem; }
-  .fx .fx-right ol { padding-bottom: 1.45rem; }
+  .fx-right li { padding-bottom: 1.2rem; }
+  .fx .fx-right ol { padding-bottom: 1.2rem; }
   .fx .fx-right ol:last-child { padding-bottom: 0; }
-  .fx-post { padding-top: 1.1rem; }
-  .fx-why summary { padding-top: .9rem; padding-bottom: .9rem; }
-  .fx-next { padding-top: .95rem; padding-bottom: 1rem; }
+  .fx-post { padding-top: 1rem; }
+  .fx-why summary { padding-top: .8rem; padding-bottom: .8rem; }
+  .fx-next { padding-top: .8rem; padding-bottom: .85rem; }
 }
 
 @media (prefers-reduced-motion: reduce) { .fx *, .fx *::before, .fx-tabs::after { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
