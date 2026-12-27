@@ -34,7 +34,7 @@
 | 주소 | 내용 | 파일 |
 |---|---|---|
 | `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
-| `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 왼쪽 목록에서 고르면 오른쪽 큰 화면이 바뀜, 상태는 `?type=team&q=…&p=locori`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `assets/css/projects.css` |
+| `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 왼쪽 목록에서 고르면 오른쪽 큰 화면이 바뀜, 상태는 `?type=team&q=…&p=locori`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `_includes/project-soon.html` · `assets/css/projects.css` |
 | `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
 | `/blog/` | Tech Blog 목록 (프로젝트 필터 · 검색 · 2열 카드) | `blog.md` · `_layouts/blog.html` |
 | 글 주소 `/YYYY/MM/DD/제목.html` | 글 (맨 위 요약 · 오른쪽 목차 · 이 글의 프로젝트 카드) | `_posts/` · `_layouts/post.html` |
@@ -157,6 +157,23 @@ architecture:
 - 썸네일은 `assets/images/blog/`에 넣고 `thumbnail:`으로 연결한다. 없으면 프로젝트 색 + 로고 칸이 대신 나온다.
 - 목록은 최신순 2열, 한 페이지에 6개씩(7번째 글부터 페이지 번호). 검색은 제목 · 설명 · 기술 분류 · 태그에서 찾는다.
 - 날짜는 한국 시간(`_config.yml`의 `timezone`) 기준이고, 지금보다 미래 시각으로 쓴 글은 빌드에서 빠진다.
+
+## 만드는 중인 프로젝트 (Coming soon)
+
+기획이 끝나고 개발이 확정된 프로젝트는 `_data/next.yml`에만 적는다. 두 곳에 같이 나온다.
+
+- Projects 목록 맨 아래 「Coming soon」: 배포되면 바로. 누르면 저장소로 가고, 탭의 개수와 홈 「최근 프로젝트」에는 들어가지 않는다.
+- GitHub 프로필 README의 「Next station」: `zoohiz/zoohiz` 저장소가 1시간마다 이 파일을 읽어 다시 쓴다. README를 직접 고치면 덮어써진다.
+
+```yaml
+- name: 프로젝트 이름
+  tagline: 짧은 문구          # 선택. 하나뿐일 때 README에만 나온다
+  summary: 한 줄 소개
+  type: team                  # team 또는 personal
+  repo: https://github.com/...   # 선택
+```
+
+완성하면 여기서 지우고 `_projects/`에 파일을 만든다. 하나도 없으면 파일에 주석만 남겨 두면 된다.
 
 ## 그 밖에 고칠 곳
 
