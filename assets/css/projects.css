@@ -67,6 +67,8 @@
 .pj-highlights li + li { margin-top: 5px; }
 .pj-highlights li::marker { color: var(--c); }
 
+/* 고친 문제: 상세 페이지의 노트 1 · 2 · 3으로 바로 간다. 자리가 넉넉한 PC에서만 */
+.pj-fixes { display: none; }
 .pj-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 16px 4px 0; }
 .pj-stack { display: flex; flex-wrap: wrap; gap: 5px; }
 .pj-stack span, .pj-stack-more { padding: 5px 9px; border-radius: 6px; background: #f5f4f9; color: #4c4c57; font-size: 12.5px; line-height: 1.3; }
@@ -138,11 +140,21 @@
   .pj-stage.has-more::after { content: ""; position: absolute; left: -12px; bottom: -8px; width: 418px; height: 56px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); pointer-events: none; }
 
   /* 오른쪽은 고정: 사진은 원래 비율(16:9) 그대로 두고 설명을 옆에, 기술과 버튼은 아래 한 줄로 */
-  .pj-panel { position: absolute; top: 0; right: 0; left: 430px; max-height: 100%; box-sizing: border-box; padding: 32px 32px 26px; overflow: auto; }
+  .pj-panel { position: absolute; top: 0; right: 0; left: 430px; max-height: 100%; box-sizing: border-box; padding: 32px 34px 26px; overflow: auto; }
   .is-open > .pj-panel { display: grid; grid-template-columns: minmax(0, 59fr) minmax(0, 41fr); column-gap: 30px; align-items: center; }
   .pj-highlights { margin: 0; font-size: 15px; text-wrap: pretty; }
   .pj-highlights li + li { margin-top: 12px; }
-  .pj-foot { grid-column: 1 / -1; margin: 26px 0 0; padding-top: 20px; border-top: 1px solid #efedf6; }
+  .pj-foot { grid-column: 1 / -1; margin: 22px 0 0; padding-top: 0; }
+}
+/* 창 높이가 넉넉하면 고친 문제 세 가지도 보여 준다 */
+@media (min-width: 1025px) and (min-height: 726px) {
+  .pj-fixes { grid-column: 1 / -1; display: block; margin-top: 22px; padding-top: 16px; border-top: 1px solid #efedf6; }
+  .pj-fixes strong { display: block; margin-bottom: 8px; color: #23212c; font-size: 14px; font-weight: 700; }
+  .pj-fixes ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .pj-fixes a { display: flex; gap: 9px; height: 100%; box-sizing: border-box; padding: 11px 12px 12px; border-radius: 12px; background: #f8f7fc; color: #4c4a5a; font-size: 13.5px; line-height: 1.5; letter-spacing: -.02em; text-decoration: none; word-break: keep-all; transition: background .2s, color .2s; }
+  .pj-fixes a:hover { background: #f1eefb; color: var(--ink); }
+  .pj-fixes a:focus-visible { outline: 2px solid #6935ed; outline-offset: 2px; }
+  .pj-fixes em { flex: none; display: grid; place-items: center; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%; background: #fff; color: var(--c); font-size: 11.5px; font-style: normal; font-weight: 800; }
 }
 /* 창이 낮으면 카드 여백을 줄여 버튼까지 한 화면에 */
 @media (min-width: 1025px) and (min-height: 620px) and (max-height: 690px) { .pj-panel { padding: 22px 28px 18px; } .pj-foot { margin-top: 18px; padding-top: 15px; } }

@@ -19,6 +19,12 @@
       {% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}
     </ul>
     {% endif %}
+    {% if p.fix_notes %}
+    <div class="pj-fixes">
+      <strong>고친 문제</strong>
+      <ol>{% for n in p.fix_notes %}<li><a href="{{ p.url | relative_url }}#fix-{{ forloop.index }}"><em>{{ forloop.index }}</em><span>{{ n.q }}<br>{{ n.mark }}</span></a></li>{% endfor %}</ol>
+    </div>
+    {% endif %}
     <div class="pj-foot">
       <div class="pj-stack">
         {% for s in p.stack %}<span{% if forloop.index > 4 %} class="is-extra" hidden{% endif %}>{{ s }}</span>{% endfor %}
