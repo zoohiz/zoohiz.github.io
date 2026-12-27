@@ -15,7 +15,7 @@
 
 | 프로젝트 | 기간 | 한 줄 소개 | 맡은 일 |
 |---|---|---|---|
-| [IssuRO](https://zoohiz.github.io/projects/issuro/) | 2026.12 · 개인 | 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스 | 기획 · 디자인 · 개발 |
+| [IssuRO](https://zoohiz.github.io/projects/issuro/) | 2026.12 – 운영 중 · 개인 | 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스 | 기획 · 디자인 · 개발 |
 | [LOCORI](https://zoohiz.github.io/projects/locori/) | 2026.11 – 12 · 5명 | 한 골목의 가게들이 함께 쓰는 예약 CRM | PM · 코스 추천 · 쿠폰 · 시드 데이터 · API 계약 |
 | [GRAVIT](https://zoohiz.github.io/projects/gravit/) | 2026.11 · 4명 | 팀 레포 활동을 3D 우주정거장 사무실로 보여 주는 팀 프로젝트용 LMS | 데이터 계층 · 진입 화면 · HUD |
 | [Washed](https://zoohiz.github.io/projects/washed/) | 2026.09 · 4명 | 기숙사 공용 세탁기 원격 줄서기 · 자동 배정 서비스 | PM · 프로젝트 통합 · 인증 · 알림 |
@@ -36,7 +36,7 @@
 | `/` | 홈 (소개 · 최근 프로젝트 3개 · 최근 글) | `index.html` |
 | `/projects/` | 프로젝트 목록 (전체 / 팀 / 개인 필터 · 검색 · 왼쪽 목록에서 고르면 오른쪽 큰 화면이 바뀜, 상태는 `?type=team&q=…&p=locori`로 주소에 남음) | `projects.html` · `_includes/project-item.html` · `_includes/project-soon.html` · `assets/css/projects.css` |
 | `/projects/이름/` | 프로젝트 상세 | `_projects/이름.md` |
-| `/blog/` | Tech Blog 목록 (프로젝트 필터 · 검색 · 2열 카드) | `blog.md` · `_layouts/blog.html` |
+| `/blog/` | Tech Blog 목록 (프로젝트 필터 · 검색 · 카드, 넓은 화면은 3열) | `blog.md` · `_layouts/blog.html` |
 | 글 주소 `/YYYY/MM/DD/제목.html` | 글 (맨 위 요약 · 오른쪽 목차 · 이 글의 프로젝트 카드) | `_posts/` · `_layouts/post.html` |
 | `/about/` | 자기소개 · 핵심역량 · Skills · 학력 · 자격증 | `about.md` |
 
@@ -155,7 +155,7 @@ architecture:
 - `_posts/YYYY-MM-DD-영문-제목.md`로 만든다. Front Matter 양식은 `CLAUDE.md`에 있다.
 - `project:`(프로젝트 이름)로 목록의 프로젝트 탭이 자동으로 생기고, `topic:`이 「IssuRO / OAuth」처럼 프로젝트 옆에 붙는다.
 - 썸네일은 `assets/images/blog/`에 넣고 `thumbnail:`으로 연결한다. 없으면 프로젝트 색 + 로고 칸이 대신 나온다.
-- 목록은 최신순 2열, 한 페이지에 6개씩(7번째 글부터 페이지 번호). 검색은 제목 · 설명 · 기술 분류 · 태그에서 찾는다.
+- 목록은 최신순(창 폭 1180px 이상은 3열), 한 페이지에 6개씩(7번째 글부터 페이지 번호). 검색은 제목 · 설명 · 기술 분류 · 태그에서 찾는다.
 - 날짜는 한국 시간(`_config.yml`의 `timezone`) 기준이고, 지금보다 미래 시각으로 쓴 글은 빌드에서 빠진다.
 
 ## 만드는 중인 프로젝트 (Coming soon)
