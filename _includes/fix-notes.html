@@ -15,6 +15,7 @@
         <figure>
           <figcaption>{{ n.chart }}</figcaption>
           {% for r in n.rows %}<div class="fx-row"><span>{{ r.k }}</span><i><u style="width:{{ r.w }}%"></u></i><b>{{ r.v }}</b></div>{% endfor %}
+          {% if n.table %}<dl class="fx-table"><div class="is-head"><dt>{{ n.cols[0] }}</dt><dd>{{ n.cols[1] }}</dd></div>{% for r in n.table %}<div{% if r.ok %} class="is-ok"{% endif %}><dt>{{ r.k }}</dt><dd>{{ r.v }}</dd></div>{% endfor %}</dl>{% endif %}
         </figure>
         <p>{{ n.why }}</p>
       </div>
@@ -38,8 +39,8 @@
       </div>
     </details>
 
-    <footer>
-      <a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>
+    <footer{% unless n.post %} class="is-solo"{% endunless %}>
+      {% if n.post %}<a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>{% endif %}
       <p class="fx-mine"><b>맡은 일</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
     </footer>
   </article>
@@ -53,15 +54,15 @@
 
   // 고치기 전 숫자에서 고친 뒤 숫자로 바뀐다
   function count(el) {
-    var to = el.dataset.to || (el.dataset.to = el.textContent), unit = to.replace(/[\d.]/g, '');
-    var a = parseFloat(el.dataset.from.replace(/[^\d.]/g, '')), b = parseFloat(to), dec = /\./.test(to) ? 1 : 0, t0;
-    if (calm) return;
-    el.textContent = a.toFixed(dec) + unit;
+    var to = el.dataset.to || (el.dataset.to = el.textContent), unit = to.replace(/[\d.,]/g, '');
+    var a = parseFloat(el.dataset.from.replace(/[^\d.]/g, '')), b = parseFloat(to.replace(/,/g, '')), dec = /\./.test(to) ? 1 : 0, t0;
+    if (calm || isNaN(a) || isNaN(b)) return;
+    el.textContent = (dec ? a.toFixed(1) : a.toLocaleString('en-US')) + unit;
     function tick(now) {
       if (el.closest('[hidden]')) { el.textContent = to; return; }
       t0 = t0 || now;
       var r = Math.min(1, Math.max(0, (now - t0 - 450) / 750)), e = 1 - Math.pow(1 - r, 3);
-      el.textContent = r === 1 ? to : (a + (b - a) * e).toFixed(dec) + unit;
+      el.textContent = r === 1 ? to : (dec ? (a + (b - a) * e).toFixed(1) : Math.round(a + (b - a) * e).toLocaleString('en-US')) + unit;
       if (r < 1) requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

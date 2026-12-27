@@ -143,13 +143,99 @@ architecture:
       title: 테스트
       did:
         - 모의 GitHub 서버로 단위 · API 테스트와 Playwright 브라우저 테스트 작성, PR마다 GitHub Actions로 자동 실행
-metrics:
-  - value: "6가지"
-    label: 이슈 상태를 자동으로 판단
-  - value: "3가지"
-    label: 브랜치 · PR · 라벨로 진행 중을 자동 표시
-  - value: "읽기 전용"
-    label: 사용자가 고른 저장소만, 쓰기 권한 없이
+fix_notes:
+  - tab: 읽기 권한
+    before: 쓰기 포함
+    after: 읽기 전용
+    c: "#5b46c9"
+    c2: "#8f7df0"
+    bg: "#ebe6ff"
+    q: 보여 주기만 하는데
+    mark: 왜 쓰기 권한이 필요할까?
+    chart: 비공개 저장소를 보려면 받는 권한
+    cols: [로그인 방식, 권한]
+    table:
+      - {k: OAuth App, v: 모든 저장소 쓰기까지}
+      - {k: GitHub App, v: 고른 저장소 읽기만, ok: true}
+    why: IssuRO는 이슈를 보여 주기만 합니다. 남의 코드를 고칠 수 있는 권한까지 받으면 안 된다고 봤습니다.
+    cause: 읽기만 고를 수 없는 OAuth App
+    cause_text: 비공개 저장소를 읽으려면 repo 권한이 필요한데, 여기에는 쓰기가 함께 들어 있습니다.
+    fix: 로그인 방식을 GitHub App으로
+    fix_text: 사용자가 GitHub에서 저장소를 직접 고르고, IssuRO는 그 저장소의 이슈 · PR · 코드를 읽기만 합니다.
+    result: IssuRO가 받는 저장소 권한
+    result_text: 비공개 저장소도 볼 수 있지만 아무것도 바꿀 수 없습니다.
+    options:
+      - {name: OAuth App에 repo 권한, note: 모든 저장소를 고칠 수 있게 됨}
+      - {name: 개인 토큰 직접 넣기, note: 만들기 어렵고 토큰이 브라우저에 남음}
+      - {name: GitHub App, note: 고른 저장소만 읽음, pick: true}
+    scope: 로그인 흐름과 저장소 고르기 화면
+    left: 조직의 비공개 저장소는 관리자가 승인해야 보임
+    mine: 1인 프로젝트
+    prs: [7, 10, 11]
+    post: /2026/12/26/issuro-github-app.html
+    post_title: 권한을 줄이려다 구조를 바꿨다
+    thumb: /assets/images/blog/issuro-github-app.png
+  - tab: 조회 한도
+    before: 60번
+    after: 5,000번
+    c: "#1f6bb0"
+    c2: "#74aee0"
+    bg: "#ddecf9"
+    q: 같은 와이파이를 쓰면
+    mark: 노선도가 안 열릴 수 있다?
+    chart: 한 시간에 GitHub를 조회할 수 있는 횟수
+    rows:
+      - {k: 로그인 안 함, v: 60번, w: 1.2}
+      - {k: 로그인, v: "5,000번", w: 100}
+    why: 여러 팀이 한 공간에서 함께 열 수도 있습니다. 한 팀이 많이 열면 다른 팀은 아예 못 보게 됩니다.
+    cause: 와이파이마다 나눠 쓰는 60번
+    cause_text: GitHub는 로그인하지 않은 조회를 인터넷 주소마다 셉니다. 같은 와이파이를 쓰면 모두 한 사람처럼 세어집니다.
+    fix: 로그인한 사람의 한도로 조회
+    fix_text: 서버가 그 사람의 계정으로 대신 조회합니다. 토큰은 암호화한 쿠키에만 두어 브라우저 코드는 읽을 수 없습니다.
+    result: 한 시간에 조회할 수 있는 횟수
+    result_text: 이제 한도를 와이파이가 아니라 계정마다 따로 씁니다.
+    options:
+      - {name: 저장해 둔 결과 다시 쓰기, note: 조회는 줄지만 한도는 여전히 함께 씀}
+      - {name: 개인 토큰 직접 넣기, note: 토큰을 만드는 과정이 어려움}
+      - {name: GitHub 로그인, note: 버튼 하나로 각자 한도를 씀, pick: true}
+    scope: 정적 사이트에 로그인과 조회용 서버를 더함
+    left: 한 팀이 같은 저장소를 열면 여전히 각자 한 번씩 조회함
+    mine: 1인 프로젝트
+    prs: [1]
+    post: /2026/12/26/issuro-github-app.html#같은-와이파이에서-나눠-쓰는-시간당-60번
+    post_title: 같은 와이파이에서 나눠 쓰는 시간당 60번
+    thumb: /assets/images/blog/issuro-github-app.png
+  - tab: 배포 실패
+    before: 13개
+    after: 6개
+    c: "#a04f12"
+    c2: "#e79a55"
+    bg: "#ffebd6"
+    q: 코드는 그대로 도는데
+    mark: 왜 배포가 멈췄을까?
+    chart: 배포할 때 서버 함수 개수
+    rows:
+      - {k: 고치기 전, v: 13개, w: 100}
+      - {k: 허용 한도, v: 12개, w: 92.3}
+      - {k: 고친 뒤, v: 6개, w: 46.2}
+    why: 기능을 합쳤는데 사이트에는 올라가지 않았습니다. 이번만 고치면 함수가 늘 때 또 멈출 수 있었습니다.
+    cause: 무료 플랜의 함수 12개 한도
+    cause_text: 파일 하나가 함수 하나로 세어집니다. 로그인 기능에 파일 하나를 더하면서 13개가 됐습니다.
+    fix: 조회 함수 8개를 하나로
+    fix_text: 비슷한 조회를 파일 하나로 합쳤습니다. 12개를 넘으면 배포하기 전에 테스트가 먼저 실패하게 했습니다.
+    result: 배포하는 서버 함수
+    result_text: 주소와 동작은 그대로라 화면 코드는 고치지 않았습니다.
+    options:
+      - {name: 유료 플랜 쓰기, note: 혼자 만든 서비스에 매달 비용이 듦}
+      - {name: 기능 하나 빼기, note: 다음 기능에서 또 막힘}
+      - {name: 비슷한 함수 합치기, note: 돈을 쓰지 않고 자리가 6개 남음, pick: true}
+    scope: 조회 파일 8개를 1개로, 한도를 지키는 테스트 추가
+    left: 기능이 더 늘면 플랜이나 서버 구조를 다시 정해야 함
+    mine: 1인 프로젝트
+    prs: [12]
+    post: /2026/12/26/issuro-github-app.html#4-배포가-멈췄다--서버-함수-13개
+    post_title: 배포가 멈췄다, 서버 함수 13개
+    thumb: /assets/images/blog/issuro-github-app.png
 highlights:
   - 담당자 한 명이 노선 하나, 이슈 하나가 역 하나인 노선도로 팀의 이슈를 보여 줌
   - 이슈 본문의 선행 이슈를 읽어 누가 누구를 기다리는지, 무엇부터 풀면 되는지 계산
@@ -245,10 +331,6 @@ GitHub는 로그인하지 않은 조회를 **공인 IP마다 시간당 60번**�
 - 바뀐 게 없으면 `If-None-Match`(ETag)로 물어봐서, 로그인 상태의 304 응답은 한도를 쓰지 않는다.
 - 노선도를 열면 저장해 둔 결과를 먼저 보여 주고, 마지막으로 불러온 지 30분이 지났을 때만 자동으로 다시 불러온다.
 - 프로필 메뉴에 남은 조회 횟수와 초기화 시각(한국 시간)을 보여 주고, 얼마 남지 않았을 때만 노선도 아래에도 알린다.
-
-### 배포에서 막힌 것
-
-Vercel 무료(Hobby) 플랜은 서버 함수를 12개까지만 배포할 수 있다. GitHub 조회가 이슈 · 브랜치 · 저장소 · 조직 · 연결한 곳 목록 등 8가지로 늘어나면서 함수 수가 한도를 넘어 배포가 실패했다. 주소(`/api/github/<이름>`)는 그대로 두고, 조회 함수 8개를 `api/github/[kind].js` 하나로 합쳐 해결했다.
 
 ### 테스트
 

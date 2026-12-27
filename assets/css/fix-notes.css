@@ -48,8 +48,19 @@
 .fx-row { display: grid; grid-template-columns: 4.8rem 1fr 3.8rem; gap: .8rem; align-items: center; padding: .28rem 0; font-size: .87rem; font-variant-numeric: tabular-nums; }
 .fx-row i { height: 9px; border-radius: 8px; background: #f1eff6; overflow: hidden; }
 .fx-row u { display: block; transform-origin: 0 50%; min-width: 4px; height: 100%; border-radius: 8px; background: var(--c); opacity: .42; }
-.fx-row:last-child u { opacity: 1; }
-.fx-row b { text-align: right; }
+.fx-row:last-of-type u { opacity: 1; }
+.fx-row b { text-align: right; white-space: nowrap; }
+/* 숫자 대신 상태를 비교하는 표 */
+.fx-table { font-size: .92rem; }
+.fx-table div { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1rem; padding: .5rem 0; border-top: 1px solid #efedf5; }
+.fx-table .is-head { padding: 0 0 .4rem; border: 0; font-size: .82rem; }
+.fx-table .is-head dt, .fx-table .is-head dd { color: #7a758c; font-weight: 500; }
+.fx-table dt { color: #4d495f; }
+.fx-table dd { color: #c03d31; font-weight: 700; }
+.fx-table .is-ok dd { color: #14715a; }
+.fx footer.is-solo { grid-template-columns: 1fr; }
+.fx footer.is-solo .fx-mine { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .8rem; padding: 0; border: 0; text-align: left; }
+.fx footer.is-solo .fx-mine span { margin-left: auto; }
 .fx-left > p { margin-top: 1.25rem; }
 .fx-left > p, .fx-right p { color: #55516a; font-size: .97rem; }
 .fx-right li { position: relative; padding: 0 0 1.75rem 1.6rem; border-left: 1px dashed #d8d3e6; }
