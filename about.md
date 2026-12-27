@@ -54,25 +54,11 @@ permalink: /about/
   margin: 0 auto;
 }
 
-/* ---- 등장 애니메이션 ---- */
+/* ---- 등장: 떠오르지 않고 제자리에서 한 번에 또렷해진다 (Projects와 같은 0.24초) ---- */
 
-.ab-rise {
-  opacity: 0;
-  transform: translateY(18px);
-  animation: abRise 0.75s cubic-bezier(0.22, 0.68, 0.24, 1) forwards;
-}
+.ab-soft { animation: abSoft 0.24s ease-out; }
 
-@keyframes abRise {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.d1 { animation-delay: 0.05s; }
-.d2 { animation-delay: 0.15s; }
-.d3 { animation-delay: 0.25s; }
-.d4 { animation-delay: 0.35s; }
-.d5 { animation-delay: 0.45s; }
-.d6 { animation-delay: 0.55s; }
-.d7 { animation-delay: 0.65s; }
+@keyframes abSoft { from { opacity: 0.45; } }
 
 /* =========================================================
    Hero
@@ -390,7 +376,6 @@ permalink: /about/
 }
 
 .ab-trait:hover {
-  transform: translateY(-6px);
   box-shadow: 0 22px 48px rgba(60, 50, 130, 0.12);
 }
 
@@ -548,7 +533,6 @@ permalink: /about/
 }
 
 .ab-card:hover {
-  transform: translateY(-5px);
   box-shadow: 0 22px 48px rgba(60, 50, 130, 0.12);
 }
 
@@ -792,7 +776,7 @@ permalink: /about/
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ab-rise { opacity: 1; transform: none; animation: none; }
+  .ab-soft { animation: none; }
   .ab-orbit,
   .ab-wave,
   .ab-code-card,
@@ -844,7 +828,7 @@ permalink: /about/
       <div class="ab-orbit" aria-hidden="true"></div>
 
       <!-- 왼쪽: 코드 카드 -->
-      <div class="ab-side ab-rise d2">
+      <div class="ab-side ab-soft">
 
         <span class="ab-chip code" aria-hidden="true">&lt;/&gt;</span>
 
@@ -862,7 +846,7 @@ permalink: /about/
       </div>
 
       <!-- 가운데: 프로필 -->
-      <div class="ab-center ab-rise d1">
+      <div class="ab-center ab-soft">
 
         <span class="ab-hi">HELLO, I'M</span>
 
@@ -885,7 +869,7 @@ permalink: /about/
       </div>
 
       <!-- 오른쪽: 체크리스트 -->
-      <div class="ab-side ab-rise d3">
+      <div class="ab-side ab-soft">
 
         <span class="ab-chip laptop" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -930,13 +914,13 @@ permalink: /about/
 
     <!-- ============ 핵심역량 3개 (근거는 프로젝트에서 직접 한 일) ============ -->
 
-    <h2 class="ab-stack-title ab-sec-h ab-rise d4">
+    <h2 class="ab-stack-title ab-sec-h ab-soft">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.9 5.6L19.5 9l-4.4 3.5 1.5 5.7L12 15l-4.6 3.2 1.5-5.7L4.5 9l5.6-1.4z"></path></svg>
       핵심역량
     </h2>
     <section class="ab-traits">
 
-      <div class="ab-trait ab-rise d4">
+      <div class="ab-trait ab-soft">
         <div class="ab-trait-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20c.8-3.8 3.8-6 7.5-6s6.7 2.2 7.5 6"></path></svg>
         </div>
@@ -944,7 +928,7 @@ permalink: /about/
         <p>쓰는 사람 입장에서 어디가 불편한지<br>알아내려고 노력해요.</p>
       </div>
 
-      <div class="ab-trait ab-rise d5">
+      <div class="ab-trait ab-soft">
         <div class="ab-trait-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path><path d="M8.5 11l2 2 3.5-4"></path></svg>
         </div>
@@ -952,7 +936,7 @@ permalink: /about/
         <p>잘 돌아가는 것 같아도 동시에 몰리거나<br>실패하는 경우를 테스트로 다시 확인해요.</p>
       </div>
 
-      <div class="ab-trait ab-rise d6">
+      <div class="ab-trait ab-soft">
         <div class="ab-trait-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"></path><path d="M6 4.5h12l-2.5 4 2.5 4H6"></path></svg>
         </div>
@@ -964,7 +948,7 @@ permalink: /about/
 
 
     <!-- ============ Skills ============ -->
-    <section class="ab-stack-wrap ab-rise d5">
+    <section class="ab-stack-wrap ab-soft">
       <h2 class="ab-stack-title">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2l1.9 5.6L19.5 9l-4.4 3.5 1.5 5.7L12 15l-4.6 3.2 1.5-5.7L4.5 9l5.6-1.4z"></path>
@@ -982,7 +966,7 @@ permalink: /about/
 
 
     <!-- ============ 학력 · 교육 · 자격증 ============ -->
-    <section class="ab-career ab-rise d5" aria-label="학력 · 교육 · 자격증">
+    <section class="ab-career ab-soft" aria-label="학력 · 교육 · 자격증">
 
       <div class="ab-card ab-cv">
         <div class="ab-card-head">
@@ -1020,7 +1004,7 @@ permalink: /about/
     <section class="ab-grid">
 
       <!-- 관심 있는 분야 -->
-      <div class="ab-card ab-still ab-rise d5">
+      <div class="ab-card ab-still ab-soft">
 
         <div class="ab-card-head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1044,7 +1028,7 @@ permalink: /about/
       </div>
 
       <!-- 현재 진행 중 -->
-      <div class="ab-card ab-rise d6">
+      <div class="ab-card ab-soft">
 
         <div class="ab-card-head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1075,7 +1059,7 @@ permalink: /about/
       </div>
 
       <!-- 이 블로그에서는 -->
-      <div class="ab-card ab-rise d7">
+      <div class="ab-card ab-soft">
 
         <div class="ab-card-head">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1107,7 +1091,7 @@ permalink: /about/
 
 
     <!-- ============ 연락처 (이력서는 상단 메뉴에 있다) ============ -->
-    <section class="ab-contact ab-rise d7" aria-labelledby="abContact">
+    <section class="ab-contact ab-soft" aria-labelledby="abContact">
       <div class="ab-ct-text">
         <h2 id="abContact">Contact</h2>
         <p>궁금한 점이 있다면 편하게 연락해 주세요.</p>
@@ -1122,7 +1106,7 @@ permalink: /about/
 
     <!-- ============ 맨 아래 문장 ============ -->
 
-    <div class="ab-quote ab-rise d7">
+    <div class="ab-quote ab-soft">
       <p>&ldquo; 오늘의 작은 배움이, 내일의 큰 성장이 되기를. 💞&rdquo;</p>
     </div>
 

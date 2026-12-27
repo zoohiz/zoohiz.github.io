@@ -18,7 +18,7 @@ layout: default
 
   <header class="pj-hero">
     <div class="pf-wrap pj-hero-grid">
-      <div class="pj-hero-text pf-rise">
+      <div class="pj-hero-text pf-soft">
         <a class="pj-back" href="{{ '/projects/' | relative_url }}">&larr; 모든 프로젝트</a>
         <p class="pj-kicker">{% if page.type == 'personal' %}PERSONAL{% else %}TEAM{% endif %} PROJECT · {{ page.period }}</p>
         <h1 class="pj-title">{% if page.logo %}<img class="pj-logo" src="{{ page.logo | relative_url }}" alt="" aria-hidden="true">{% endif %}{{ page.title }}</h1>
@@ -40,7 +40,7 @@ layout: default
         </div>
       </div>
 
-      <figure class="pj-cover pf-rise d2">
+      <figure class="pj-cover pf-soft">
         <img src="{{ page.thumbnail | relative_url }}" alt="{{ page.title }} 발표 표지" loading="eager">
       </figure>
     </div>
@@ -50,7 +50,7 @@ layout: default
     {% if page.fix_notes %}
     {% include fix-notes.html %}
     {% elsif page.metrics %}
-    <section class="pj-metrics pf-rise d3" aria-label="주요 수치">
+    <section class="pj-metrics pf-soft" aria-label="주요 수치">
       {% for m in page.metrics %}
       <div class="pj-metric">
         <strong>{{ m.value }}</strong>

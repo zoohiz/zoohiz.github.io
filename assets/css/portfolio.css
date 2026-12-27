@@ -66,6 +66,9 @@
 .d1 { animation-delay: 0.05s; } .d2 { animation-delay: 0.15s; }
 .d3 { animation-delay: 0.25s; } .d4 { animation-delay: 0.35s; }
 .d5 { animation-delay: 0.45s; }
+/* 프로젝트 상세: 제자리에서 한 번에 또렷해진다 (About · Projects와 같은 0.24초). pf-rise는 홈에서만 쓴다 */
+.pf-soft { animation: pfSoft 0.24s ease-out; }
+@keyframes pfSoft { from { opacity: 0.45; } }
 
 /* ---- 공통 요소 ---- */
 .pf-hi {
@@ -788,6 +791,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pf-rise { opacity: 1; transform: none; animation: none; }
+  .pf-soft { animation: none; }
   .hx-live, .hx-caret, .hx-term, .hx-term.pf-rise, .t-cursor { animation: none; }
   .hx-term.pf-rise { opacity: 1; transform: none; }
 }
