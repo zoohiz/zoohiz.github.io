@@ -91,6 +91,7 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       return !li.hidden;
     });
     list.hidden = hit.length + wait.length === 0;
+    pinSoon();
     if (typeof more === 'function') more();
     empty.hidden = hit.length + wait.length > 0;
     tabs.forEach(function (t) {
@@ -149,10 +150,9 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
     pick.click();
     // 프로젝트가 많으면 고른 것이 늘 보이게 목록을 따라 옮긴다
     var top = next.offsetTop - list.offsetTop, low = top + next.offsetHeight;
+    var room = list.clientHeight - pinSoon();   // 아래에 붙어 있는 「Coming soon」 자리는 뺀다
     if (top < list.scrollTop) list.scrollTop = top - 12;
-    else if (low > list.scrollTop + list.clientHeight - 40) list.scrollTop = low - list.clientHeight + 60;
-    // 마지막 프로젝트까지 오면 그 아래 「Coming soon」도 보이게 끝까지 내린다
-    if (next === shown[shown.length - 1] && list.lastElementChild.classList.contains('pj-soon')) list.scrollTop = Math.min(top - 12, list.scrollHeight);
+    else if (low > list.scrollTop + room - 12) list.scrollTop = low - room + 20;
   }, { passive: false });
 
   // 기술 스택 +N 펼치기 / 접기
@@ -165,6 +165,13 @@ summary: 정주희의 팀 프로젝트와 개인 프로젝트 — 맡은 역할�
       btn.textContent = open ? '접기' : label;
     });
   });
+
+  // PC: 「Coming soon」은 목록이 길어져도 맨 아래에 늘 보이게 붙여 둔다. 여러 개면 차례로 쌓고, 차지한 높이를 돌려준다
+  function pinSoon() {
+    var used = 0;
+    soon.slice().reverse().forEach(function (li) { if (li.hidden) return; li.style.bottom = (used - 8) + 'px'; used += li.offsetHeight; });
+    return oneView.matches ? used : 0;
+  }
 
   // PC에서는 왼쪽 목록만 스크롤된다. 아래에 더 있으면 끝을 흐리게 해서 알려 준다
   var stage = document.getElementById('pjStage');
