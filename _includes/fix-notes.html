@@ -2,7 +2,7 @@
   <div class="fx-tabs" role="tablist" aria-label="고친 문제 고르기">
     {% for n in page.fix_notes %}
     <button type="button" role="tab" id="fxT{{ forloop.index }}" aria-controls="fxP{{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %} style="--c:{{ n.c }};--c2:{{ n.c2 }};--bg:{{ n.bg }}">
-      <span>{{ n.tab }}</span>
+      <em>{{ forloop.index }}</em><span>{{ n.tab }}</span>
     </button>
     {% endfor %}
   </div>
@@ -43,6 +43,9 @@
       {% if n.post %}<a class="fx-post" href="{{ n.post | relative_url }}"><img src="{{ n.thumb | relative_url }}" alt="" loading="lazy"><span><small>Tech Blog에서 과정 읽기</small><b>{{ n.post_title }}</b></span><i aria-hidden="true">&rarr;</i></a>{% endif %}
       <p class="fx-mine"><b>맡은 일</b>{{ n.mine }}<span>{% for p in n.prs %}<a href="{{ page.architecture.repo }}/pull/{{ p }}" target="_blank" rel="noopener">PR #{{ p }}</a>{% endfor %}</span></p>
     </footer>
+    {% assign nx = page.fix_notes[forloop.index] %}
+    {% if nx %}<button type="button" class="fx-next" data-go="{{ forloop.index }}" style="--c:{{ nx.c }};--bg:{{ nx.bg }}"><small>다음 문제 {{ forloop.index | plus: 1 }}/{{ page.fix_notes.size }}</small><b>{{ nx.q }} {{ nx.mark }}</b><i aria-hidden="true">&rarr;</i></button>
+    {% elsif page.fix_notes.size > 1 %}<button type="button" class="fx-next is-first" data-go="0"><small>여기까지예요</small><b>첫 번째 문제로 돌아가기</b><i aria-hidden="true">&uarr;</i></button>{% endif %}
   </article>
   {% endfor %}
 </section>
@@ -91,6 +94,36 @@
       if (d) { e.preventDefault(); var n = (i + d) % tabs.length; show(n); tabs[n].focus(); }
     });
   });
+
+  // 맨 아래 「다음 문제」: 넘긴 뒤 노트 맨 위부터 읽게 한다
+  root.addEventListener('click', function (e) {
+    var b = e.target.closest('.fx-next');
+    if (!b) return;
+    var i = +b.dataset.go;
+    show(i); tabs[i].focus({ preventScroll: true });
+    var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1, head = document.querySelector('.top-navbar');
+    window.scrollTo({ top: scrollY + root.getBoundingClientRect().top - (head ? head.getBoundingClientRect().height : 0) - 24 * z, behavior: calm ? 'auto' : 'smooth' });
+  });
+
+  // 노트 위에서 두 손가락(또는 손가락)으로 옆으로 쓸면 한 장씩 넘어간다. 위아래 스크롤은 건드리지 않는다
+  function now() { return tabs.findIndex(function (t) { return t.getAttribute('aria-selected') === 'true'; }); }
+  function turn(d) { var n = now() + d; if (tabs[n]) show(n); }
+  var acc = 0, last = 0, armed = true;
+  root.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) * 1.5) return;
+    e.preventDefault();
+    if (e.timeStamp - last > 160) { armed = true; acc = 0; }
+    last = e.timeStamp;
+    if (!armed) return;
+    acc += e.deltaX;
+    if (Math.abs(acc) > 60) { armed = false; turn(acc > 0 ? 1 : -1); }
+  }, { passive: false });
+  var tx, ty;
+  root.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 2) turn(dx < 0 ? 1 : -1);
+  }, { passive: true });
 
   // 노트가 처음 화면에 들어올 때 한 번
   var first = panel(tabs[0]);

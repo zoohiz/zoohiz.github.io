@@ -7,11 +7,15 @@
 
 /* 책갈피 — 흰 종이 탭 하나가 고른 제목으로 미끄러져 노트와 이어진다 */
 .fx-tabs { position: relative; z-index: 2; display: flex; gap: .4rem; margin: 0 28px; }
-.fx-tabs button { position: relative; z-index: 1; padding: .75rem 1.35rem .8rem; border: 0; background: none; color: #757085; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
-.fx-tabs button::before { content: ""; display: inline-block; width: 8px; height: 8px; margin: 0 .5rem .12rem 0; border-radius: 50%; background: var(--c); opacity: .35; transition: opacity .2s, transform .3s; }
+.fx-tabs button { position: relative; z-index: 1; padding: .75rem 1.35rem .8rem; border: 0; background: none; color: #565168; font-family: inherit; font-size: 1.02rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.5; cursor: pointer; transition: color .2s; }
+/* 안 고른 책갈피도 뒤에 겹친 종이처럼 보이게 한다 (배경과 같으면 탭인지 알기 어렵다) */
+.fx-tabs button::after { content: ""; position: absolute; z-index: -1; inset: 6px 0 0; border: 1px solid #dcd6ec; border-bottom: 0; border-radius: 12px 12px 0 0; background: #ece8f8; transition: background .2s, inset .2s; }
+.fx-tabs button:hover::after { inset: 2px 0 0; background: #f4f1fc; }
+.fx-tabs button[aria-selected="true"]::after { opacity: 0; }
+.fx-tabs em { display: inline-grid; place-items: center; width: 21px; height: 21px; margin-right: .5rem; border-radius: 50%; background: #fff; color: #6d6780; font-size: .8rem; font-style: normal; font-weight: 800; letter-spacing: 0; line-height: 1; vertical-align: .08em; transition: background .2s, color .2s; }
+.fx-tabs button[aria-selected="true"] em { background: var(--c); color: #fff; }
 .fx-tabs button:hover, .fx-tabs button[aria-selected="true"] { color: #191725; }
 .fx-tabs button[aria-selected="true"] { font-weight: 700; }
-.fx-tabs button:hover::before, .fx-tabs button[aria-selected="true"]::before { opacity: 1; transform: scale(1.15); }
 .fx-tabs::after { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: var(--w, 0); border: 1px solid #e2ddef; border-bottom: 0; border-radius: 13px 13px 0 0; background: #fcfbff; transform: translateX(var(--x, 0)); }
 .fx-tabs.is-ready::after { transition: transform .42s cubic-bezier(.3, 1.15, .5, 1), width .3s; }
 .fx s { text-decoration-thickness: 1px; }
@@ -110,11 +114,23 @@
 .fx-mine b { display: block; color: var(--c); font-size: .95rem; font-weight: 800; }
 .fx-mine a { margin-left: .6rem; color: #5d596e; text-underline-offset: 3px; }
 
+/* 노트 맨 아래 — 다음 문제로 */
+.fx-next { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .1rem 1.5rem; width: 100%; padding: 1.15rem 3rem 1.2rem; border: 0; border-top: 1px solid #ebe8f3; background: var(--bg); color: #242235; font-family: inherit; text-align: left; letter-spacing: -.02em; cursor: pointer; }
+.fx-next small { color: var(--c); font-size: .87rem; font-weight: 700; }
+.fx-next b { grid-column: 1; font-size: 1.1rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.5; }
+.fx-next i { grid-column: 2; grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c); color: #fff; font-size: 1.15rem; font-style: normal; transition: transform .2s; }
+.fx-next:hover i { transform: translateX(5px); }
+.fx-next.is-first { --c: #6b6682; --bg: #f5f3fb; }
+.fx-next.is-first:hover i { transform: translateY(-4px); }
+.fx-next:focus-visible { outline: 2px solid var(--c); outline-offset: -4px; }
+
 @media (prefers-reduced-motion: reduce) { .fx *, .fx *::before, .fx-tabs::after { animation: none !important; transition: none !important; } .fx-page.is-wait .fx-row u { transform: none; } }
 @media (max-width: 860px) {
   .fx-tabs { gap: 0; margin: 0 6px; }
   .fx-tabs button { flex: 1; padding: .7rem 0 .75rem; font-size: .9rem; white-space: nowrap; }
-  .fx-tabs button::before { width: 7px; height: 7px; margin-right: .35rem; }
+  .fx-tabs em { width: 18px; height: 18px; margin-right: .3rem; font-size: .72rem; }
+  .fx-next { padding: 1rem 1.2rem; gap: .2rem .8rem; }
+  .fx-next b { font-size: .98rem; }
   .fx-page { border-radius: 14px; }
   .fx-book { grid-template-columns: 1fr; }
   .fx-left { padding: 2.9rem 1.2rem 1.5rem; }
