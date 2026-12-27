@@ -990,7 +990,7 @@ permalink: /about/
           <h3>학력 · 교육 · 경험</h3>
         </div>
         <ul class="ab-cv-list">
-          <li><span class="ab-cv-main"><b>을지대학교 의료IT학과</b><small>학사</small></span><span class="ab-cv-date">2027.02 졸업 예정</span></li>
+          <li><span class="ab-cv-main"><b>을지대학교 의료IT학과</b><small>학사 · 2025.03 편입</small></span><span class="ab-cv-date">2027.02 졸업 예정</span></li>
           <li><span class="ab-cv-main"><b>원티드랩 개발 교육과정</b><small>팀 프로젝트 · 기술 블로그 작성</small></span><span class="ab-cv-date is-now">수강 중</span></li>
         </ul>
         <p class="ab-cv-sub">그 밖의 경험</p>
