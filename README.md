@@ -191,3 +191,9 @@ architecture:
 bundle exec jekyll serve
 # http://localhost:4000
 ```
+
+## License
+
+Copyright © 2026 Jung Ju Hee. **All Rights Reserved.**
+
+자세한 저작권 및 이용 조건은 [LICENSE](./LICENSE) 파일을 참고해 주세요.
