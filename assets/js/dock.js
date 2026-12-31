@@ -14,7 +14,7 @@
     var y = pos(), off = root.classList.contains('dock-off');
     if (off ? y <= last : y >= last) { /* 바뀔 수 있는 방향으로 움직이는 중: turn을 그대로 둔다 */ }
     else turn = y;
-    if (y < 60 || y > room() - 40) hide(false);
+    if (y < 60 || y > room() - 40) { hide(false); turn = y; }
     else if (!off && y - turn > DOWN) { hide(true); turn = y; }
     else if (off && turn - y > UP) { hide(false); turn = y; }
     last = y;
@@ -22,5 +22,6 @@
 
   turn = last = pos();
   addEventListener('scroll', update, { passive: true });   // scroll은 화면이 한 번 그려질 때 한 번만 온다
+  addEventListener('pageshow', function () { turn = last = pos(); hide(false); });   // 뒤로 가기로 돌아왔을 때 숨은 채로 남지 않게
   menu.addEventListener('focusin', function () { hide(false); turn = pos(); });
 })();
