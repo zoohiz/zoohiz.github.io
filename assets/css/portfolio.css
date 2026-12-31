@@ -767,7 +767,7 @@
   .hm-cta { justify-content: center; }
   .hx-term { max-width: 620px; width: 100%; margin: 0 auto; text-align: left; }
   .pc-grid, .rp2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pj-body { grid-template-columns: 1fr; }
+  .pj-body { grid-template-columns: minmax(0, 1fr); }  /* 긴 코드 · 표가 칸을 넓혀 화면 밖으로 잘리지 않게 */
   .pj-side { position: static; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 }
 
