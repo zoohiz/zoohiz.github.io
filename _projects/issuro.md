@@ -4,14 +4,14 @@ type: personal            # team(팀 프로젝트) 또는 personal(개인 프로
 order: 4
 start: 2026-12-14           # 시작일 (홈 「최근 프로젝트」 정렬 기준)
 summary: 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스. 누가 무엇을 맡았고, 어떤 이슈가 막혀 있고, 무엇부터 풀면 되는지 한눈에 본다
-period: 2026.12.14 – 운영 중
+period: 2026.12.14 – 진행 중
 role: 기획 · 디자인 · 개발 (1인)
 logo: /assets/images/projects/logos/issuro.svg
 thumbnail: /assets/images/projects/issuro-cover.jpg
 accent: "#5835ED"
 blog_color: "#6935ED"   # Tech Blog 목록에서 프로젝트 이름 · 썸네일 대체 배경에 쓰는 색
 tint: "#F0EDFE"
-stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, iron-session, Playwright]
+stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, Upstash Redis, iron-session, Playwright]
 links:
   - label: 서비스 바로가기
     url: https://issuro.vercel.app
@@ -50,8 +50,11 @@ stack_flow:
       name: GitHub App · REST API
       sub: 로그인 · 이슈 · PR · 브랜치 조회
   links: [HTTPS, "/api (로그인 시)", "로그인 · REST API"]
-  support_label: 보안 · 테스트
+  support_label: 저장 · 보안 · 테스트
   support:
+    - glyph: db
+      name: Upstash Redis
+      sub: 저장소마다 마감일 저장
     - glyph: lock
       name: 암호화 쿠키 세션
       sub: 토큰은 서버만 읽음 (iron-session)
@@ -59,7 +62,7 @@ stack_flow:
       name: 모의 GitHub 서버
       sub: 단위 · API · 브라우저 테스트
 architecture:
-  caption: 화면은 빌드 없는 정적 파일이고, GitHub 로그인과 조회 대행만 Vercel Functions가 맡는다. 로그인하지 않으면 브라우저가 GitHub를 직접 부른다.
+  caption: 화면은 빌드 없는 정적 파일이고, GitHub 로그인 · 조회 대행 · 마감일 저장만 Vercel Functions가 맡는다. 로그인하지 않으면 브라우저가 GitHub를 직접 부른다.
   repo: https://github.com/zoohiz/IssuRO
   solo: true
   layers:
@@ -96,7 +99,7 @@ architecture:
       link: /api (로그인 시) · 로그인 안 하면 api.github.com 직접
     - name: 서버
       host: Vercel Functions · Node.js
-      cols: 3
+      cols: 4
       nodes:
         - id: auth
           label: api/auth
@@ -107,16 +110,22 @@ architecture:
         - id: auth
           label: server/session
           note: 암호화 쿠키 · 토큰 자동 갱신
+        - id: due
+          label: api/due
+          note: 마감일 읽기 · 쓰기 권한 확인 후 저장
       link: 로그인 · REST API (If-None-Match)
     - name: 외부
-      cols: 2
+      cols: 3
       nodes:
         - id: proxy
           label: GitHub
           note: GitHub App · REST API
+        - id: due
+          label: Upstash Redis
+          note: 저장소마다 마감일 저장
         - id: proxy
           label: 브라우저 저장소
-          note: 불러온 결과 · 마감일 기억
+          note: 불러온 결과 기억
   mine:
     - id: deps
       title: 선행 관계와 상태 판단
@@ -135,6 +144,11 @@ architecture:
         - 로그인 사용자는 서버가 내 계정으로 대신 조회해, 같은 와이파이의 공용 한도(IP당 시간당 60번)를 피함
         - 노선도를 보는 동안 1분마다 바뀐 게 있는지만 확인하고, 바뀌었을 때만 새로 불러옴
         - 정해진 조회만 허용하고 입력값 · 요청 출처를 검사, ETag로 바뀐 게 없으면 한도를 쓰지 않음
+    - id: due
+      title: 마감일 저장
+      did:
+        - 링크와 브라우저에만 있던 마감일을 Redis에 저장해, 예전에 공유한 링크로 열어도 마지막으로 저장한 날짜가 보임
+        - 그 저장소에 쓰기 권한이 있는 사람만 바꿀 수 있고, 비공개 저장소의 날짜는 볼 수 있는 사람에게만 보여 줌
     - id: ui
       title: 노선도 화면
       did:
@@ -268,11 +282,11 @@ IssuRO(이슈로)는 GitHub 저장소를 고르면 이슈를 **지하철 노선�
 - **팀 현황** — 전체 이슈 수, 완료한 수, 남은 수와 노선처럼 그린 팀 진행률. 노선 끝에는 마감일을 넣는다. 위쪽에 마지막으로 업데이트한 시각과 GitHub 저장소 바로가기. 로그인하면 1분마다 자동으로 갱신된다
 - **지금 확인할 것** — 가장 많이 기다리는 이슈 · 누가 먼저 끝내야 하나 · 고쳐야 할 이슈를 노선도 바로 위에 한 줄씩. 「전체 보기」를 누르면 5개까지 펼쳐지고, 옆에는 아직 승인 안 된 PR 개수가 나온다. 로그인하면 승인을 받아 이제 머지하면 되는 내 PR 개수도 나온다
 - **담당자별 노선도** — 완료 → 진행 중 → 바로 시작 → 기다리는 중 순서로 역이 놓이고, 다른 이슈가 가장 많이 기다리는 이슈(가장 큰 병목)는 이중 원으로 표시. 역에 마우스를 올리면 상태 · 진행 중으로 본 근거 · 기다리는 이슈를 말풍선으로 보여 준다. 로그인한 본인의 노선에는 노선 색 「나」 표시가 붙고, 담당자 프로필에 마우스를 올리면 그 사람의 노선만 또렷하게 보여 준다. 이슈가 많은 노선은 한 번에 14개씩(휴대폰 7개) 보이고, 진행 중인 역부터 시작해 옆으로 넘겨 본다
-- **담당자 노선 순서** — 남은 이슈마다 먼저 끝나야 하는 이슈와 다음에 할 일. 진행 중인 이슈에는 연결된 PR 번호가 나와 바로 열 수 있다
+- **담당자 노선 순서** — 남은 이슈마다 먼저 끝나야 하는 이슈와 다음에 할 일. 진행 중인 이슈에는 연결된 PR 번호가 나와 바로 열 수 있고, 이미 끝난 선행 이슈에는 초록색 「✓ 완료」 표시가 붙는다. 이슈를 모두 끝낸 사람을 고르면 끝낸 이슈 목록을 보여 준다
 - **이슈 전체 보기** — 고른 이슈를 시작하기 전에 끝나야 하는 이슈를 단계별로
 - **고쳐야 할 이슈** — 선행 번호를 못 찾은 이슈, 서로 기다리는 이슈, 담당자 없는 이슈, 선행보다 먼저 시작한 이슈를 모아 GitHub에서 바로 고치게 안내
 
-주소가 GitHub처럼 `/owner/repo` 형태로 바뀌어서 그 링크를 보내면 팀원도 같은 노선도를 본다(공개 저장소는 로그인 없이). 마감일을 넣으면 D-day가 함께 보이고, 저장소마다 브라우저에 기억해 둔다.
+주소가 GitHub처럼 `/owner/repo` 형태로 바뀌어서 그 링크를 보내면 팀원도 같은 노선도를 본다(공개 저장소는 로그인 없이). 마감일을 넣으면 D-day가 함께 보인다. 마감일은 사이트에 저장해서 예전에 공유한 링크로 열어도 마지막으로 저장한 날짜가 보이고, 그 저장소에 쓰기 권한이 있는 사람만 바꿀 수 있다.
 
 ## 어떻게 동작하나
 

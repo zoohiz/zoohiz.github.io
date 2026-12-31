@@ -8,15 +8,18 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="IssuRO — GitHub 이슈 노선도">
 <meta name="twitter:description" content="GitHub 이슈를 지하철 노선도처럼 시각화하여 담당자별 진행 상황과 선행 이슈, 프로젝트의 병목 지점을 한눈에 확인할 수 있는 서비스입니다.">
+
+
+
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2026%2026%22%3E%3Cstyle%3E.bg%7Bdisplay%3Anone%7D%40media(prefers-color-scheme%3Adark)%7B.bg%7Bdisplay%3Ainline%7D.mk%7Btransform%3Atranslate(1.3px%2C1.3px)%20scale(.9)%7D%7D%3C%2Fstyle%3E%3Crect%20class%3D%22bg%22%20width%3D%2226%22%20height%3D%2226%22%20rx%3D%226%22%20fill%3D%22%23fff%22%2F%3E%3Cg%20class%3D%22mk%22%3E%3Cpath%20d%3D%22M2%208h9l4%205h9%22%20stroke%3D%22%230052A4%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M2%2018h9l4-5%22%20stroke%3D%22%2300A84D%22%20stroke-width%3D%223.5%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2214%22%20cy%3D%2213%22%20r%3D%224.5%22%20fill%3D%22%23fff%22%20stroke%3D%22%2317202B%22%20stroke-width%3D%223%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* IssuRO 디자인 토큰 */
-/* 넓은 화면(1025px 이상)의 기본 크기: 노선도 73%, 첫 화면 85%. 브라우저 배율을 줄인 것과 같게,
+/* 넓은 화면(1025px 이상)의 기본 크기: 노선도 77%, 첫 화면 85%. 브라우저 배율을 줄인 것과 같게,
    화면 크기 단위(vh · vw)는 줄어든 만큼 늘려서 쓴다. 새 스타일에서도 var(--vh) · var(--vw)를 쓸 것 */
 :root{--zoom:1;--vh:calc(1vh / var(--zoom));--vw:calc(1vw / var(--zoom));--dvh:calc(1dvh / var(--zoom))}
 @media(min-width:1025px){
-  :root{--zoom:.73;zoom:.73}
+  :root{--zoom:.77;zoom:.77}
   /* 첫 화면(로그인 · 저장소 고르기)은 85% */
   :root:has(#setup:not([hidden])){--zoom:.85;zoom:.85}
 }
@@ -74,6 +77,7 @@ h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}a{color:inherit}button,se
 .due-pop label{font-size:13px;font-weight:700}
 .due-pop input{border:1.5px solid var(--rule);border-radius:10px;padding:8px 10px;width:100%}
 .due-pop input:focus{border-color:var(--primary);outline:none}
+.due-msg{margin:0;font-size:13px;line-height:1.5;color:#5A5A6E}.due-msg.error{color:#B3261E}
 .due-acts{display:flex;gap:6px;flex-wrap:wrap}.due-acts .btn{padding:7px 12px;font-size:13px}
 
 /* 진행 현황 요약: 한 줄 */
@@ -218,7 +222,10 @@ button.stn:hover{transform:scale(1.15)}
 .feed .nm{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .feed .deep{display:block;font-size:12px;color:var(--check)}
 .feed.done,.feed.closed{background:#FAF9FE;border-left-style:dashed}.feed.done .nm,.feed.closed .nm{color:var(--muted);text-decoration:line-through;text-decoration-color:#B9BFC6}
-.feed.done .top em{color:#2F7A3F}
+.feed.done{background:#F1F0F6}
+/* 끝난 선행은 사람 색과 상관없이 진한 초록 알약과 체크로 알아보게 한다 */
+.feed.done .top em{background:#1D6B33;color:#fff;font-size:13px;font-weight:700;border-radius:999px;padding:1px 10px 1px 8px;white-space:nowrap}
+.feed.done .top em::before{content:"✓ " / "";font-weight:800}
 .feed.missing{border-left-color:var(--wait)}
 .hub{align-self:stretch;display:grid;place-items:center}
 .hub::before{content:"";position:absolute;left:50%;margin-left:-4px;width:8px;top:0;bottom:0;background:var(--line)}
@@ -250,7 +257,7 @@ button.stn:hover{transform:scale(1.15)}
 .nx-item .stn{margin-top:3px}
 .nx-item b{margin-right:6px}.nx-item small{display:block;color:var(--muted);font-size:12.5px;margin-top:3px;line-height:1.45}
 .after .rel{margin:0 0 12px}
-.donebox{margin-top:18px;border-top:1px solid var(--soft);padding-top:12px;font-size:14px}
+.donebox{padding-top:16px;font-size:14px}
 .donebox summary{cursor:pointer;color:var(--muted);font-weight:600}
 .donebox ul{margin-top:8px;display:grid;gap:4px}.donebox a{color:var(--muted)}
 .chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:1px 9px 1px 2px;font-size:12.5px;font-weight:600;color:var(--ink);margin:2px}
@@ -269,13 +276,13 @@ button.stn:hover{transform:scale(1.15)}
 .leg.end::before{display:none}
 .leg>.mark{position:absolute;left:4px;top:0;width:24px;height:24px;border-radius:50%;background:#fff;border:5px solid var(--primary)}
 .leg.end>.mark{width:32px;height:32px;left:0;top:-4px;border-width:7px;border-color:var(--ink);box-shadow:0 0 0 6px var(--soft)}
-.leg h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.leg h3{font-size:15px;font-weight:700;margin-bottom:12px}
 .leg-cards{display:flex;flex-wrap:wrap;gap:8px}
 .ticket{border:1px solid var(--rule);border-top:5px solid var(--line);border-radius:8px;background:#fff;width:min(340px,100%);overflow-wrap:anywhere}
-.ticket .stop{margin:0;padding:10px 12px 6px;border-radius:0}
-.ticket .stop .head{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.ticket .stop{margin:0;padding:14px 12px 10px;border-radius:0}
+.ticket .stop .head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .ticket .state{margin-left:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.ticket a{display:block;padding:0 12px 10px;font-size:13px;color:var(--muted)}
+.ticket a{display:block;padding:0 12px 14px;font-size:13px;color:var(--muted)}
 .after{border-top:1px solid var(--soft);padding-top:14px;margin-top:4px}
 .after p{margin-bottom:6px}
 
@@ -766,17 +773,32 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 .pk-chip .badge{width:22px;height:22px;font-size:9px}.pk-chip .lg-ico{width:18px;height:18px;margin-left:4px}
 .pk-chip:hover{border-color:#B9AEF2}
 .pk-chip.on{background:var(--primary-light);border-color:var(--primary);color:var(--primary)}
-.pk-count{font-size:12.5px;color:var(--muted);margin:6px 0 8px}
-.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px;max-height:248px;overflow-y:auto;padding:2px}
-.pk-item{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--rule);border-left:4px solid var(--line);background:#fff;border-radius:10px;padding:7px 10px;min-width:0}
+.pk-count{font-size:12.5px;color:var(--muted);margin:8px 0 10px}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:9px 8px;max-height:312px;overflow-y:auto;padding:2px}
+.pk-item{display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid var(--rule);border-left:4px solid var(--line);background:#fff;border-radius:10px;padding:10px;min-width:0}
 .pk-item:hover{border-color:var(--line)}
 .pk-item.on{background:color-mix(in srgb,var(--line) 10%,#fff);border-color:var(--line);box-shadow:0 0 0 2px color-mix(in srgb,var(--line) 25%,transparent)}
 .pk-item .lg-ico{width:18px;height:18px;flex:none}
-.pk-item b{flex:none;font-size:13.5px}
-.pk-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13.5px}
+.pk-item b{flex:none;font-size:15px}
+.pk-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
 .pk-item .badge{width:20px;height:20px;font-size:8px;flex:none}
 .pk-empty{color:var(--muted);font-size:13.5px;padding:8px}
 @media(max-width:760px){.pk-grid{grid-template-columns:1fr}.pk-lab{width:100%}}
+/* PC는 화면 전체를 --zoom만큼 줄여 보여 주므로, 줄어든 뒤에도 잘 읽히게 이슈 고르기를 더 크고 넉넉하게 */
+@media(min-width:1025px){
+  .pick-ui{padding:20px 22px}
+  .pick-ui .pk-search{max-width:440px;margin-bottom:14px}.pick-ui .pk-search input{font-size:16px;padding:11px 0}
+  .pk-row{gap:7px;margin-bottom:9px}
+  .pk-lab{width:56px;font-size:15px}
+  .pk-chip{font-size:15px;padding:4px 13px 4px 5px}.pk-chip:not(:has(.badge,svg)){padding-left:13px}
+  .pk-chip .badge{width:23px;height:23px;font-size:9.5px}.pk-chip .lg-ico{width:19px;height:19px}
+  .pk-count{font-size:14.5px;margin:10px 0}
+  .pk-grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:9px;max-height:322px}
+  .pk-item{gap:9px;padding:10px 12px}
+  .pk-item b,.pk-t{font-size:16px}
+  .pk-item .lg-ico{width:20px;height:20px}.pk-item .badge{width:23px;height:23px;font-size:9.5px}
+  .pk-empty{font-size:15px}
+}
 
 /* 이슈 번호 앞 담당자 닉네임 */
 .chip .c-who{font-weight:500;color:var(--muted)}.chip:hover .c-who{color:#fff}
@@ -983,8 +1005,8 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 .menu-item.danger{color:#B3261E;background:#FFF5F4;border-color:#F1C4C0}
 .menu-item.danger:hover{background:#FDE7E5;border-color:#DF9A94}
 .out-ico{width:17px;height:17px;flex:none}
-/* 노선도 화면은 73%로 줄어드니 메뉴 글자를 그만큼 키운다 */
-@media(min-width:1025px){#dash .auth-menu{zoom:1.23}}
+/* 노선도 화면은 77%로 줄어드니 메뉴 글자를 그만큼 키운다 */
+@media(min-width:1025px){#dash .auth-menu{zoom:1.17}}
 
 /* 「지금 확인할 것」 옆 승인 안 된 PR 개수 */
 .lay-hrow{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:44px 0 14px}.lay-hrow .lay-h{margin:0}
@@ -1155,8 +1177,50 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 .slide-l{justify-self:start}.slide-r{justify-self:end}
 @media(max-width:1100px){.line-row>.track,.slide{grid-column:1/-1;grid-row:2}}
 @media(max-width:760px){.track.more-l{--fl:44px}.track.more-r{--fr:44px}}
+/* 넓은 화면은 전체를 줄여 그려서 작은 글씨가 더 작아진다. 크기는 거의 그대로 두고 작은 글씨만 한 단계 키운다 */
+@media(min-width:1025px){
+  #dash .left-sub{font-size:13px}
+  #dash .nx-item small{font-size:13.5px}
+  #dash :is(.deep,.pill,.rl,.chip,.c-who,.xlabels,.nofeed,.d-pr,.loop-warn,.acts button,.acts a){font-size:13.5px}
+  #dash :is(#status,.tap,.lg-all){font-size:14px}
+  #dash :is(.brief-sub,.b-who,.go,.bc-go,.nm){font-size:14.5px}
+}
+
+/* PC: 고른 이슈까지 가는 길도 위의 이슈 고르기와 같은 비율로 크게 */
+@media(min-width:1025px){
+  #chain .journey{padding:26px 30px}
+  #chain .journey .note,#chain .after p{font-size:15.5px}
+  #chain .leg{padding:0 0 24px 48px}
+  #chain .leg h3{font-size:16.5px;margin-bottom:12px}
+  #chain .leg-cards{gap:10px}
+  #chain .ticket{width:min(360px,100%);border-radius:10px}
+  #chain .ticket .stop{padding:12px 14px 8px;font-size:16px}
+  #chain .ticket .stop .head{gap:9px;margin-bottom:5px}
+  #chain .ticket .badge{width:23px;height:23px;font-size:9.5px}
+  #chain .ticket .state{font-size:14px}
+  #chain .ticket a{padding:0 14px 12px;font-size:14.5px}
+  #chain .after{padding-top:16px}
+  #chain .rel{gap:5px 7px}
+  #chain .rel .rl,#chain .chip,#chain .chip .c-who{font-size:14.5px}
+  #chain .chip{padding:2px 10px 2px 3px}
+  #chain .chip .badge{width:21px;height:21px;font-size:8.5px}
+}
+
+/* 담당자 노선 순서의 끝낸 이슈 목록. 모두 끝낸 사람에게만 나온다 */
+@media(min-width:1025px){
+  .donebox{font-size:17px}.donebox ul{margin-top:14px;gap:10px}
+}
 
 </style>
+
+
+
+
+
+
+
+
+
 </head><body>
 
 <div id="setup" hidden>
@@ -1254,7 +1318,7 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
       </div>
       <div class="proj-side"><div class="proj-r"><button class="btn solid" id="refresh" type="button" title="GitHub에서 새로 불러오기"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.7L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.7L20 16M20 20v-4h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>GitHub에서 업데이트</span></button></div><p id="status" class="status" role="status"></p></div>
     </div>
-    <div class="totals" id="tot-card"><dl id="totals"></dl><span class="due-box"><button type="button" class="due-btn" id="due-btn" aria-haspopup="true" aria-expanded="false"></button><div class="due-pop" id="due-pop" hidden><label for="due-edit">프로젝트 마감일</label><input type="date" id="due-edit"><div class="due-acts"><button type="button" class="btn solid" id="due-save">저장</button><button type="button" class="btn" id="due-clear">마감일 지우기</button></div></div></span></div>
+    <div class="totals" id="tot-card"><dl id="totals"></dl><span class="due-box"><button type="button" class="due-btn" id="due-btn" aria-haspopup="true" aria-expanded="false"></button><div class="due-pop" id="due-pop" hidden><label for="due-edit">프로젝트 마감일</label><input type="date" id="due-edit"><div class="due-acts"><button type="button" class="btn solid" id="due-save">저장</button><button type="button" class="btn" id="due-clear">마감일 지우기</button></div><p class="due-msg" id="due-msg" role="status" hidden></p></div></span></div>
     <p id="lede" class="lede"></p>
     <div class="lines-card">
       <div class="lc-head"><h2>담당자별 노선도</h2><ul class="legend" id="legend"></ul></div>
@@ -1291,6 +1355,7 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 - 팀원: 이 대화에 나온 역할 분담을 따라. GitHub에 접근할 수 있으면 저장소 협업자와 최근 이슈·PR 담당자에서 GitHub 아이디를 확인하고, 그래도 모르면 물어봐.
 - 이미 있는 이슈: GitHub에 접근할 수 있으면 열린 이슈와 닫힌 이슈를 모두 보고, 이미 있는 작업은 새로 만들지 마. 새 이슈가 기존 이슈를 기다려야 하면 그 번호를 선행에 적어.
 - 라벨: 저장소에 이미 있는 라벨만 써.
+- 브랜치 이름 규칙: 저장소의 CONTRIBUTING.md, README, 최근 브랜치 이름에서 팀 규칙을 확인해. 저장소를 볼 수 없으면 나한테 물어봐. 정해진 규칙이 없으면 "번호-짧은-영문-요약"을 써. IssuRO는 이슈 번호가 이름 맨 앞이나 "/" 바로 뒤에 있고 그 뒤에 "-"가 올 때 진행 중으로 표시해. (예: 12-login, feat/12-login) 팀 규칙이 여기에 맞지 않으면 마음대로 바꾸지 말고 나한테 알려 줘.
 
 [나누는 규칙]
 1. 이슈 하나는 한 사람이 1~3일 안에 끝낼 수 있는 크기로 나눠.
@@ -1300,12 +1365,12 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 5. AI가 작성했다는 표기는 절대 넣지 마. 제목, 본문, 표, 안내 어디에도 "Generated with ...", "Co-Authored-By", 🤖 표시, "AI가 작성함" 같은 문구나 AI 이름을 쓰지 마. 사람이 직접 쓴 이슈처럼 작성해.
 
 [만드는 순서]
-1. 먼저 만들 이슈 목록을 표로 보여줘. (순번, 제목, 담당자, 선행)
+1. 먼저 만들 이슈 목록을 표로 보여줘. (순번, 제목, 담당자, 선행) 표 아래에 확인한 브랜치 이름 규칙도 한 줄로 적어.
 2. 내가 좋다고 하면 그때 만들어.
    - 이슈를 직접 만들 수 있으면: 표의 순서대로 만들고, 만들 때 받은 실제 이슈 번호를 뒤 이슈의 선행과 작업 방법에 채워. 담당자도 지정해.
    - 직접 만들 수 없으면: 아래 형식대로 이슈마다 제목과 본문을 써 주고, 번호 자리에는 [1], [2] 같은 순번을 써. 마지막에 "이슈를 순서대로 만든 뒤, 순번을 실제 이슈 번호로 바꿔 주세요."라고 안내해.
 
-[이슈 본문 형식] 이슈마다 아래 형식을 그대로 지켜.
+[이슈 본문 형식] 이슈마다 아래 형식을 그대로 지켜. 작업 방법의 {브랜치 이름}은 확인한 규칙에 맞춘 실제 이름으로 바꿔 적어.
 
 ## 할 일
 - 구체적인 작업
@@ -1318,8 +1383,8 @@ footer code{background:#ECE8FB;border-radius:4px;padding:1px 6px;font-size:12.5p
 - 끝났다고 판단할 기준
 
 ## 작업 방법
-- 시작할 때 이 이슈 번호로 시작하는 브랜치를 만들어요. (예: 번호-짧은-영문-요약)
-- PR 본문에 "Closes #번호"를 적어요. PR이 머지되면 이 이슈가 자동으로 닫히고, 닫힌 이슈는 완료로 봐요.</pre><button class="btn" type="button" data-copy="tpl-prompt">복사</button></div>
+- 시작할 때 이 이슈 번호가 들어간 브랜치를 만들어요. (예: {브랜치 이름})
+- PR 본문에 "Closes #번호"를 적어요. 저장소의 기본 브랜치에 머지되면 이 이슈가 자동으로 닫혀요. 다른 브랜치에 머지했다면 직접 닫아 주세요. 닫힌 이슈는 완료로 봐요.</pre><button class="btn" type="button" data-copy="tpl-prompt">복사</button></div>
   <h3>직접 이슈를 쓸 때 꼭 지킬 것</h3>
   <ol>
     <li><b>담당자(Assignees)를 지정해요.</b> 노선은 담당자 기준이라, 담당자가 없으면 「미배정」 노선에 모여요.</li>
@@ -1441,7 +1506,7 @@ async function initAuth(force){
     const d=await r.json();
     // 서버는 있는데 설정이 덜 된 상태(setup: incomplete)면 곧 고쳐질 수 있으니 30초만 기억한다
     if(!d||d.enabled!==true){store.set(NOAUTH,String(Date.now()+(d&&d.setup==='incomplete'?30e3:10*60e3)));return}
-    store.del(NOAUTH);auth.available=true;
+    store.del(NOAUTH);auth.available=true;auth.dueStore=d.due_store===true;
     // GitHub App 방식이면 설치 화면 주소를 받는다 (https://github.com/apps/<이름>/installations/select_target 모양만)
     if(d.mode==='app'&&typeof d.install_url==='string'){try{const u=new URL(d.install_url);if(/^https?:$/.test(u.protocol)&&/^\/apps\/[a-z0-9-]+\/installations\/(new|select_target)$/.test(u.pathname)){auth.mode='app';auth.installUrl=u.href}}catch{}}
     if(d.loggedIn===true&&typeof d.login==='string'&&/^[A-Za-z0-9-]{1,39}$/.test(d.login)){auth.loggedIn=true;auth.login=d.login;auth.avatar=safeAvatar(d.avatar_url)}
@@ -2129,7 +2194,7 @@ function syncPicked(){
   const now=all.find(same);if(now){if(now.id)store.set(key,now.id+' '+picked);return}
   const [id,...name]=(store.get(key)||'').split(' '),moved=name.join(' ')===picked&&Number(id)>0&&all.find(x=>x.id===Number(id));if(!moved)return;
   const old=picked,d=store.get(DUEKEY+old.toLowerCase());
-  if(d){store.set(DUEKEY+moved.full_name.toLowerCase(),d);store.del(DUEKEY+old.toLowerCase())}
+  if(d){store.set(DUEKEY+moved.full_name.toLowerCase(),d);store.del(DUEKEY+old.toLowerCase());if(store.get(DUEOWN+old.toLowerCase())){store.set(DUEOWN+moved.full_name.toLowerCase(),'1');store.del(DUEOWN+old.toLowerCase())}}
   store.set(RECENT,JSON.stringify(recent().map(x=>x.toLowerCase()===old.toLowerCase()?moved.full_name:x)));
   if(store.get(PICKED+identity())===old)store.set(PICKED+identity(),moved.full_name);
   store.set(key,moved.id+' '+moved.full_name);setPicked(moved.full_name);
@@ -2727,16 +2792,21 @@ function feedCard(n,m){
   b.onclick=()=>{if(d.state==='open')selectPerson(k,d.number,false);else selectIssue(d.number)};
   return b;
 }
+function doneBox(done){
+  const det=el('details',undefined,'donebox');det.open=true;det.append(el('summary','끝낸 이슈 '+done.length+'개'));
+  const ul=el('ul');for(const i of done){const li=el('li'),a=el('a',code(i)+'  '+bare(i)+(i.state_reason==='not_planned'?'  (계획 없음으로 닫힘)':i.state_reason==='duplicate'?'  (중복으로 닫힘)':''));a.href=issueUrl(i.number);a.target='_blank';a.rel='noopener';li.append(a);ul.append(li)}
+  det.append(ul);return det;
+}
 function renderPerson(focus){
   const cycleOf=new Map();for(const g of issueCycles(list.filter(x=>x.state==='open')))for(const n of g)cycleOf.set(n,g);
   const m=byId(),open=list.filter(i=>i.state==='open'),{reach,next}=graph(open);
-  const ks=[...people.filter(k=>open.some(i=>group(i).includes(k))),...(open.some(i=>owner(i)==='?')?['?']:[])];
+  // 노선도와 같은 사람들: 이슈를 모두 끝낸 사람도 남긴다 (people은 남은 이슈가 많은 순서라 뒤쪽에 온다)
+  const ks=[...people,...(list.some(i=>owner(i)==='?')?['?']:[])];
   // 처음 열 때는 로그인한 사람의 노선부터
   if(!ks.includes(person)){const me=auth.loggedIn?ks.find(k=>k.toLowerCase()===auth.login.toLowerCase()):null;person=me||ks[0]}
   const meKey=auth.loggedIn?auth.login.toLowerCase():'';
   const tabs=$('tabs');tabs.replaceChildren();
   for(const k of ks){
-    const n=open.filter(i=>group(i).includes(k)).length;
     const t=paint(el('button',undefined,'tab'),k);t.type='button';t.setAttribute('aria-pressed',String(k===person));
     const all=list.filter(i=>group(i).includes(k));t.append(badge(k,true),el('span',who(k)));if(k.toLowerCase()===meKey)t.append(el('em','나','me-tag'));t.append(el('small',all.filter(completed).length+'/'+all.length+' 완료'));
     // 버튼이 위에 고정된 채로 다른 사람을 고르면, 그 사람 노선의 처음부터 보여 준다
@@ -2744,15 +2814,17 @@ function renderPerson(focus){
   }
   markRows();
   const box=$('detail');box.replaceChildren();
-  if(!person){box.append(el('p','열린 이슈가 없어요.','empty'));return}
+  if(!person){box.append(el('p','아직 이슈가 없어요.','empty'));return}
   paint(box,person);
   const mine=open.filter(i=>group(i).includes(person)),done=list.filter(i=>group(i).includes(person)&&completed(i));
   const ph=new Map(mine.map(i=>[i.number,phase(i,m)]));
   const go=mine.filter(i=>['work','ready','mock'].includes(ph.get(i.number))).length,wait=mine.length-go;
   const head=el('div',undefined,'d-head'),txt=el('div');
-  const allMine=list.filter(i=>group(i).includes(person));txt.append(el('h3',who(person)+' 노선'),el('p','전체 '+allMine.length+'개 중 '+done.length+'개 완료, '+mine.length+'개 남았어요. 남은 이슈 중 '+(go?go+'개는 지금 손댈 수 있고':'지금 손댈 수 있는 건 없고')+(wait?', '+wait+'개는 선행 이슈를 기다려요.':', 기다리는 이슈는 없어요.')));
+  const allMine=list.filter(i=>group(i).includes(person));txt.append(el('h3',who(person)+' 노선'),el('p','전체 '+allMine.length+'개 중 '+done.length+'개 완료, '+(mine.length?mine.length+'개 남았어요. 남은 이슈 중 '+(go?go+'개는 지금 손댈 수 있고':'지금 손댈 수 있는 건 없고')+(wait?', '+wait+'개는 선행 이슈를 기다려요.':', 기다리는 이슈는 없어요.'):'남은 이슈가 없어요.')));
   head.append(badge(person),txt);
   box.append(head);
+  // 끝낸 이슈 목록은 모두 끝낸 사람에게만, 앞으로 할 일 대신 펼쳐 보여 준다
+  if(!mine.length){box.append(doneBox(done));return}
   const nx=el('div',undefined,'nextup');nx.append(el('h4','다음에 할 일'));
   const cand=mine.filter(i=>['work','mock','ready'].includes(ph.get(i.number))).sort((a,b)=>(ph.get(a.number)==='work'?0:1)-(ph.get(b.number)==='work'?0:1)||opensAfter(b.number,next,m).length-opensAfter(a.number,next,m).length||reach(b.number)-reach(a.number)||a.number-b.number).slice(0,3);
   if(cand.length){
@@ -2809,11 +2881,6 @@ function renderPerson(focus){
     row.append(svg,feeds,hub,dest);xline.append(row);
   }
   box.append(xline);
-  if(done.length){
-    const det=el('details',undefined,'donebox');det.append(el('summary','끝낸 이슈 '+done.length+'개 보기'));
-    const ul=el('ul');for(const i of done){const li=el('li'),a=el('a',code(i)+'  '+bare(i)+(i.state_reason==='not_planned'?'  (계획 없음으로 닫힘)':i.state_reason==='duplicate'?'  (중복으로 닫힘)':''));a.href=issueUrl(i.number);a.target='_blank';a.rel='noopener';li.append(a);ul.append(li)}
-    det.append(ul);box.append(det);
-  }
   drawWires();
   if(focus){const r=box.querySelector('.xrow[data-n="'+focus+'"]');if(r){r.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});r.classList.add('flash');setTimeout(()=>r.classList.remove('flash'),1800)}}
 }
@@ -3310,7 +3377,7 @@ $('token-clear').onclick=clearToken;
 $('change').onclick=()=>{location.assign('/?change=1&repo='+repo)};
 $('share').onclick=async()=>{
   // 받는 사람은 마감일을 모르니 복사하는 링크에는 함께 넣는다
-  const u=new URL(repo&&repo!=='example/issuro'?repoUrl(repo,due):location.href,location.href);
+  const u=new URL(repo&&repo!=='example/issuro'?repoUrl(repo,typeof dueSaved==='string'?'':due):location.href,location.href);
   try{await navigator.clipboard.writeText(u.href);$('share').querySelector('.share-t').textContent='링크를 복사했어요'}catch{prompt('이 링크를 복사해서 공유하세요',u.href)}
   setTimeout(()=>$('share').querySelector('.share-t').textContent='링크 복사',2000);
 };
@@ -3328,14 +3395,54 @@ function tidyUrl(){
   const kept=auth.available&&store.get(DUEKEY+repo.toLowerCase())===due;
   history.replaceState(null,'',repoUrl(repo,kept?'':due)+location.hash);
 }
-// 마감일 고치기: 다시 불러오지 않고 표시와 주소만 바꾼다
-function setDue(v){
-  due=/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';
-  saveDue();
+// 다시 불러오지 않고 표시와 주소만 바꾼다
+function applyDue(v){
+  due=v;saveDue(true);
   if(repo!=='example/issuro')tidyUrl();updateDeadline();
-  $('due-pop').hidden=true;$('due-btn').setAttribute('aria-expanded','false');
 }
-$('due-btn').onclick=e=>{e.stopPropagation();const p=$('due-pop'),open=p.hidden;closeMenus();p.hidden=!open;$('due-btn').setAttribute('aria-expanded',String(open));if(open){$('due-edit').value=due;$('due-edit').focus()}};
+function showDuePop(open){$('due-pop').hidden=!open;$('due-btn').setAttribute('aria-expanded',String(open))}
+function dueMsg(text,error){const m=$('due-msg');m.textContent=text||'';m.hidden=!text;m.classList.toggle('error',!!error)}
+
+// ---------- 사이트에 저장한 마감일 (서버에 저장소를 연결했을 때만) ----------
+// dueSaved: 저장된 값('' = 마감일 없음으로 저장). null = 저장한 적 없음, undefined = 아직 모름
+let dueSaved,dueTurn=0;
+const dueShared=()=>!!auth.dueStore&&repo!=='example/issuro';
+function askDue(body){
+  const [owner,name]=repo.split('/'),url='/api/due?owner='+encodeURIComponent(owner)+'&repo='+encodeURIComponent(name);
+  const send=extra=>fetch(url,{credentials:'same-origin',cache:'no-store',headers:{...(body?{'Content-Type':'application/json'}:{}),...extra},...(body?{method:'POST',body:JSON.stringify(body)}:{}),...(window.AbortSignal&&AbortSignal.timeout?{signal:AbortSignal.timeout(15000)}:{})});
+  return withLock(async()=>{
+    let r=await send({});if(r.status===409)r=await send({'X-Auth-Retry':'1'});
+    return {ok:r.ok,...await r.json()};
+  });
+}
+// 저장된 날짜가 있으면 링크나 이 브라우저에 남은 옛날 날짜보다 먼저다
+async function loadDue(){
+  if(!dueShared())return;
+  const turn=dueTurn;let r;try{r=await askDue()}catch{return}
+  if(turn!==dueTurn||!r.ok)return;
+  dueSaved=typeof r.due==='string'?r.due:null;
+  if(dueSaved!==null)applyDue(dueSaved);
+}
+// 마감일 고치기
+let dueBusy=false;
+async function setDue(v){
+  v=/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';
+  if(!dueShared()){applyDue(v);showDuePop(false);return}
+  if(dueBusy)return;
+  let code='login_required';
+  if(authMode()==='oauth'){
+    dueBusy=true;$('due-save').disabled=$('due-clear').disabled=true;dueMsg('저장하는 중이에요…');
+    try{const r=await askDue({due:v});code=r.ok?'':r.code||'error'}catch{code='error'}
+    dueBusy=false;$('due-save').disabled=$('due-clear').disabled=false;
+  }
+  if(!code){dueTurn++;dueSaved=v;applyDue(v);showDuePop(false);return}
+  const why={login_required:'GitHub로 로그인해야 모두에게 보이게 저장할 수 있어요.',session_expired:'GitHub 로그인이 만료됐어요. 다시 로그인해 주세요.',no_permission:'이 저장소에 쓰기 권한이 있는 사람만 모두에게 보이게 저장할 수 있어요.'}[code];
+  // 아직 아무도 저장하지 않은 저장소에서는 예전처럼 이 브라우저에만이라도 남긴다
+  if(why&&dueSaved===null){applyDue(v);dueMsg(why+' 지금은 이 브라우저에만 저장했어요.')}
+  else dueMsg(why?why+' 마감일은 바뀌지 않았어요.':'저장하지 못했어요. 잠시 뒤 다시 시도해 주세요.',true);
+  showDuePop(true);
+}
+$('due-btn').onclick=e=>{e.stopPropagation();const p=$('due-pop'),open=p.hidden;closeMenus();p.hidden=!open;$('due-btn').setAttribute('aria-expanded',String(open));if(open){dueMsg(dueShared()&&authMode()==='oauth'?'저장하면 이 노선도를 보는 모두에게 보여요.':'');$('due-edit').value=due;$('due-edit').focus()}};
 $('due-pop').onclick=e=>e.stopPropagation();
 $('due-save').onclick=()=>setDue($('due-edit').value);
 $('due-clear').onclick=()=>setDue('');
@@ -3345,8 +3452,13 @@ $('pick').onchange=event=>selectIssue(Number(event.target.value),false);
 $('refresh').onclick=()=>refresh(true);
 
 // 마감일은 저장소마다 이 브라우저에 기억해 둔다 (다음에 같은 저장소를 열면 그대로)
-const DUEKEY='issue-map:due:';
-function saveDue(){if(!repo||repo==='example/issuro')return;if(due)store.set(DUEKEY+repo.toLowerCase(),due);else store.del(DUEKEY+repo.toLowerCase())}
+// own: 직접 정했거나 사이트에 저장된 날짜. 나중에 옛날 링크를 열어도 링크의 날짜로 덮어쓰지 않는다
+const DUEKEY='issue-map:due:',DUEOWN='issue-map:due-own:';
+function saveDue(own){
+  if(!repo||repo==='example/issuro')return;const k=repo.toLowerCase();
+  if(due)store.set(DUEKEY+k,due);else store.del(DUEKEY+k);
+  if(due&&own)store.set(DUEOWN+k,'1');else store.del(DUEOWN+k);
+}
 // ---------- 시작 ----------
 (async function boot(){
   const q=new URLSearchParams(location.search);
@@ -3377,9 +3489,10 @@ function saveDue(){if(!repo||repo==='example/issuro')return;if(due)store.set(DUE
   $('setup').hidden=true;$('dash').hidden=false;
   const name=repo.split('/')[1];document.title=name+' 노선도 | IssuRO';$('title').textContent=name+' 노선도';
   const a=$('repo-link');a.href='https://github.com/'+repo;a.replaceChildren(el('span',repo.replace('/',' / '),'crumb-repo'),el('span','저장소 바로가기','crumb-go'));a.title='GitHub에서 저장소 열기 (새 창)';
-  if(!due){const d=store.get(DUEKEY+repo.toLowerCase())||'';if(/^\d{4}-\d{2}-\d{2}$/.test(d))due=d}
-  else saveDue();
-  tidyUrl();
+  const kept=store.get(DUEKEY+repo.toLowerCase())||'';
+  if(/^\d{4}-\d{2}-\d{2}$/.test(kept)&&(!due||store.get(DUEOWN+repo.toLowerCase())))due=kept;
+  else if(due)saveDue();
+  tidyUrl();loadDue();
   updateDeadline();renderRate();
   const cached=readCache();
   if(cached){
