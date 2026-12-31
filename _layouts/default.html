@@ -140,45 +140,94 @@
       .navbar-right, .navbar-menu { gap: 1.4rem; }
     }
 
-    /* 좁은 화면: 로고와 메뉴 · 돋보기를 한 줄에 (높이 약 66px) */
-    @media (max-width: 860px) {
-      .top-navbar { padding-top: 10px; padding-bottom: 10px; }
-      .navbar-right { gap: 10px; }
-      .navbar-menu { gap: 14px; }
-      .navbar-menu a { font-size: 13px; white-space: nowrap; }
-    }
+    /* 메뉴 그림은 하단바에서만 보인다 (Resume은 넓은 화면에서는 메뉴 안, 좁은 화면에서는 로고 줄 오른쪽 .resume-top) */
+    .navbar-menu .nav-ico, .resume-top { display: none; }
 
-
-    @media (max-width: 600px) {
-      .navbar-right { gap: 6px; }
-      .navbar-menu { gap: 11px; }
-      .top-navbar { padding: 10px 5vw; }
+    /* ===== 휴대폰 · 좁은 화면: 메뉴를 화면 아래에 떠 있는 유리 하단바로 =====
+       --dock: 하단바가 차지하는 높이. 본문 끝과 글의 「목차」 버튼이 이만큼 비켜난다.
+       screen에만 적용해서 인쇄할 때는 나오지 않는다 */
+    :root { --dock: 0px; }
+    @media screen and (max-width: 860px) {
+      :root { --dock: calc(76px + env(safe-area-inset-bottom)); }
+      /* 페이지 배경색이 하단바 뒤까지 이어지도록 여백을 페이지 안쪽 끝에 둔다 */
+      .nav-wrap ~ :is(div, article):not(.scroll-rail)::after { content: ""; display: block; height: var(--dock); }
+      .top-navbar { padding: 10px max(5vw, 16px); }
       .navbar-logo { height: 40px; }
-      .navbar-logo .zoohi-wordmark { width: 70px; }
-    }
-    @media (max-width: 600px) {
-      .navbar-menu .nav-resume { padding-left: 10px; }
-      .navbar-menu .nav-resume a { gap: 3px; }
-      .navbar-menu .nav-resume svg { width: 13px; height: 13px; }
-    }
-    @media (max-width: 430px) {
-      .navbar-menu { gap: 9px; }
-      .navbar-menu .nav-resume { padding-left: 9px; }
-      .navbar-menu a { font-size: 12px; }
-    }
-    @media (max-width: 350px) {
-      .navbar-menu { gap: 7px; }
-      .navbar-menu .nav-resume { padding-left: 7px; }
-      .navbar-menu a { font-size: 11px; }
-      .top-navbar { padding: 10px 4vw; }
-      .navbar-logo .zoohi-wordmark { width: 60px; }
-    }
+      .navbar-logo .zoohi-wordmark { width: 86px; }
 
-    @media (max-width: 380px) {
-      .top-navbar { padding: 10px 4vw; gap: 10px; }
-      .navbar-logo .zoohi-wordmark { width: 62px; }
-      .navbar-menu { gap: 9px; }
-      .navbar-right { gap: 2px; }
+      .navbar-menu {
+        position: fixed;
+        left: 50%;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        width: min(100% - 24px, 430px);
+        height: 64px;
+        padding: 5px;
+        gap: 0;
+        transform: translateX(-50%);
+        border: 1px solid rgba(255, 255, 255, .75);
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, .7), rgba(246, 244, 252, .56));
+        -webkit-backdrop-filter: blur(14px) saturate(1.7);
+        backdrop-filter: blur(14px) saturate(1.7);
+        box-shadow: 0 10px 30px rgba(28, 22, 60, .18), 0 0 0 .5px rgba(28, 22, 60, .14),
+          inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -1px 2px rgba(255, 255, 255, .5);
+      }
+      .navbar-menu .nav-resume { display: none; }
+      .navbar-menu li { flex: 1 1 0; min-width: 0; height: 100%; }
+      .navbar-menu a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3px;
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        color: #17151f;
+        font-size: 10.5px;
+        line-height: 1.2;
+        letter-spacing: -.2px;
+        white-space: nowrap;
+        -webkit-tap-highlight-color: transparent;
+        transition: background .2s, transform .16s ease-out;
+      }
+      .navbar-menu a.is-active { background: rgba(28, 24, 48, .13); color: #17151f; }
+      .navbar-menu a:active { transform: scale(.94); }
+      .navbar-menu a:focus-visible { outline: 2px solid #6935ED; outline-offset: -2px; }
+      .navbar-menu .nav-ico { display: block; width: 23px; height: 23px; color: inherit; fill: none; }
+      /* 지금 페이지: 그림을 채운다 (.cut은 채운 그림 위에 밝게 남기는 선) */
+      .navbar-menu a.is-active .nav-ico { fill: currentColor; }
+      .navbar-menu a.is-active .nav-ico .cut { stroke: #f1eff6; fill: none; }
+
+      .resume-top {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 40px;
+        padding: 0 14px 0 11px;
+        border: 1px solid #e2ddf5;
+        border-radius: 999px;
+        color: #19182b;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -.3px;
+        text-decoration: none;
+        -webkit-tap-highlight-color: transparent;
+        transition: background .2s, transform .16s ease-out;
+      }
+      .resume-top svg { width: 17px; height: 17px; flex: none; color: #5a45dc; }
+      .resume-top:active { background: #f4f1ff; transform: scale(.96); }
+      .resume-top:focus-visible { outline: 2px solid #6935ED; outline-offset: 2px; }
+
+      /* 글의 목차 창이 열리면 하단바가 목차를 가리지 않게 숨긴다 */
+      body:has(.tp-sheet:not([hidden])) .navbar-menu { visibility: hidden; }
+    }
+    /* 유리 효과를 쓸 수 없거나 투명도를 줄인 기기: 불투명한 흰색 */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      @media screen and (max-width: 860px) { .navbar-menu { background: rgba(255, 255, 255, .96); } }
+    }
+    @media screen and (max-width: 860px) and (prefers-reduced-transparency: reduce) {
+      .navbar-menu { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -189,18 +238,20 @@
 <body>
 
 <div class="nav-wrap">
-  <!-- 상단 네비바 -->
-  <nav class="top-navbar">
+  <!-- 상단 네비바 (좁은 화면에서는 메뉴만 화면 아래 유리 하단바로 내려간다) -->
+  <nav class="top-navbar" aria-label="메뉴">
     <a href="{{ '/' | relative_url }}" class="navbar-logo" aria-label="zoohi's portfolio 홈으로">{% include zoohi-wordmark.html %}</a>
 
     <div class="navbar-right">
       <ul class="navbar-menu">
-        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="is-active"{% endif %}>Home</a></li>
-        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} class="is-active"{% endif %}>Projects</a></li>
-        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.url == '/tags/' %} class="is-active"{% endif %}>Tech Blog</a></li>
-        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}>About</a></li>
+        <li><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="is-active"{% endif %}><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 3.8l8 6.7V19a1.6 1.6 0 0 1-1.6 1.6H5.6A1.6 1.6 0 0 1 4 19z"></path><path class="cut" d="M12 20v-5"></path></svg>Home</a></li>
+        <li><a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} class="is-active"{% endif %}><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7a2 2 0 0 1 2-2h3.8l2.2 2.5h7a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path><path class="cut" d="M7.5 12h9"></path></svg>Projects</a></li>
+        <li><a href="{{ '/blog/' | relative_url }}"{% if page.url == '/blog/' or page.layout == 'post' or page.url == '/tags/' %} class="is-active"{% endif %}><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 4.5V18c3.5 0 6.5.5 8.5 2 2-1.5 5-2 8.5-2V4.5C17 4.5 14 5 12 6.5z"></path><path class="cut" d="M12 7v12"></path></svg>Tech Blog</a></li>
+        <li><a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="is-active"{% endif %}><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6z"></path></svg>About</a></li>
         <li class="nav-resume"><a href="{{ '/정주희-이력서' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#efeaff" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>Resume</a></li>
       </ul>
+      <!-- 좁은 화면: Resume은 페이지가 아니라 PDF라 하단바 대신 로고 줄 오른쪽에 둔다 -->
+      <a class="resume-top" href="{{ '/정주희-이력서' | relative_url }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="#efeaff" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M14 3v5h5M9 13h6M9 17h4"></path></svg>Resume</a>
     </div>
   </nav>
 
