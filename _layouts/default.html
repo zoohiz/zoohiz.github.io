@@ -237,7 +237,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: 0.01ms !important; }
+      /* 하단바와 「목차」 버튼은 이 설정에서도 올라온다. 멈추면 갑자기 튀어나와 보인다 (TIL과 같게) */
+      *:not(.navbar-menu, .tp-fab) { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
