@@ -4,7 +4,7 @@ type: personal            # team(팀 프로젝트) 또는 personal(개인 프로
 order: 4
 start: 2026-12-14           # 시작일 (홈 「최근 프로젝트」 정렬 기준)
 summary: 팀의 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 웹 서비스. 누가 무엇을 맡았고, 어떤 이슈가 막혀 있고, 무엇부터 풀면 되는지 한눈에 본다
-period: 2026.12.14 – 진행 중
+period: 2026.12.14 – 운영 중
 role: 기획 · 디자인 · 개발 (1인)
 logo: /assets/images/projects/logos/issuro.svg
 thumbnail: /assets/images/projects/issuro-cover.jpg
