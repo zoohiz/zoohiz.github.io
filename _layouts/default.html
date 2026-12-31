@@ -173,7 +173,7 @@
           inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -1px 2px rgba(255, 255, 255, .5);
       }
       /* 아래로 내리면 숨고 위로 올리면 나온다 (assets/js/dock.js). 글의 「목차」 버튼도 빈자리로 같이 내려온다 */
-      .navbar-menu, .tp-fab { transition: transform .32s cubic-bezier(.22, .8, .3, 1); }
+      .navbar-menu, .tp-fab { transition: transform .28s ease-out; }  /* TIL과 같은 값 */
       .dock-off .navbar-menu { transform: translate(-50%, calc(100% + 28px + env(safe-area-inset-bottom))); }
       .dock-off .tp-fab { transform: translateY(76px); }
       .navbar-menu .nav-resume { display: none; }

@@ -3,7 +3,7 @@
 (function () {
   var root = document.documentElement, menu = document.querySelector('.navbar-menu');
   if (!menu) return;
-  var DOWN = 24, UP = 10;            // 이만큼 이어서 움직여야 바뀐다 (손가락이 살짝 흔들릴 때 깜빡이지 않게)
+  var DOWN = 10, UP = 10;            // 이만큼 이어서 움직여야 바뀐다 (손가락이 살짝 흔들릴 때 깜빡이지 않게). TIL과 같은 값
   var turn = 0, last = 0;            // turn: 방향이 마지막으로 바뀐 위치
 
   function room() { return Math.max(0, root.scrollHeight - innerHeight); }
