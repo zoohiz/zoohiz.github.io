@@ -19,7 +19,7 @@ summary:
     text: PR이 바뀌면 GitHub가 서버에 알려 주는 웹훅과, 서버가 브라우저에 알림을 보내는 웹 푸시로 바꿨다. 화면 갱신은 폴링으로 남겼다.
   - label: 결과
     text: 탭을 닫아도 알림이 오고, 알림을 위해 1분마다 하던 호출은 없어졌다.
-role: "1인 프로젝트 — 설계 · 구현 · 테스트 · 배포 전부 ([#89](https://github.com/zoohiz/IssuRO/pull/89) · [#90](https://github.com/zoohiz/IssuRO/pull/90) · [#91](https://github.com/zoohiz/IssuRO/pull/91) · [#95](https://github.com/zoohiz/IssuRO/pull/95))"
+role: "1인 프로젝트 — 설계 · 구현 · 테스트 · 배포 전부 ([#89](https://github.com/zoohiz/IssuRO/pull/89) · [#90](https://github.com/zoohiz/IssuRO/pull/90) · [#91](https://github.com/zoohiz/IssuRO/pull/91) · [#95](https://github.com/zoohiz/IssuRO/pull/95) · [#97](https://github.com/zoohiz/IssuRO/pull/97))"
 ---
 
 IssuRO는 GitHub 이슈를 담당자별 지하철 노선도로 보여 주는 서비스다. 여기에 승인해야 할 PR이 생기거나 내 PR이 승인되면 알려 주는 기능을 넣었는데, 처음 만든 방식은 탭을 닫으면 알림이 오지 않았다. 알림을 웹훅과 웹 푸시로 바꾼 과정과, 화면 갱신은 바꾸지 않은 이유를 정리한다.
@@ -75,7 +75,22 @@ return want.length === got.length && timingSafeEqual(want, got);
 - 1분 넘게 늦은 알림은 띄우기 전에 서버에 물어보고, 이미 승인 · 머지됐으면 띄우지 않는다.
 - 이미 떠 있는 알림도 그 PR이 처리되면 지운다.
 
-### 4. 화면 갱신은 폴링으로 남기기
+### 4. 예전 코드가 알림을 받고 있었다
+
+배포한 뒤 실제로 써 보니, 내 PR을 머지했을 때 「PR은 처리됐어요」라는 알림이 남았다. 원래는 앞서 온 알림을 조용히 지우는 신호라 보이면 안 된다.
+
+원인은 서비스 워커가 바뀌는 방식이었다. 브라우저는 새 서비스 워커를 받아도 **열려 있는 탭이 예전 것을 쓰는 동안에는 대기시킨다.** 그래서 지우는 신호를 모르는 예전 코드가 그 신호를 받아 새 알림으로 띄웠다.
+
+새 코드를 받으면 기다리지 않고 바로 바뀌게 했다([#97](https://github.com/zoohiz/IssuRO/pull/97)).
+
+```js
+// sw.js
+self.addEventListener('install', () => self.skipWaiting());
+```
+
+예전 코드가 도는 탭을 열어 둔 채 새 코드를 배포하는 상황을 Edge에서 재현했다. 고치기 전에는 알림이 남았고, 고친 뒤에는 남지 않았다.
+
+### 5. 화면 갱신은 폴링으로 남기기
 
 노선도 화면도 1분마다 새로 확인한다. 화면은 보고 있을 때만 최신이면 되므로 탭을 닫았을 때의 문제는 없다. 대신 호출을 줄이려고 SSE로 바꾸는 방법을 비교했다.
 
@@ -100,7 +115,7 @@ return want.length === got.length && timingSafeEqual(want, got);
 | 그사이 처리된 PR | — | 알리지 않음 |
 | 화면 갱신 | 1분 폴링 | 1분 폴링 (그대로) |
 
-> 확인 환경: 모의 GitHub를 연결한 Chromium. 바꾼 뒤의 실제 호출 수는 재지 않았다.
+> 확인 환경: 모의 GitHub를 연결한 Chromium, 실제 PR의 승인 알림은 Windows의 Edge. 바꾼 뒤의 실제 호출 수는 재지 않았다.
 
 ## 마치며
 
