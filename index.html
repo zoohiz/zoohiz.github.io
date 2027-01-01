@@ -3,7 +3,7 @@ layout: default
 title: Home
 summary: 깊이 고민하고, 함께 완성해 나가는 개발자 정주희의 포트폴리오와 기술 블로그
 ---
-<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
 {% assign projects = site.projects | sort: "start" %}
 {% assign recent = projects | reverse %}
