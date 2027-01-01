@@ -764,6 +764,12 @@ permalink: /about/
   .ab-grid { grid-template-columns: 1fr; }
 }
 
+/* 휴대폰에서는 핵심만: 코드 카드 · 체크리스트 · 정보 카드 3개(관심 분야, 현재 진행 중, Tech Blog)를 숨긴다 */
+@media (max-width: 860px) {
+  .ab-hero .ab-side,
+  .ab-grid { display: none; }
+}
+
 @media (max-width: 600px) {
   .ab-skills { grid-template-columns: 1fr; }
   .ab-page { padding: 3rem 1.15rem 4rem; }

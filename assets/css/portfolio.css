@@ -222,7 +222,11 @@
 /* 글자가 지워져도 줄 높이가 그대로 남아 아래 내용이 흔들리지 않게 한다 */
 .hx-type-line { display: block; height: 1.22em; white-space: nowrap; }
 .hx-type-line .hx-caret { vertical-align: -0.08em; }
+/* 홈: 단어 중간에서 줄이 바뀌지 않게 한다 */
+.hm-page { word-break: keep-all; overflow-wrap: anywhere; }
+
 .hx-sub {
+  text-wrap: balance;
   margin: 1.3rem 0 0;
   color: #5c5970;
   font-size: 1rem;
