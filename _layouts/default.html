@@ -172,12 +172,9 @@
         box-shadow: 0 10px 30px rgba(28, 22, 60, .18), 0 0 0 .5px rgba(28, 22, 60, .14),
           inset 0 1px 1px rgba(255, 255, 255, .95), inset 0 -1px 2px rgba(255, 255, 255, .5);
       }
-      /* 아래로 내리면 숨고 위로 올리면 나온다 (assets/js/dock.js). 글의 「목차」 버튼도 빈자리로 같이 내려온다 */
-      /* 나올 때는 아래에서 천천히 올라온다. 투명도는 고르게 먼저 차서 올라오는 모습이 보이게 한다. 숨을 때는 그보다 빨리 사라진다 */
-      .navbar-menu, .tp-fab { transition: transform .62s cubic-bezier(.3, .4, .2, 1), opacity .34s linear; }
-      .dock-off .navbar-menu, .dock-off .tp-fab { transition: transform .28s ease-out, opacity .22s ease-out; }
-      .dock-off .navbar-menu { transform: translate(-50%, 60px); opacity: 0; pointer-events: none; }
-      .dock-off .tp-fab { transform: translateY(76px); }
+      /* 아래로 내리면 작아지고 위로 올리면 원래 크기로 돌아온다 (assets/js/dock.js). 작아져도 누를 수 있다. TIL과 같은 값 */
+      .navbar-menu { transition: transform .32s cubic-bezier(.3, .7, .2, 1); }
+      .dock-small .navbar-menu { transform: translateX(-50%) scale(.84); }
       .navbar-menu .nav-resume { display: none; }
       .navbar-menu li { flex: 1 1 0; min-width: 0; height: 100%; }
       .navbar-menu a {
@@ -237,8 +234,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      /* 하단바와 「목차」 버튼은 이 설정에서도 올라온다. 멈추면 갑자기 튀어나와 보인다 (TIL과 같게) */
-      *:not(.navbar-menu, .tp-fab) { transition-duration: 0.01ms !important; }
+      /* 하단바 크기는 이 설정에서도 부드럽게 바뀐다. 멈추면 갑자기 튀어 보인다 (TIL과 같게) */
+      *:not(.navbar-menu) { transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
