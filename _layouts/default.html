@@ -242,6 +242,11 @@
       ::view-transition-old(tab-pill) { display: none; }
       ::view-transition-new(tab-pill) { animation: none; width: 100%; height: 100%; }
     }
+    /* 당겨서 새로고침할 때 로고 줄 아래에 보이는 표시 (assets/js/dock.js). 당긴 만큼 살이 하나씩 켜지고, 놓으면 돈다 */
+    .pull-spin { position: fixed; z-index: 5; left: 50%; width: 24px; height: 24px; margin-left: -12px; opacity: 0; pointer-events: none; }
+    .pull-spin i { position: absolute; left: 11px; top: 0; width: 2.5px; height: 7px; border-radius: 2px; background: #6b6880; transform-origin: 50% 12px; transform: rotate(calc(var(--i) * 45deg)); opacity: clamp(0, var(--on, 0) - var(--i), 1); }
+    .pull-spin.is-busy i { animation: pull-spin .8s linear infinite; animation-delay: calc(var(--i) * .1s - .8s); }
+    @keyframes pull-spin { from { opacity: 1; } to { opacity: .2; } }
     /* 유리 효과를 쓸 수 없거나 투명도를 줄인 기기: 불투명한 흰색 */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       @media screen and (max-width: 860px) { .navbar-menu { background: rgba(255, 255, 255, .96); } }
@@ -280,6 +285,8 @@
 </div>
 
 {{ content }}
+<!-- 여기까지가 메뉴마다 바뀌는 내용이다 (assets/js/dock.js) -->
+<template id="pageEnd"></template>
 
 
 
