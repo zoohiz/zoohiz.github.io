@@ -311,7 +311,7 @@ highlights:
   - 승인해야 할 PR과 내 PR의 승인을 웹훅과 웹 푸시로 알려, 탭을 닫아도 알림이 옴
 gallery:
   - src: /assets/images/projects/issuro-dash.jpg
-    caption: 지금 확인할 것과 담당자별 노선도 (예시 데이터)
+    caption: 로그인한 화면 — 저장소 탭, 승인해야 할 PR, 담당자별 노선도 (예시 데이터)
   - src: /assets/images/projects/issuro-brief.jpg
     caption: 담당자 노선 순서 — 먼저 끝나야 하는 이슈와 다음에 할 일
   - src: /assets/images/projects/issuro-start.jpg
