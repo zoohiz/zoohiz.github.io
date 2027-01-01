@@ -683,6 +683,7 @@
 }
 .pf-table { margin: 1.3rem 0 1.6rem; overflow-x: auto; border: 1px solid #eeecf5; border-radius: 12px; }
 .pf-table table { margin: 0; min-width: 480px; }
+.pf-table table.is-fit { min-width: 0; } /* 짧은 표는 휴대폰에서도 옆으로 밀지 않고 다 보이게 */
 .pf-prose thead th {
   padding: 0.65rem 0.8rem;
   background: var(--tint);

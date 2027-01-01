@@ -153,6 +153,8 @@
   .fx-tabs button + button { margin-left: -12px; padding-left: 8px; }
   .fx-tabs button:not(:last-child) { padding-right: 6px; }
   .fx-tabs em { width: 18px; height: 18px; margin-right: .3rem; font-size: .72rem; }
+  /* 탭이 넷이면 번호를 빼야 제목이 잘리지 않는다 */
+  .fx-tabs:has(button:nth-child(4)) em { display: none; }
   .fx-next { padding: 1rem 1.2rem; gap: .2rem .8rem; }
   .fx-next b { font-size: .98rem; }
   .fx-page { border-radius: 14px; }

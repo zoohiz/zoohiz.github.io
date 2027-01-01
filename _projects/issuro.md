@@ -11,7 +11,7 @@ thumbnail: /assets/images/projects/issuro-cover.jpg
 accent: "#5835ED"
 blog_color: "#6935ED"   # Tech Blog 목록에서 프로젝트 이름 · 썸네일 대체 배경에 쓰는 색
 tint: "#F0EDFE"
-stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, Upstash Redis, iron-session, Playwright]
+stack: [JavaScript, HTML, CSS, Node.js, Vercel Functions, GitHub App, GitHub REST API, Upstash Redis, Web Push, iron-session, Playwright]
 links:
   - label: 서비스 바로가기
     url: https://issuro.vercel.app
@@ -41,20 +41,20 @@ stack_flow:
       en: Backend
       icons: [nodedotjs, vercel]
       name: Vercel Functions · Node.js
-      sub: GitHub 로그인 · 조회 대행 · 토큰 갱신
+      sub: GitHub 로그인 · 조회 대행 · PR 알림
       host: Vercel 배포
       host_icon: vercel
     - kind: 외부 API
       en: External
       icons: [github]
       name: GitHub App · REST API
-      sub: 로그인 · 이슈 · PR · 브랜치 조회
+      sub: 로그인 · 이슈 · PR · 브랜치 조회 · 웹훅
   links: [HTTPS, "/api (로그인 시)", "로그인 · REST API"]
   support_label: 저장 · 보안 · 테스트
   support:
     - glyph: db
       name: Upstash Redis
-      sub: 저장소마다 마감일 저장
+      sub: 마감일 · 알림 받을 브라우저 저장
     - glyph: lock
       name: 암호화 쿠키 세션
       sub: 토큰은 서버만 읽음 (iron-session)
@@ -62,7 +62,7 @@ stack_flow:
       name: 모의 GitHub 서버
       sub: 단위 · API · 브라우저 테스트
 architecture:
-  caption: 화면은 빌드 없는 정적 파일이고, GitHub 로그인 · 조회 대행 · 마감일 저장만 Vercel Functions가 맡는다. 로그인하지 않으면 브라우저가 GitHub를 직접 부른다.
+  caption: 화면은 빌드 없는 정적 파일이고, GitHub 로그인 · 조회 대행 · 마감일 저장 · PR 알림만 Vercel Functions가 맡는다. 로그인하지 않으면 브라우저가 GitHub를 직접 부른다.
   repo: https://github.com/zoohiz/IssuRO
   solo: true
   layers:
@@ -96,10 +96,19 @@ architecture:
         - id: ui
           label: common.js
           note: 저장소 · 인증 방식 · 공통 상태
+        - id: ui
+          label: repo-tabs.js
+          note: 띄워 둔 저장소 탭
+        - id: push
+          label: alerts.js
+          note: PR 알림 켜고 끄기
+        - id: push
+          label: sw.js
+          note: 서비스 워커 · 알림 띄우기와 지우기
       link: /api (로그인 시) · 로그인 안 하면 api.github.com 직접
     - name: 서버
       host: Vercel Functions · Node.js
-      cols: 4
+      cols: 3
       nodes:
         - id: auth
           label: api/auth
@@ -113,16 +122,25 @@ architecture:
         - id: due
           label: api/due
           note: 마감일 읽기 · 쓰기 권한 확인 후 저장
-      link: 로그인 · REST API (If-None-Match)
+        - id: push
+          label: api/webhook
+          note: GitHub의 PR 신호 받기 · 서명 확인 · 알림 보내기
+        - id: push
+          label: api/push
+          note: 알림 받을 브라우저 등록 · 해제
+      link: 로그인 · REST API (If-None-Match) · 웹훅 · 웹 푸시
     - name: 외부
-      cols: 3
+      cols: 4
       nodes:
         - id: proxy
           label: GitHub
-          note: GitHub App · REST API
+          note: GitHub App · REST API · 웹훅
         - id: due
           label: Upstash Redis
-          note: 저장소마다 마감일 저장
+          note: 마감일 · 알림 받을 브라우저 저장
+        - id: push
+          label: 브라우저 푸시 서버
+          note: 탭이 닫혀 있어도 알림 전달
         - id: proxy
           label: 브라우저 저장소
           note: 불러온 결과 기억
@@ -149,11 +167,18 @@ architecture:
       did:
         - 링크와 브라우저에만 있던 마감일을 Redis에 저장해, 예전에 공유한 링크로 열어도 마지막으로 저장한 날짜가 보임
         - 그 저장소에 쓰기 권한이 있는 사람만 바꿀 수 있고, 비공개 저장소의 날짜는 볼 수 있는 사람에게만 보여 줌
+    - id: push
+      title: PR 알림
+      did:
+        - 승인해야 할 PR이 생기거나 내 PR이 승인되면, GitHub 웹훅을 받은 서버가 웹 푸시로 알려 **탭을 닫아도** 도착
+        - 웹훅은 서명(HMAC-SHA256)을 확인하고, 같은 신호가 두 번 와도 한 번만 처리
+        - 승인되거나 머지 · 닫힌 PR의 알림은 저절로 지우고, 비공개 저장소의 PR 제목은 알림에 넣지 않음
     - id: ui
       title: 노선도 화면
       did:
         - 승차권 모양 첫 화면, 담당자 한 명이 노선 하나 · 이슈 하나가 역 하나인 노선도와 가장 큰 병목 표시
         - 요약 카드 3개(가장 많이 기다리는 이슈 · 누가 먼저 끝내야 하나 · 고쳐야 할 이슈)와 탭 3개
+        - 저장소를 탭으로 여러 개 띄우고, 자동 확인은 보고 있는 저장소만 해서 조회가 늘지 않음
     - id: test
       title: 테스트
       did:
@@ -251,10 +276,39 @@ fix_notes:
     post: /2026/12/26/issuro-github-app.html#4-배포가-멈췄다--서버-함수-13개
     post_title: 배포가 멈췄다, 서버 함수 13개
     thumb: /assets/images/blog/issuro-github-app.png
+  - tab: PR 알림
+    before: 1분마다
+    after: 바뀔 때만
+    c: "#1f7a55"
+    c2: "#6fc3a0"
+    bg: "#dcf3e8"
+    q: 탭을 닫아도
+    mark: 알림이 오게 하려면?
+    chart: 알림을 보내는 방식
+    cols: [방식, 알림이 오는 때]
+    table:
+      - {k: 1분마다 확인, v: 탭을 열어 둔 동안만}
+      - {k: 웹훅 + 웹 푸시, v: 탭을 닫아도, ok: true}
+    why: 알림은 화면을 보고 있지 않을 때 더 필요합니다. 처음 만든 방식은 탭을 닫으면 알림이 오지 않았습니다.
+    cause: 브라우저가 1분마다 직접 확인
+    cause_text: 열려 있는 탭이 1분마다 PR을 물어봤습니다. 탭을 닫으면 멈추고, 바뀐 게 없어도 서버를 계속 불렀습니다.
+    fix: GitHub가 먼저 알려 주는 웹훅으로
+    fix_text: PR이 바뀌면 GitHub가 서버에 신호를 보내고, 서버는 웹 푸시로 브라우저에 알립니다. 노선도 화면은 볼 때만 1분마다 확인합니다.
+    result: 알림 때문에 서버를 부르는 때
+    result_text: 탭을 닫아도 알림이 오고, 알림을 위한 1분마다의 호출은 없어졌습니다.
+    options:
+      - {name: 1분마다 확인, note: 탭을 열어 둬야 하고 바뀐 게 없어도 부름}
+      - {name: SSE로 연결 유지, note: 탭을 닫으면 끊기고 연결 내내 서버 메모리를 씀}
+      - {name: 웹훅 + 웹 푸시, note: 바뀔 때만 부르고 탭을 닫아도 옴, pick: true}
+    scope: 웹훅 · 알림 등록 함수 2개, 서비스 워커, Redis 저장
+    left: GitHub App을 설치한 저장소에서만 되고, 실제 호출 수는 재지 않음
+    mine: 1인 프로젝트
+    prs: [89, 90, 91]
 highlights:
   - 담당자 한 명이 노선 하나, 이슈 하나가 역 하나인 노선도로 팀의 이슈를 보여 줌
   - 이슈 본문의 선행 이슈를 읽어 누가 누구를 기다리는지, 무엇부터 풀면 되는지 계산
   - GitHub App 로그인으로 조회 한도 문제를 풀고, 사용자가 고른 저장소만 비공개까지 읽기 전용으로 조회
+  - 승인해야 할 PR과 내 PR의 승인을 웹훅과 웹 푸시로 알려, 탭을 닫아도 알림이 옴
 gallery:
   - src: /assets/images/projects/issuro-dash.jpg
     caption: 지금 확인할 것과 담당자별 노선도 (예시 데이터)
@@ -280,11 +334,13 @@ IssuRO(이슈로)는 GitHub 저장소를 고르면 이슈를 **지하철 노선�
 
 - **첫 화면** — 아직 발급 전인 승차권 모양 카드에 GitHub 로그인 버튼 하나. 처음 로그인하면 GitHub에서 조직과 저장소를 고르고, 돌아오면 그 저장소를 바로 열거나 계정 · 조직별 목록에서 골라 연다
 - **팀 현황** — 전체 이슈 수, 완료한 수, 남은 수와 노선처럼 그린 팀 진행률. 노선 끝에는 마감일을 넣는다. 위쪽에 마지막으로 업데이트한 시각과 GitHub 저장소 바로가기. 로그인하면 1분마다 자동으로 갱신된다
-- **지금 확인할 것** — 가장 많이 기다리는 이슈 · 누가 먼저 끝내야 하나 · 고쳐야 할 이슈를 노선도 바로 위에 한 줄씩. 「전체 보기」를 누르면 5개까지 펼쳐지고, 옆에는 아직 승인 안 된 PR 개수가 나온다. 로그인하면 승인을 받아 이제 머지하면 되는 내 PR 개수도 나온다
+- **지금 확인할 것** — 가장 많이 기다리는 이슈 · 누가 먼저 끝내야 하나 · 고쳐야 할 이슈를 노선도 바로 위에 한 줄씩. 「전체 보기」를 누르면 5개까지 펼쳐지고, 옆에는 아직 승인 안 된 PR 개수가 나온다. 로그인하면 내가 올린 PR을 뺀 「승인해야 할 PR」로 바뀌고, 승인을 받아 이제 머지하면 되는 내 PR 개수도 나온다
 - **담당자별 노선도** — 완료 → 진행 중 → 바로 시작 → 기다리는 중 순서로 역이 놓이고, 다른 이슈가 가장 많이 기다리는 이슈(가장 큰 병목)는 이중 원으로 표시. 역에 마우스를 올리면 상태 · 진행 중으로 본 근거 · 기다리는 이슈를 말풍선으로 보여 준다. 로그인한 본인의 노선에는 노선 색 「나」 표시가 붙고, 담당자 프로필에 마우스를 올리면 그 사람의 노선만 또렷하게 보여 준다. 이슈가 많은 노선은 한 번에 14개씩(휴대폰 7개) 보이고, 진행 중인 역부터 시작해 옆으로 넘겨 본다
 - **담당자 노선 순서** — 남은 이슈마다 먼저 끝나야 하는 이슈와 다음에 할 일. 진행 중인 이슈에는 연결된 PR 번호가 나와 바로 열 수 있고, 이미 끝난 선행 이슈에는 초록색 「✓ 완료」 표시가 붙는다. 이슈를 모두 끝낸 사람을 고르면 끝낸 이슈 목록을 보여 준다
 - **이슈 전체 보기** — 고른 이슈를 시작하기 전에 끝나야 하는 이슈를 단계별로
 - **고쳐야 할 이슈** — 선행 번호를 못 찾은 이슈, 서로 기다리는 이슈, 담당자 없는 이슈, 선행보다 먼저 시작한 이슈를 모아 GitHub에서 바로 고치게 안내
+- **저장소 탭** — 노선도를 연 저장소가 위쪽에 탭으로 남아(최대 20개), 누르면 저장해 둔 노선도가 바로 뜬다
+- **PR 알림** — 프로필 메뉴에서 켜면, 탭에 띄워 둔 저장소에 승인해야 할 PR이 새로 생기거나 내 PR이 승인됐을 때 브라우저 알림이 온다. 누구의 몇 번 PR인지 나오고, 누르면 그 PR로 간다
 
 주소가 GitHub처럼 `/owner/repo` 형태로 바뀌어서 그 링크를 보내면 팀원도 같은 노선도를 본다(공개 저장소는 로그인 없이). 마감일을 넣으면 D-day가 함께 보인다. 마감일은 사이트에 저장해서 예전에 공유한 링크로 열어도 마지막으로 저장한 날짜가 보이고, 그 저장소에 쓰기 권한이 있는 사람만 바꿀 수 있다.
 
@@ -348,9 +404,44 @@ GitHub는 로그인하지 않은 조회를 **공인 IP마다 시간당 60번**�
 - 로그인하지 않으면 한도가 시간당 60번뿐이라 자동으로 확인하지 않는다. 마지막으로 불러온 지 30분이 지난 노선도를 열 때나 「GitHub에서 업데이트」 버튼을 누를 때만 다시 불러온다.
 - 프로필 메뉴에 남은 조회 횟수와 초기화 시각(한국 시간)을 보여 주고, 얼마 남지 않았을 때만 노선도 아래에도 알린다.
 
+### 알림은 웹훅으로, 화면 갱신은 폴링으로 나눴다
+
+PR 알림은 처음에 브라우저가 1분마다 PR을 확인하는 폴링으로 만들었다. 그런데 탭을 닫으면 알림이 오지 않았고, 바뀐 게 없어도 서버를 계속 불렀다. 그래서 알림만 웹훅과 웹 푸시로 바꿨다.
+
+```text
+PR 변경 → GitHub 웹훅 → IssuRO 서버 → 브라우저 푸시 서버 → 서비스 워커 → 알림
+```
+
+웹훅은 GitHub가 서버에 보내는 신호이고, 웹 푸시는 그 신호를 받은 서버가 브라우저에 알림을 보내는 방법이다. 노선도 화면은 보고 있을 때만 최신이면 되므로 1분 폴링을 그대로 뒀다.
+
+화면 갱신을 SSE로 바꾸는 방법도 비교했다. SSE는 호출 수를 줄이지만 연결을 계속 열어 둔다. Vercel Functions는 요청이 끝날 때까지 메모리 사용 시간을 세고, 무료 플랜에서는 연결을 5분까지만 유지할 수 있다.
+
+| 갱신 방식 | 월 호출 | 월 메모리 (GB-hr) |
+|---|---|---|
+| 폴링 (선택) | 10.6만 번 | 29 |
+| SSE | 1.1만 번 | 352~1,760 |
+| 무료 한도 | 100만 번 | 360 |
+{: .is-fit}
+
+> 실제로 잰 값이 아니라 계산한 값이다. 5명이 하루 8시간씩 22일 동안 노선도를 계속 보고, 폴링은 1분에 함수 2번 · 한 번에 0.5초, 함수 메모리는 2GB로 잡았다. SSE는 5분마다 다시 연결하며, 모두가 서버 하나를 함께 쓸 때부터 각자 따로 쓸 때까지의 범위다.
+
+메모리 사용량은 호출 횟수가 아니라 「메모리 크기 × 켜져 있던 시간」으로 센다. 한 사람이 1시간 볼 때 폴링은 0.5초씩 120번이라 1분만 켜져 있지만, SSE는 기다리는 동안에도 연결이 열려 있어 60분 내내 켜져 있다.
+
+호출 수는 지금도 여유가 있고, SSE로 바꾸면 메모리가 먼저 한도에 닿을 수 있어 폴링을 유지했다.
+
+알림을 보낼 때는 이런 점을 지킨다.
+
+- 웹훅의 서명(HMAC-SHA256)을 확인하고, 같은 신호가 두 번 와도 한 번만 처리한다.
+- 그 저장소를 볼 수 있는 사람만 알림을 등록할 수 있고, 30일 동안 열지 않으면 보내지 않는다.
+- 내 PR의 승인은 첫 승인 때 한 번만 알린다. 누군가 승인했거나 머지 · 닫힌 PR의 알림은 저절로 지운다.
+- 브라우저를 껐다 켰을 때 늦게 도착한 알림은, 그사이 처리된 PR이면 띄우지 않는다.
+- 비공개 저장소의 PR 제목은 알림에 넣지 않는다.
+
+IssuRO GitHub App을 설치한 저장소에서만 알림이 오고, Safari에서는 처리된 PR의 알림이 저절로 지워지지 않는다.
+
 ### 테스트
 
-모의 GitHub 서버를 만들어 실제 GitHub를 부르지 않고 시험한다. 선행 관계 · 상태 판단 단위 테스트, 로그인 · 토큰 갱신 · 조회 대행 API 테스트, Playwright 브라우저 테스트를 두었다. PR을 올리면 GitHub Actions가 모두 자동으로 돌린다.
+모의 GitHub 서버를 만들어 실제 GitHub를 부르지 않고 시험한다. 선행 관계 · 상태 판단 단위 테스트, 로그인 · 토큰 갱신 · 조회 대행 · PR 알림 API 테스트, Playwright 브라우저 테스트를 두었다. PR을 올리면 GitHub Actions가 모두 자동으로 돌린다.
 
 ## 이슈를 쓰는 규칙까지 함께
 
