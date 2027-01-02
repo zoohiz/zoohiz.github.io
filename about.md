@@ -981,7 +981,7 @@ permalink: /about/
         </div>
         <ul class="ab-cv-list">
           <li><span class="ab-cv-main"><b>을지대학교 의료IT학과</b><small>학사 · 2025.03 편입</small></span><span class="ab-cv-date">2027.02 졸업 예정</span></li>
-          <li><span class="ab-cv-main"><b>원티드랩 개발 교육과정</b><small>팀 프로젝트 · 기술 블로그 작성</small></span><span class="ab-cv-date is-now">수강 중</span></li>
+          <li><span class="ab-cv-main"><b>을지대 × 원티드 포텐업</b><small>팀 프로젝트 · 기술 블로그 작성</small></span><span class="ab-cv-date">2026.08 – 2027.02</span></li>
         </ul>
         <p class="ab-cv-sub">그 밖의 경험</p>
         <ul class="ab-cv-list">
@@ -1047,7 +1047,7 @@ permalink: /about/
         <div class="ab-steps">
 
           <div class="ab-step now">
-            <span class="ab-step-title">부트캠프 수강</span>
+            <span class="ab-step-title">을지대 × 원티드 포텐업 수강 중</span>
           </div>
 
           <div class="ab-step">
