@@ -13,7 +13,9 @@ thumbnail_alt: 초록 체크가 가득한 검사 화면 앞에 금이 간 쿠폰
 key: "CI 통과 → 500"
 key_label: 실제 서버에서 연 쿠폰 목록
 til:
-  - q: "같은 조회인데 왜 테스트에서만 통과했을까?"
+  - title: "트랜잭션 안에서 또 트랜잭션을 열면? 읽기 전용과 합류"
+    url: https://zoohiz.github.io/TIL/%EA%B0%9C%EB%85%90/2027/01/02/transaction-readonly-propagation.html
+    q: "같은 조회인데 왜 테스트에서만 통과했을까?"
     why: "실제 서버에서는 500, 테스트에서는 통과. 코드는 같았고 트랜잭션만 달랐다."
     area: jpa
     icon: table
