@@ -282,29 +282,48 @@ layout: default
 .post-content figure.bars .is-pick .bar-name, .post-content figure.bars .is-pick b { color: var(--c); font-weight: 800; }
 
 /* ===== 글 끝 ===== */
-/* 읽기 전에, 이 개념부터 — 요약 아래. front matter의 til: 이 있을 때만 나온다. 색은 _data/til_areas.yml */
-.tp-til { display: grid; gap: 0.7rem; margin: -1.6rem 0 3rem; }
-.tp-til a { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 18px; color: inherit; text-decoration: none;
-  background: radial-gradient(var(--td) 1.1px, transparent 1.2px) 0 0 / 15px 15px, var(--tb); }
-.tp-til a:focus-visible { outline: 2px solid var(--tf); outline-offset: 3px; }
+/* 읽기 전에, 이 개념부터 — 요약 아래. 누르면 그 자리에서 펼쳐진다. front matter의 til: 이 있을 때만 나온다. 색은 _data/til_areas.yml */
+.tp-til { display: grid; gap: 0.7rem; margin: -1.6rem 0 3rem; word-break: keep-all; }
+.tp-til details { border-radius: 18px; background: radial-gradient(var(--td) 1.1px, transparent 1.2px) 0 0 / 15px 15px, var(--tb); }
+.tp-til summary { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.3rem; border-radius: 18px; cursor: pointer; list-style: none; }
+.tp-til summary::-webkit-details-marker { display: none; }
+.tp-til summary:focus-visible, .tp-til-more:focus-visible { outline: 2px solid var(--tf); outline-offset: 3px; }
 .tp-til-ic { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 16px; background: #fff; box-shadow: 0 6px 16px color-mix(in srgb, var(--tf) 18%, transparent); transform: rotate(-6deg); transition: transform .2s; }
 .tp-til-ic img { width: 44px; height: 44px; }
-.tp-til a:hover .tp-til-ic { transform: rotate(0) scale(1.05); }
-.tp-til-tx { flex: 1; min-width: 0; word-break: keep-all; }
+.tp-til summary:hover .tp-til-ic, .tp-til details[open] .tp-til-ic { transform: none; }
+.tp-til-tx { flex: 1; min-width: 0; }
 .tp-til small { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; color: var(--tf); font-size: 0.82rem; font-weight: 700; }
 .tp-til small i { padding: 0.08rem 0.5rem; border-radius: 6px; background: var(--tf); color: #fff; font-size: 0.74rem; font-style: normal; }
-.tp-til b { display: block; margin: 0.2rem 0 0.1rem; color: var(--ink); font-size: 1.12rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
-.tp-til-t { display: block; color: #4e5968; font-size: 0.86rem; line-height: 1.5; }
+.tp-til summary b { display: block; margin: 0.2rem 0 0.1rem; color: var(--ink); font-size: 1.12rem; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+.tp-til-why { display: block; color: #4e5968; font-size: 0.9rem; line-height: 1.55; }
 .tp-til-go { flex: none; padding: 0.6rem 0.95rem; border-radius: 11px; background: var(--tf); color: #fff; font-size: 0.88rem; font-weight: 700; white-space: nowrap; }
-.tp-til-go i { display: inline-block; font-style: normal; transition: transform .2s; }
-.tp-til a:hover .tp-til-go i { transform: translateX(4px); }
+.tp-til-go::after { content: "잠깐 보기 ↓"; }
+.tp-til details[open] .tp-til-go::after { content: "접기 ↑"; }
+.tp-til-body { margin: 0 0.6rem 0.6rem; padding: 1.1rem 1.2rem; border-radius: 14px; background: #fff; }
+.tp-til-h { margin: 0 0 0.55rem; color: var(--ink); font-size: 0.95rem; font-weight: 800; line-height: 1.5; }
+.tp-til-sc { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0 0 0.7rem; }
+.tp-til-sc > span { display: block; padding: 0.75rem 0.9rem; border-radius: 12px; background: #f6f7f9; color: var(--text); font-size: 0.9rem; line-height: 1.55; }
+.tp-til-sc em { display: block; color: var(--muted); font-size: 0.8rem; font-style: normal; font-weight: 700; }
+.tp-til-sc strong { display: block; margin-top: 0.15rem; color: var(--ink); font-size: 0.98rem; font-weight: 800; }
+.tp-til-sc .is-bad strong { color: #d6343f; }
+.tp-til-re { margin: 0 0 1.2rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--line); color: var(--text); font-size: 0.95rem; line-height: 1.7; }
+.tp-til dl { display: grid; gap: 0.75rem; margin: 0; }
+.tp-til dl div { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 0.9rem; }
+.tp-til dt { color: var(--tf); font-size: 0.92rem; font-weight: 700; line-height: 1.65; }
+.tp-til dd { margin: 0; color: var(--text); font-size: 0.95rem; line-height: 1.65; }
+.tp-til dd code { padding: 0.08em 0.35em; border-radius: 5px; background: var(--tb); color: var(--tf); font-size: 0.88em; }
+.tp-til-more { display: block; margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; line-height: 1.55; text-decoration: none; }
+.tp-til-more b { color: var(--tf); font-weight: 700; }
+.tp-til-more:hover b { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 560px) {
-  .tp-til a { flex-wrap: wrap; gap: 0.9rem; padding: 1.1rem; }
+  .tp-til summary { flex-wrap: wrap; gap: 0.9rem; padding: 1.1rem; }
   .tp-til-ic { width: 52px; height: 52px; }
   .tp-til-tx { flex: 1 1 0; }
   .tp-til-go { width: 100%; text-align: center; }
+  .tp-til-sc { grid-template-columns: 1fr; }
+  .tp-til dl div { grid-template-columns: 1fr; gap: 0.1rem; }
 }
-@media (prefers-reduced-motion: reduce) { .tp-til-ic, .tp-til-go i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .tp-til-ic { transition: none; } }
 .tp-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 3.5rem 0 0; }
 .tp-tags a { padding: 0.35rem 0.8rem; border-radius: 8px; background: #f2f4f6; color: var(--muted); font-size: 0.85rem; text-decoration: none; }
 .tp-tags a:hover { background: #e5e8eb; color: var(--text); }
@@ -370,11 +389,23 @@ layout: default
       <aside class="tp-til" aria-label="읽기 전에 보면 좋은 개념">
         {% for t in page.til %}
         {% assign ta = site.data.til_areas.areas[t.area] %}{% assign tp = site.data.til_areas.palettes[ta.palette] %}
-        <a href="{{ t.url }}" target="_blank" rel="noopener" style="--tb: {{ tp.bg }}; --tf: {{ tp.fg }}; --td: {{ tp.dot }};">
-          <span class="tp-til-ic"><img src="https://zoohiz.github.io/TIL/assets/images/study/notes/{{ ta.palette }}-{{ t.icon }}.svg" alt="" width="44" height="44"></span>
-          <span class="tp-til-tx"><small>읽기 전에, 이 개념부터 <i>{{ ta.label }}</i></small><b>{{ t.q }}</b><span class="tp-til-t">{{ t.title }}</span></span>
-          <span class="tp-til-go">개념 보기 <i aria-hidden="true">→</i></span>
-        </a>
+        <details style="--tb: {{ tp.bg }}; --tf: {{ tp.fg }}; --td: {{ tp.dot }};">
+          <summary>
+            <span class="tp-til-ic"><img src="https://zoohiz.github.io/TIL/assets/images/study/notes/{{ ta.palette }}-{{ t.icon }}.svg" alt="" width="44" height="44"></span>
+            <span class="tp-til-tx"><small>읽기 전에, 이 개념부터 <i>{{ ta.label }}</i></small><b>{{ t.q }}</b><span class="tp-til-why">{{ t.why }}</span></span>
+            <span class="tp-til-go"></span>
+          </summary>
+          <div class="tp-til-body">
+            <p class="tp-til-h">이 글에서 왜 필요할까?</p>
+            <div class="tp-til-sc">{% for c in t.scene %}<span{% if c.bad %} class="is-bad"{% endif %}><em>{{ c.when }}</em>{{ c.what }}<strong>{{ c.result }}</strong></span>{% endfor %}</div>
+            <p class="tp-til-re">{{ t.reason | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+            <p class="tp-til-h">이것만 알고 가면 된다</p>
+            <dl>
+              {% for c in t.points %}<div><dt>{{ c.term }}</dt><dd>{{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</dd></div>{% endfor %}
+            </dl>
+            {% if t.url %}<a class="tp-til-more" href="{{ t.url }}" target="_blank" rel="noopener"><b>TIL에서 자세히 보기 ↗</b><br>{{ t.title }}</a>{% endif %}
+          </div>
+        </details>
         {% endfor %}
       </aside>
       {% endif %}

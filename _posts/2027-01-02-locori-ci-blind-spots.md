@@ -13,11 +13,26 @@ thumbnail_alt: 초록 체크가 가득한 검사 화면 앞에 금이 간 쿠폰
 key: "CI 통과 → 500"
 key_label: 실제 서버에서 연 쿠폰 목록
 til:
-  - title: "클래스가 테이블이 된다 — JPA 엔티티 매핑과 @Transactional"
-    url: https://zoohiz.github.io/TIL/%EA%B0%9C%EB%85%90/2026/11/03/jpa-entity-mapping-transactional.html
-    q: "@Transactional은 무엇을 대신해 줄까?"
+  - q: "같은 조회인데 왜 테스트에서만 통과했을까?"
+    why: "실제 서버에서는 500, 테스트에서는 통과. 코드는 같았고 트랜잭션만 달랐다."
     area: jpa
     icon: table
+    scene:
+      - when: 실제 서버
+        what: 읽기 전용 트랜잭션에서 조회
+        result: "500 오류"
+        bad: true
+      - when: 테스트
+        what: 테스트가 먼저 연 쓰기 트랜잭션에서 조회
+        result: "통과"
+    reason: "둘 다 **똑같은 목록 조회**를 실행했다. 결과를 가른 것은 어떤 트랜잭션 안에서 실행됐느냐였다. 이걸 모르면 본문 2번의 「테스트의 트랜잭션이 500을 가렸다」가 무슨 말인지 알기 어렵다."
+    points:
+      - term: 트랜잭션
+        text: "여러 DB 작업을 하나로 묶은 것이다. 모두 성공하거나 모두 취소한다. Spring에서는 `@Transactional`을 붙인다."
+      - term: 읽기 전용
+        text: "`readOnly = true`를 붙여 「조회만 한다」고 알리는 것이다. 이 안에서 행을 잠그려고 하면 MySQL이 거부한다."
+      - term: 합류
+        text: "이미 열린 트랜잭션이 있으면 새로 열지 않고 그 안에 들어가는 것이다. 그래서 먼저 열린 쪽의 설정을 따른다."
 summary:
   - label: 문제
     text: CI를 통과한 쿠폰 코드가 실제 서버에서는 목록 조회에 500을 냈고, 한국 시간대 컴퓨터에서는 쿠폰 시각이 9시간 어긋났다.
