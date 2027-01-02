@@ -12,6 +12,10 @@ thumbnail_height: 872
 thumbnail_alt: 초록 체크가 가득한 검사 화면 앞에 금이 간 쿠폰과 시계가 놓인 일러스트
 key: "CI 통과 → 500"
 key_label: 실제 서버에서 연 쿠폰 목록
+til:
+  - title: "클래스가 테이블이 된다 — JPA 엔티티 매핑과 @Transactional"
+    url: https://zoohiz.github.io/TIL/%EA%B0%9C%EB%85%90/2026/11/03/jpa-entity-mapping-transactional.html
+    note: "@Transactional이 대신하는 일과, 조회에 readOnly를 붙이는 경우"
 summary:
   - label: 문제
     text: CI를 통과한 쿠폰 코드가 실제 서버에서는 목록 조회에 500을 냈고, 한국 시간대 컴퓨터에서는 쿠폰 시각이 9시간 어긋났다.

@@ -12,6 +12,10 @@ thumbnail_height: 872
 thumbnail_alt: 데이터베이스로 모이는 알림 편지와 종 일러스트
 key: "SQL 20,001 → 1"
 key_label: 행사 알림 저장
+til:
+  - title: "메일 때문에 2초를 기다려야 할까? @Async와 재시도"
+    url: https://zoohiz.github.io/TIL/%EA%B0%9C%EB%85%90/2026/12/18/spring-async-retry.html
+    note: 오래 걸리는 일을 따로 맡기는 방법과, 실패했을 때 다시 시도하는 방법
 summary:
   - label: 문제
     text: 상인회 쿠폰 행사 하나에 손님 1만 명 알림을 저장하면서 SQL을 20,001번 실행했고 평균 7.4초가 걸렸다.
