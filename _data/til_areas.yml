@@ -1,0 +1,17 @@
+# Tech Blog 글 위 「읽기 전에, 이 개념부터」 띠의 영역 이름 · 색.
+# TIL 저장소의 _data/blog_areas.yml(label · palette)과 _data/note_icons.yml(palettes)에 맞춘다.
+palettes:
+  mint:     { bg: "#e2f7ef", fg: "#087959", dot: "#b4e3d2" }
+  lavender: { bg: "#eee9ff", fg: "#6b43de", dot: "#d0c3f7" }
+  sky:      { bg: "#e3efff", fg: "#235ac2", dot: "#b9d2f6" }
+
+areas:
+  java:       { label: Java, palette: mint }
+  spring:     { label: Spring, palette: mint }
+  jpa:        { label: JPA, palette: lavender }
+  web:        { label: Web, palette: sky }
+  database:   { label: Database, palette: lavender }
+  javascript: { label: JavaScript, palette: mint }
+  react:      { label: React, palette: sky }
+  css:        { label: HTML · CSS, palette: sky }
+  git:        { label: Git, palette: lavender }
