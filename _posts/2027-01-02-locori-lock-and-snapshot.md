@@ -12,6 +12,29 @@ thumbnail_height: 872
 thumbnail_alt: 잠긴 자물쇠 양옆에 똑같은 기록 카드가 겹쳐 있는 일러스트
 key: "4건 → 1건"
 key_label: 동시에 온 같은 기록
+til:
+  - title: "잠그고 기다렸는데 왜 옛날 값이 보일까? 트랜잭션 격리 수준"
+    url: https://zoohiz.github.io/TIL/%EA%B0%9C%EB%85%90/2027/01/02/mysql-isolation-level-snapshot.html
+    q: "차례를 기다렸는데 왜 옛날 값을 봤을까?"
+    why: "뒤 요청은 앞 요청이 저장을 끝낸 뒤에 확인했다. 그런데도 「기록 없음」을 봤다."
+    area: database
+    icon: lock
+    scene:
+      - when: 앞 요청
+        what: 행을 잠그고 기록을 저장한다
+        result: "1건 저장"
+      - when: 뒤 요청
+        what: 기다렸다가 확인했는데 「기록 없음」
+        result: "또 저장"
+        bad: true
+    reason: "잠금은 제대로 걸렸다. 문제는 뒤 요청이 **기다리기 전에 찍어 둔 옛 모습**을 보고 판단한 것이다. 이걸 모르면 본문에서 잠금만으로 왜 4건 그대로였는지, 왜 격리 수준까지 바꿨는지 알기 어렵다."
+    points:
+      - term: 스냅숏
+        text: "트랜잭션이 보는 DB의 한순간 모습이다. 사진을 찍어 두고 그 사진만 보는 것과 같다."
+      - term: 격리 수준
+        text: "다른 사람이 바꾼 값을 언제부터 보여 줄지 정하는 설정이다. MySQL 기본값 `REPEATABLE READ`는 처음 찍은 사진을 끝까지 본다."
+      - term: READ COMMITTED
+        text: "조회할 때마다 그때까지 확정된 값을 새로 본다. 그래서 기다린 뒤에 앞 요청의 기록이 보인다."
 summary:
   - label: 문제
     text: 추천 거절 · 다시 추천 기록은 한 번만 남아야 하는데, 8건을 동시에 보내면 종류마다 4건씩 남았다.
